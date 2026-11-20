@@ -21,11 +21,10 @@ export default function Home() {
   return (
     <div className={styles.courseHome}>
       <header className={styles.homeNav}>
-        <Link href="/" className={styles.homeLogo} aria-label="Blocklearn">
+        <Link href="/" className={styles.homeLogo} aria-label="Home">
           <span>
             <Layers3Icon aria-hidden />
           </span>
-          <strong>Blocklearn</strong>
         </Link>
         <div className={styles.homeNavEnd}>
           <Link href="#path" className={styles.curriculumLink}>
@@ -42,8 +41,8 @@ export default function Home() {
               <BookOpenIcon aria-hidden />
               INTERACTIVE COURSE
             </div>
-            <h1 aria-label="Blocklearn">
-              Block<span>learn</span>
+            <h1>
+              Understanding <span>Distributed Systems</span>
             </h1>
             <p className={styles.courseLead}>
               Five focused chapters on how a blockchain keeps one shared

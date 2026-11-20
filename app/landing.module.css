@@ -45,11 +45,6 @@
   color: #fff;
 }
 
-.homeLogo strong {
-  font-size: 16px;
-  letter-spacing: -0.02em;
-}
-
 .homeNavEnd {
   display: flex;
   align-items: center;
@@ -114,13 +109,14 @@
 
 .courseHero h1 {
   margin: 20px 0 16px;
-  font-size: clamp(54px, 6vw, 82px);
-  line-height: 0.85;
+  font-size: clamp(36px, 4.2vw, 56px);
+  line-height: 1.02;
   font-weight: 600;
-  letter-spacing: -0.07em;
+  letter-spacing: -0.05em;
 }
 
 .courseHero h1 span {
+  display: block;
   color: #3482ff;
 }
 
@@ -881,7 +877,7 @@
   }
 
   .courseHero h1 {
-    font-size: 59px;
+    font-size: 40px;
   }
 
   .courseLead {
