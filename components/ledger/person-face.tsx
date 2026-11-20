@@ -23,7 +23,7 @@ export const FACE_INSET_CLASS = "absolute inset-[4%]";
 
 /** Shared avatar chrome used by notebooks and interactive diagrams. */
 export const FACE_CHROME_CLASS =
-  "relative shrink-0 overflow-hidden rounded-full border border-border bg-surface-raised shadow-card";
+  "relative shrink-0 overflow-hidden rounded-full bg-surface-raised";
 
 type LedgerPersonFaceProps = {
   variant: FaceVariant;
@@ -50,9 +50,6 @@ export function LedgerPersonFace({
       shapeRendering="geometricPrecision"
       aria-hidden
     >
-      <circle cx="32" cy="32" r="32" fill="#111318" />
-      <circle cx="32" cy="30" r="27" fill="#171a20" />
-
       <path
         d="M7 64c2-11 11.5-17 25-17s23 6 25 17H7Z"
         fill={palette.clothing}

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
 <!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.0//EN" "http://www.w3.org/TR/2001/REC-SVG-20010904/DTD/svg10.dtd">
 <svg xmlns="http://www.w3.org/2000/svg" version="1.0" viewBox="1291.20 176.80 380.00 380.00">
-<g fill="#0b1839">
+<g fill="none" stroke="#2a94fd" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round">
 <path d="
   M 740.50 357.17
   Q 740.36 357.66 739.52 357.68
@@ -75,7 +75,7 @@
   Z"
 />
 </g>
-<g fill="#2a94fd">
+<g fill="none" stroke="#2a94fd" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round">
 <path d="
   M 740.50 357.17
   Q 740.63 355.38 741.54 353.97
@@ -401,7 +401,7 @@
   Z"
 />
 </g>
-<path fill="#030304" d="
+<path fill="none" stroke="#2a94fd" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round" d="
   M 1099.42 381.33
   L 1099.42 401.27
   A 0.34 0.34 0.0 0 1 1099.08 401.61
@@ -423,7 +423,7 @@
   A 0.34 0.34 0.0 0 0 1099.42 381.33
   Z"
 />
-<g fill="#0b1839">
+<g fill="none" stroke="#2a94fd" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round">
 <path d="
   M 762.68 311.62
   L 690.96 354.44
@@ -718,7 +718,7 @@
   Z"
 />
 </g>
-<g fill="#2a94fd">
+<g fill="none" stroke="#2a94fd" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round">
 <rect x="-1.41" y="-12.94" transform="translate(1939.12,359.01) rotate(18.3)" width="2.82" height="25.88" rx="0.68"/>
 <path d="
   M 1929.55 368.99
@@ -737,7 +737,7 @@
   Z"
 />
 </g>
-<g fill="#031e36">
+<g fill="none" stroke="#2a94fd" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round">
 <path d="
   M 1036.44 337.50
   L 1036.44 301.52
@@ -880,7 +880,7 @@
   Z"
 />
 </g>
-<path fill="#2a94fd" d="
+<path fill="none" stroke="#2a94fd" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round" d="
   M 707.09 397.25
   A 0.18 0.18 0.0 0 1 706.85 397.32
   L 706.75 397.26

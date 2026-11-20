@@ -61,10 +61,10 @@
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
 
-  /* Elevation roles use the same blue light and deep shadow as the landing. */
+  /* Elevation roles use the same blue light and a soft panel shadow. */
   --shadow-brand: 0 10px 30px
     color-mix(in oklab, var(--brand) 24%, transparent);
-  --shadow-panel: 0 20px 50px rgb(0 0 0 / 45%);
+  --shadow-panel: 0 20px 50px rgb(0 0 0 / 8%);
 }
 
 /*
@@ -128,11 +128,62 @@
 
 :root {
   /*
-    Blockchain Basics dark system
-    Base → surface → raised surface forms the page depth hierarchy.
-    Brand is reserved for actions, current state, links, and focus.
+    White is the default. Same roles as the dark system:
+    background → surface → raised surface, brand for actions and focus.
+    Text blues are the same brand, darkened only enough to read on white.
   */
+  color-scheme: light;
   --radius: 0.625rem;
+
+  --background: #ffffff;
+  --foreground: #111318;
+  --surface: #f5f6f8;
+  --surface-raised: #ffffff;
+  --grid: #e4e6ea;
+
+  --card: #ffffff;
+  --card-foreground: #111318;
+  --popover: #ffffff;
+  --popover-foreground: #111318;
+
+  --primary: #111318;
+  --primary-foreground: #ffffff;
+  --secondary: #f3f4f6;
+  --secondary-foreground: #111318;
+  --muted: #f3f4f6;
+  --muted-foreground: #5c6570;
+  --accent: #e7f0ff;
+  --accent-foreground: #111318;
+  --destructive: #c4454e;
+  --destructive-foreground: #fff7f7;
+
+  --border: #e2e4e8;
+  --input: #d5d8de;
+  --ring: #1f6bf0;
+
+  --brand: #1f6bf0;
+  --brand-foreground: #ffffff;
+  --brand-text: #1a5fd6;
+  --success: #1c8f5e;
+  --pow: #1f6bf0;
+  --pow-foreground: #ffffff;
+  --stake: #9a6b1a;
+  --stake-foreground: #171006;
+
+  --panel: var(--surface);
+
+  --sidebar: #f7f8fa;
+  --sidebar-foreground: var(--foreground);
+  --sidebar-primary: var(--brand);
+  --sidebar-primary-foreground: var(--brand-foreground);
+  --sidebar-accent: #e8eef8;
+  --sidebar-accent-foreground: var(--foreground);
+  --sidebar-border: var(--border);
+  --sidebar-ring: var(--ring);
+}
+
+.dark {
+  color-scheme: dark;
 
   --background: #050607;
   --foreground: #f4f6fa;
@@ -169,20 +220,8 @@
   --stake: #e0ad5a;
   --stake-foreground: #171006;
 
-  --panel: var(--surface);
-
   --sidebar: #08090b;
-  --sidebar-foreground: var(--foreground);
-  --sidebar-primary: var(--brand);
-  --sidebar-primary-foreground: var(--brand-foreground);
   --sidebar-accent: #111722;
-  --sidebar-accent-foreground: var(--foreground);
-  --sidebar-border: var(--border);
-  --sidebar-ring: var(--ring);
-}
-
-.dark {
-  color-scheme: dark;
 }
 
 /* Shared chrome so header and sidebar branding stay the same height.

@@ -33,6 +33,7 @@ import { chapterPath } from "@/lib/site";
 import { useProgress } from "@/components/progress-provider";
 import { formatCompletedQuestions } from "@/lib/progress";
 import { RotateCcwIcon, XIcon } from "lucide-react";
+import { ThemeToggle } from "@/components/theme-toggle";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
@@ -61,15 +62,18 @@ function SidebarBrand({ onNavigate }: { onNavigate: () => void }) {
           </span>
         </span>
       </Link>
-      <Button
-        onClick={onNavigate}
-        variant="ghost"
-        size="icon-sm"
-        aria-label="Close sidebar"
-        className="shrink-0 text-muted-foreground lg:hidden"
-      >
-        <XIcon className="size-icon" aria-hidden />
-      </Button>
+      <div className="flex shrink-0 items-center gap-1">
+        <ThemeToggle />
+        <Button
+          onClick={onNavigate}
+          variant="ghost"
+          size="icon-sm"
+          aria-label="Close sidebar"
+          className="text-muted-foreground lg:hidden"
+        >
+          <XIcon className="size-icon" aria-hidden />
+        </Button>
+      </div>
     </div>
   );
 }

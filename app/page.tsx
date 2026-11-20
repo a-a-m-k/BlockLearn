@@ -13,6 +13,7 @@ import { CourseSyllabus } from "@/components/course-syllabus";
 import { LandingCourseProgress } from "@/components/landing-course-progress";
 import { LandingHeroIllustration } from "@/components/landing-hero-illustration";
 import { StartCourseCta } from "@/components/start-course-cta";
+import { ThemeToggle } from "@/components/theme-toggle";
 
 import styles from "./landing.module.css";
 
@@ -26,9 +27,12 @@ export default function Home() {
           </span>
           <strong>Blocklearn</strong>
         </Link>
-        <Link href="#path" className={styles.curriculumLink}>
-          Curriculum
-        </Link>
+        <div className={styles.homeNavEnd}>
+          <Link href="#path" className={styles.curriculumLink}>
+            Curriculum
+          </Link>
+          <ThemeToggle />
+        </div>
       </header>
 
       <main className={styles.homeMain} id="main-content" tabIndex={-1}>

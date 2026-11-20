@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import Script from "next/script";
 import "./globals.css";
 import { DM_Sans, Space_Mono } from "next/font/google";
 import { cn } from "@/lib/utils";
@@ -39,7 +40,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#050607",
+  themeColor: "#ffffff",
 };
 
 export default function RootLayout({
@@ -50,9 +51,13 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={cn("dark font-sans", sans.variable, mono.variable)}
+      className={cn("font-sans", sans.variable, mono.variable)}
+      suppressHydrationWarning
     >
       <body className="flex min-h-svh flex-col">
+        <Script id="theme" strategy="beforeInteractive">
+          {`try{if(localStorage.getItem("theme")==="dark")document.documentElement.classList.add("dark")}catch(e){}`}
+        </Script>
         <a
           href="#main-content"
           className="fixed left-4 top-4 z-[100] -translate-y-16 rounded-md border border-border bg-background px-4 py-2 text-chrome font-medium text-foreground outline-none transition-transform focus:translate-y-0 focus-visible:ring-3 focus-visible:ring-ring/50"

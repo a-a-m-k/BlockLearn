@@ -1,10 +1,10 @@
 .courseHome {
   --nav-h: 76px;
   min-height: 100vh;
-  color: #f4f6fa;
+  color: #111318;
   background:
     radial-gradient(circle at 75% 7%, rgb(25 91 196 / 10%), transparent 24%),
-    #050607;
+    #ffffff;
 }
 
 :global(html):has(.courseHome) {
@@ -25,7 +25,7 @@
   display: flex;
   align-items: center;
   gap: 12px;
-  color: #f7f8fb;
+  color: #111318;
   text-decoration: none;
 }
 
@@ -42,6 +42,7 @@
 .homeLogo svg {
   width: 20px;
   height: 20px;
+  color: #fff;
 }
 
 .homeLogo strong {
@@ -49,14 +50,20 @@
   letter-spacing: -0.02em;
 }
 
+.homeNavEnd {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
 .curriculumLink {
-  color: #707783;
+  color: #5c6570;
   text-decoration: none;
   font-size: 11px;
 }
 
 .curriculumLink:hover {
-  color: #fff;
+  color: #111318;
 }
 
 .homeMain {
@@ -73,7 +80,7 @@
   display: grid;
   grid-template-columns: 1.05fr 0.95fr;
   align-items: center;
-  border-bottom: 1px solid #23262b;
+  border-bottom: 1px solid #e2e4e8;
   overflow: hidden;
   scroll-snap-align: start;
   scroll-margin-top: var(--nav-h);
@@ -90,10 +97,10 @@
   display: flex;
   align-items: center;
   gap: 7px;
-  border: 1px solid #2b3037;
+  border: 1px solid #d8dbe0;
   border-radius: 20px;
-  color: #858d99;
-  background: #101216;
+  color: #5c6570;
+  background: #f5f6f8;
   font-family: var(--font-space-mono);
   font-size: 8px;
   font-weight: 700;
@@ -120,7 +127,7 @@
 .courseLead {
   max-width: 690px;
   margin: 0;
-  color: #848b96;
+  color: #5c6570;
   font-size: 17px;
   line-height: 1.6;
   letter-spacing: -0.015em;
@@ -146,10 +153,10 @@
   flex: none;
   display: grid;
   place-items: center;
-  color: #6098ed;
-  border: 1px solid #253d60;
+  color: #1f6bf0;
+  border: 1px solid #c5d7f5;
   border-radius: 8px;
-  background: #0d1829;
+  background: #f3f7ff;
 }
 
 .courseBenefits svg {
@@ -169,7 +176,7 @@
 
 .courseBenefits small {
   margin-top: 3px;
-  color: #5d646f;
+  color: #5c6570;
   font-size: 9px;
 }
 
@@ -204,7 +211,7 @@
 .homeProgress > div {
   display: flex;
   justify-content: space-between;
-  color: #69717d;
+  color: #5c6570;
   font-size: 9px;
 }
 
@@ -217,11 +224,11 @@
 .homeProgress svg {
   width: 12px;
   height: 12px;
-  color: #54c38d;
+  color: #1c8f5e;
 }
 
 .homeProgress strong {
-  color: #7c8490;
+  color: #5c6570;
   font-family: var(--font-space-mono);
   font-size: 8px;
 }
@@ -232,7 +239,7 @@
   display: block;
   overflow: hidden;
   border-radius: 2px;
-  background: #24282e;
+  background: #e4e6ea;
 }
 
 .homeProgress > i span {
@@ -277,11 +284,11 @@
   z-index: 2;
   display: flex;
   flex-direction: column;
-  border: 1px solid #48678f;
-  background: rgb(8 13 22 / 92%);
+  border: 1px solid #8eadd4;
+  background: rgb(255 255 255 / 94%);
   box-shadow:
     inset 0 0 28px rgb(45 116 222 / 8%),
-    0 20px 35px rgb(0 0 0 / 45%);
+    0 20px 35px rgb(17 19 24 / 8%);
   transform: rotate(10deg) skewY(-5deg);
 }
 
@@ -289,20 +296,20 @@
 .visualBlock::after {
   content: "";
   position: absolute;
-  border: 1px solid #48678f;
+  border: 1px solid #8eadd4;
 }
 
 .visualBlock::before {
   inset: -8px 7px auto -7px;
   height: 7px;
-  background: #0c1728;
+  background: #e7eef8;
   transform: skewX(-45deg);
 }
 
 .visualBlock::after {
   inset: 7px auto -7px -7px;
   width: 6px;
-  background: #09101b;
+  background: #d5e2f4;
   transform: skewY(-45deg);
 }
 
@@ -317,7 +324,7 @@
 
 .visualBlock small {
   margin-top: 11px;
-  color: #597393;
+  color: #5c6570;
   font-family: var(--font-space-mono);
   font-size: 6px;
   font-weight: 700;
@@ -325,7 +332,7 @@
 
 .visualBlock strong {
   margin-top: 4px;
-  color: #b7cef0;
+  color: #1a3f73;
   font-family: var(--font-space-mono);
   font-size: 9px;
 }
@@ -390,15 +397,15 @@
   z-index: 5;
   padding: 11px 13px;
   border: 1px solid #2866bd;
-  background: rgb(5 10 18 / 94%);
-  box-shadow: 0 15px 35px rgb(0 0 0 / 45%);
+  background: rgb(255 255 255 / 96%);
+  box-shadow: 0 15px 35px rgb(17 19 24 / 8%);
   transform: rotate(-4deg);
   font-family: var(--font-space-mono);
 }
 
 .floatingData small {
   display: block;
-  color: #4b6283;
+  color: #5c6570;
   font-size: 6px;
   letter-spacing: 0.09em;
 }
@@ -406,21 +413,21 @@
 .floatingData span {
   display: block;
   margin-top: 7px;
-  color: #9bb8e3;
+  color: #243044;
   font-size: 7px;
 }
 
 .floatingData strong {
   display: block;
   margin-top: 3px;
-  color: #5f9cff;
+  color: #1a5fd6;
   font-size: 8px;
 }
 
 .floatingData i {
   display: block;
   margin-top: 6px;
-  color: #5bc393;
+  color: #1c8f5e;
   font-size: 6px;
   font-style: normal;
 }
@@ -459,7 +466,7 @@
 }
 
 .sectionTag {
-  color: #478eee;
+  color: #1a5fd6;
   font-family: var(--font-space-mono);
   font-size: 8px;
   font-weight: 700;
@@ -477,7 +484,7 @@
   display: flex;
   align-items: flex-start;
   gap: 10px;
-  color: #737a85;
+  color: #5c6570;
   font-size: 10px;
   line-height: 1.5;
   text-align: right;
@@ -488,9 +495,9 @@
   height: 23px;
   display: grid;
   place-items: center;
-  border: 1px solid #2d3540;
+  border: 1px solid #d5d8de;
   border-radius: 50%;
-  color: #5799f9;
+  color: #1a5fd6;
   font-family: var(--font-space-mono);
   font-size: 8px;
   font-weight: 700;
@@ -514,10 +521,10 @@
   position: relative;
   display: flex;
   flex-direction: column;
-  border: 1px solid #282b30;
+  border: 1px solid #e2e4e8;
   border-radius: 10px;
-  color: #f2f4f7;
-  background: linear-gradient(145deg, #0d0e10, #090a0c);
+  color: #111318;
+  background: linear-gradient(145deg, #ffffff, #f7f8fa);
   text-align: left;
   text-decoration: none;
   transition:
@@ -529,7 +536,7 @@
 .chapterCard:hover {
   transform: translateY(-4px);
   border-color: #3d5f91;
-  background: #0e1219;
+  background: #f4f8ff;
 }
 
 .chapterCard.current {
@@ -543,21 +550,21 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  color: #737b87;
+  color: #5c6570;
   font-family: var(--font-space-mono);
   font-size: 10px;
   font-weight: 700;
 }
 
 .current .chapterTop > span {
-  color: #65a0ff;
+  color: #1a5fd6;
 }
 
 .chapterTop i {
   padding: 4px 6px;
   border-radius: 4px;
-  color: #63a0ff;
-  background: #102c57;
+  color: #1a5fd6;
+  background: #e7f0ff;
   font-size: 6px;
   font-style: normal;
   letter-spacing: 0.08em;
@@ -582,7 +589,7 @@
   position: absolute;
   top: 6px;
   right: 0;
-  color: #4f98ff;
+  color: #1a5fd6;
 }
 
 .chapterCopy {
@@ -598,7 +605,7 @@
 
 .chapterCopy p {
   margin: 0;
-  color: #777e89;
+  color: #5c6570;
   font-size: 10.5px;
   line-height: 1.55;
 }
@@ -614,7 +621,7 @@
   display: flex;
   align-items: center;
   gap: 5px;
-  color: #606873;
+  color: #5c6570;
   font-size: 9px;
 }
 
@@ -628,9 +635,9 @@
   height: 30px;
   display: grid;
   place-items: center;
-  border: 1px solid #2c3036;
+  border: 1px solid #d5d8de;
   border-radius: 50%;
-  color: #707883;
+  color: #5c6570;
   font-style: normal;
 }
 
@@ -647,7 +654,8 @@
 
 .chapterCard:hover .chapterFooter > i {
   color: #fff;
-  border-color: #3a76c9;
+  border-color: #2879ed;
+  background: #2879ed;
 }
 
 .homeFooter {
@@ -656,8 +664,8 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  border-top: 1px solid #22252a;
-  color: #4f5660;
+  border-top: 1px solid #e2e4e8;
+  color: #5c6570;
   font-size: 9px;
 }
 
@@ -675,7 +683,7 @@
 .homeFooter button {
   padding: 0;
   border: 0;
-  color: #626a75;
+  color: #5c6570;
   background: transparent;
   text-decoration: none;
   font-size: inherit;
@@ -683,7 +691,131 @@
 
 .homeFooter a:hover,
 .homeFooter button:hover {
-  color: #fff;
+  color: #111318;
+}
+
+:global(html.dark) .courseHome {
+  color: #f4f6fa;
+  background:
+    radial-gradient(circle at 75% 7%, rgb(25 91 196 / 10%), transparent 24%),
+    #050607;
+}
+
+:global(html.dark) .homeLogo,
+:global(html.dark) .curriculumLink:hover,
+:global(html.dark) .homeFooter a:hover,
+:global(html.dark) .homeFooter button:hover {
+  color: #f7f8fb;
+}
+
+:global(html.dark) .curriculumLink,
+:global(html.dark) .courseLead,
+:global(html.dark) .courseBenefits small,
+:global(html.dark) .homeProgress > div,
+:global(html.dark) .homeProgress strong,
+:global(html.dark) .visualBlock small,
+:global(html.dark) .floatingData small,
+:global(html.dark) .pathHeading > p,
+:global(html.dark) .chapterTop,
+:global(html.dark) .chapterCopy p,
+:global(html.dark) .chapterFooter > span,
+:global(html.dark) .chapterFooter > i,
+:global(html.dark) .homeFooter,
+:global(html.dark) .homeFooter a,
+:global(html.dark) .homeFooter button {
+  color: #848b96;
+}
+
+:global(html.dark) .courseHero {
+  border-bottom-color: #23262b;
+}
+
+:global(html.dark) .courseBadge {
+  border-color: #2b3037;
+  color: #858d99;
+  background: #101216;
+}
+
+:global(html.dark) .courseBenefits > div > span {
+  color: #6098ed;
+  border-color: #253d60;
+  background: #0d1829;
+}
+
+:global(html.dark) .homeProgress svg,
+:global(html.dark) .floatingData i {
+  color: #54c38d;
+}
+
+:global(html.dark) .homeProgress > i {
+  background: #24282e;
+}
+
+:global(html.dark) .visualBlock,
+:global(html.dark) .visualBlock::before,
+:global(html.dark) .visualBlock::after {
+  border-color: #48678f;
+}
+
+:global(html.dark) .visualBlock {
+  background: rgb(8 13 22 / 92%);
+  box-shadow:
+    inset 0 0 28px rgb(45 116 222 / 8%),
+    0 20px 35px rgb(0 0 0 / 45%);
+}
+
+:global(html.dark) .visualBlock::before {
+  background: #0c1728;
+}
+
+:global(html.dark) .visualBlock::after {
+  background: #09101b;
+}
+
+:global(html.dark) .visualBlock strong,
+:global(html.dark) .floatingData span {
+  color: #b7cef0;
+}
+
+:global(html.dark) .floatingData {
+  background: rgb(5 10 18 / 94%);
+  box-shadow: 0 15px 35px rgb(0 0 0 / 45%);
+}
+
+:global(html.dark) .floatingData strong,
+:global(html.dark) .sectionTag,
+:global(html.dark) .pathHeading > p span,
+:global(html.dark) .current .chapterTop > span,
+:global(html.dark) .chapterTop i,
+:global(html.dark) .chapterArt > svg {
+  color: #65a0ff;
+}
+
+:global(html.dark) .pathHeading > p span {
+  border-color: #2d3540;
+}
+
+:global(html.dark) .chapterCard {
+  border-color: #282b30;
+  color: #f2f4f7;
+  background: linear-gradient(145deg, #0d0e10, #090a0c);
+}
+
+:global(html.dark) .chapterCard:hover {
+  border-color: #3d5f91;
+  background: #0e1219;
+}
+
+:global(html.dark) .chapterTop i {
+  background: #102c57;
+}
+
+:global(html.dark) .chapterFooter > i {
+  border-color: #2c3036;
+}
+
+:global(html.dark) .homeFooter {
+  border-top-color: #22252a;
 }
 
 @media (max-width: 1100px) {
@@ -720,6 +852,10 @@
 
   .curriculumLink {
     display: none;
+  }
+
+  .homeNavEnd {
+    gap: 0;
   }
 
   .homeMain {
