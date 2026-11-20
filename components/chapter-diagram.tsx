@@ -35,6 +35,30 @@ const DistributedLedgerBlock = dynamic(
   { loading: DiagramLoading, ssr: true },
 );
 
+const ArchitectureCompare = dynamic(
+  () =>
+    import("@/components/fundamentals/architecture-compare").then(
+      (module) => module.ArchitectureCompare,
+    ),
+  { loading: DiagramLoading, ssr: true },
+);
+
+const NetworkPropagation = dynamic(
+  () =>
+    import("@/components/fundamentals/network-propagation").then(
+      (module) => module.NetworkPropagation,
+    ),
+  { loading: DiagramLoading, ssr: true },
+);
+
+const NetworkTypes = dynamic(
+  () =>
+    import("@/components/fundamentals/network-types").then(
+      (module) => module.NetworkTypes,
+    ),
+  { loading: DiagramLoading, ssr: true },
+);
+
 const HashChainBlock = dynamic(
   () =>
     import("@/components/hash-chain").then((module) => module.HashChainBlock),
@@ -118,6 +142,9 @@ const DIAGRAM_RENDERERS: {
 } = {
   "owe-ledger": (block) => <OweLedgerBlock block={block} />,
   "distributed-ledger": (block) => <DistributedLedgerBlock block={block} />,
+  "architecture-compare": () => <ArchitectureCompare />,
+  "network-propagation": () => <NetworkPropagation />,
+  "network-types": () => <NetworkTypes />,
   "hash-chain": () => <HashChainBlock />,
   "hash-check": () => <HashCheckBlock />,
   "create-transaction": (block) => <CreateTransactionBlock block={block} />,

@@ -3,6 +3,9 @@ import type { ContentBlock } from "@/lib/chapter-content";
 const DIAGRAM_BLOCK_TYPES = [
   "owe-ledger",
   "distributed-ledger",
+  "architecture-compare",
+  "network-propagation",
+  "network-types",
   "hash-chain",
   "hash-check",
   "create-transaction",

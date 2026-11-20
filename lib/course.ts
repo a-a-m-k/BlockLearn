@@ -25,8 +25,8 @@ const chapterDefinitions = [
     title: "What is Blockchain?",
     slug: "what-is-blockchain",
     description:
-      "Alice, Bob, Emma, and Alex need a shared ledger of expenses. Blockchain to the rescue.",
-    readMinutes: 6,
+      "What a blockchain is, why a single record-keeper concentrates trust, and how public and private networks differ.",
+    readMinutes: 8,
     icon: BookOpenIcon,
     image: {
       src: "/images/chapter-blockchain.svg",

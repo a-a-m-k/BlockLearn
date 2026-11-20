@@ -8,6 +8,9 @@ const WORDS_PER_MINUTE = 200;
 const INTERACTIVE_SECONDS: Partial<Record<ContentBlock["type"], number>> = {
   "owe-ledger": 25,
   "distributed-ledger": 40,
+  "architecture-compare": 35,
+  "network-propagation": 30,
+  "network-types": 30,
   "hash-chain": 30,
   "hash-check": 35,
   "create-transaction": 45,

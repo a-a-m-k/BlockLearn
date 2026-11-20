@@ -54,6 +54,9 @@ export type ContentBlock =
       type: "distributed-ledger";
       entries: { from: string; to: string; amount: string }[];
     }
+  | { type: "architecture-compare" }
+  | { type: "network-propagation" }
+  | { type: "network-types" }
   | { type: "hash-chain" }
   | { type: "hash-check" }
   | {

@@ -42,45 +42,44 @@ const quizzesByChapterSlug: Record<ChapterSlug, ChapterQuiz> = {
       },
       {
         question:
-          "If someone writes false who-owes-whom entries onto a public blockchain, what is still true?",
+          "A bank keeps its ledger on servers in several cities and only the bank may approve an entry. What is accurate?",
         options: [
           {
             id: "a",
-            text: "The chain magically corrects the amounts to the real-world truth.",
+            text: "The system is decentralized because the data is not on one machine.",
           },
           {
             id: "b",
-            text: "The network can still agree on that history—so garbage in can become garbage on-chain.",
+            text: "The system is distributed, and control is still centralized.",
           },
           {
             id: "c",
-            text: "False entries are impossible because hashes encrypt every line.",
+            text: "The system is a public blockchain because customers can read their balance.",
           },
         ],
         correctOptionId: "b",
         explanation:
-          "A blockchain makes an agreed history tamper-evident. It does not guarantee that the original data was true.",
+          "Distribution describes where the machines are. Decentralization describes who may decide. One operator can run many servers.",
       },
       {
-        question:
-          "In the shared-notebook diagram, you change an amount on Alice’s copy only. What is true before anyone accepts that edit?",
+        question: "How does a public blockchain differ from a private one?",
         options: [
           {
             id: "a",
-            text: "Every notebook updates to her new amount immediately.",
+            text: "Anyone may join a public network and read its ledger. A private network restricts who may participate.",
           },
           {
             id: "b",
-            text: "The other copies still show the old amount — one quiet edit does not become the group’s record.",
+            text: "A public blockchain stores coins, and a private blockchain stores only text.",
           },
           {
             id: "c",
-            text: "Bob’s notebook is deleted, so Alice’s copy is the only one left.",
+            text: "A private blockchain has no nodes, because one company keeps the only copy.",
           },
         ],
-        correctOptionId: "b",
+        correctOptionId: "a",
         explanation:
-          "Changing one copy is a local cheat. The others keep the shared amounts until the group accepts a new entry.",
+          "The difference is participation and control. Both kinds still run nodes and follow shared rules. A private ledger is not the same as Bob’s single notebook.",
       },
     ],
   },
