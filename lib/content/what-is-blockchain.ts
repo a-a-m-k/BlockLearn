@@ -40,7 +40,7 @@ export const whatIsBlockchainBlocks: ContentBlock[] = [
     blocks: [
       {
         type: "paragraph",
-        text: "They do not want Bob to be the only writer, so each of them keeps the same list. A new debt counts only when it lands in every notebook. Change an amount on Alice’s copy alone. The others still hold the shared list, so her notebook snaps back. Then broadcast the next debt and watch it arrive on all four copies.",
+        text: "They do not want Bob to be the only writer, so each of them keeps the same list. A new debt counts only when it lands in every notebook. Broadcast the next debt and watch it arrive on all four copies.",
       },
       {
         type: "distributed-ledger",

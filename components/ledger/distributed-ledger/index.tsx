@@ -113,8 +113,8 @@ export function DistributedLedgerBlock({ block }: DistributedLedgerBlockProps) {
             : "All sample entries broadcast"}
         </Button>
         <p className="caption flex-1 text-muted-foreground">
-          Edit Alice&apos;s amounts to try cheating, or broadcast a new
-          who-owes-whom entry to every copy.
+          Broadcast a new who-owes-whom entry and watch it land on every
+          copy.
         </p>
       </div>
 

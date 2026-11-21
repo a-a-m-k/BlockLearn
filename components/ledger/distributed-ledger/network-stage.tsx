@@ -179,7 +179,7 @@ export function NetworkStage({
         "@container relative mx-auto w-full overflow-hidden text-muted-foreground",
         "md:max-w-3xl lg:max-w-4xl xl:max-w-5xl 2xl:max-w-6xl",
       )}
-      aria-label="Distributed notebooks. Edit Alice's copy to cheat, or broadcast a new transaction to everyone."
+      aria-label="Distributed notebooks. Broadcast a new transaction to every copy."
     >
       <div ref={network.ref} className="relative overflow-hidden">
         <div

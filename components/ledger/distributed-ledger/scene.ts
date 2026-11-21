@@ -140,6 +140,6 @@ export function peerCopyPresentation(
       isCheater && status === "mismatch"
         ? ("destructive" as const)
         : ("default" as const),
-    editable: isCheater && status !== "broadcasting",
+    editable: false,
   };
 }
