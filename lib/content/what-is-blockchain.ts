@@ -3,58 +3,17 @@ import type { ContentBlock } from "@/lib/content/blocks";
 export const whatIsBlockchainBlocks: ContentBlock[] = [
   {
     type: "section",
-    eyebrow: "01 — Definition",
-    title: "What is a blockchain?",
+    eyebrow: "01 — The notebook",
+    title: "One list of who owes whom",
     blocks: [
       {
         type: "paragraph",
-        text: "Suppose a group needs one record of who paid whom. If each person keeps a private note, the notes drift apart. A blockchain is one way to keep a **single history** that many participants can check.",
-      },
-      {
-        type: "callout",
-        title: "Definition",
-        text: "A **blockchain** is a type of distributed ledger in which records are grouped into blocks, cryptographically linked, and maintained by a network according to a shared set of rules.",
-      },
-      {
-        type: "paragraph",
-        text: "Four ideas sit inside that sentence. The rest of this chapter unpacks them. Later chapters cover how the links and the rules are built.",
-      },
-      {
-        type: "list",
-        items: [
-          {
-            label: "Shared record keeping",
-            text: "The history is one list the participants treat as the record, not a private file on one computer.",
-          },
-          {
-            label: "Many copies",
-            text: "Several participants store the data. Losing one machine does not erase the record.",
-          },
-          {
-            label: "Cryptographic linking",
-            text: "Each new block refers to the one before it. A quiet rewrite of an old block no longer matches the links. How that link is calculated is the next chapter.",
-          },
-          {
-            label: "Shared rules",
-            text: "The network accepts an update only when it follows the rules every node already knows.",
-          },
-        ],
-      },
-    ],
-  },
-  {
-    type: "section",
-    eyebrow: "02 — Centralized systems",
-    title: "One notebook, one keeper",
-    blocks: [
-      {
-        type: "paragraph",
-        text: "Alice, Bob, Emma, and Alex are back from a trip. They need one list of **who owes whom**. Bob offers to keep the notebook. Everyone else reads from him.",
+        text: "Alice, Bob, Emma, and Alex are back from a trip. They need one list of who owes whom. If each person keeps a private note, the notes drift apart. Bob offers to keep the notebook. Everyone else reads that ledger from him.",
       },
       {
         type: "callout",
         title: "What is a ledger?",
-        text: "A **ledger** is an ordered list of records—here, debts. Bob’s notebook is a ledger with a single writer.",
+        text: "A **ledger** is an ordered list of records. Here the lines are debts, and Bob is the only writer.",
       },
       {
         type: "owe-ledger",
@@ -66,92 +25,22 @@ export const whatIsBlockchainBlocks: ContentBlock[] = [
       },
       {
         type: "paragraph",
-        text: "This is a **centralized** system. One authority holds the official copy and decides what gets written. Banks, universities, and airlines work this way, and it is often the right design: one operator, one procedure, fast answers.",
+        text: "Edit an amount above. The number changes because Bob is the only writer. If he changes a line, loses the notebook, or will not show it, the others have no second copy to check.",
       },
       {
         type: "paragraph",
-        text: "The design also concentrates trust. Participants must believe Bob will not change a line, lose the notebook, or refuse to show it. Those are **governance** assumptions, not a claim that every central operator is careless.",
-      },
-      {
-        type: "list",
-        items: [
-          {
-            label: "Single point of failure",
-            text: "If the only copy is lost or the keeper is unreachable, the record is gone or frozen.",
-          },
-          {
-            label: "Availability",
-            text: "The group can read the ledger only while Bob’s notebook is available.",
-          },
-          {
-            label: "Control",
-            text: "Bob can alter an entry, and the others have no second copy to compare.",
-          },
-        ],
-      },
-      {
-        type: "paragraph",
-        text: "Edit an amount in the notebook above. The number changes because Bob is the only writer. A blockchain is the group’s alternative when they do not want that concentration of control—not a replacement for every centralized system.",
+        text: "Banks, universities, and airlines often keep a record this way. One operator can answer quickly. The group still has to trust that operator with the only copy. The rest of this chapter follows Alice, Bob, Emma, and Alex when they do not want that.",
       },
     ],
   },
   {
     type: "section",
-    eyebrow: "03 — Architectures",
-    title: "Centralized, distributed, and decentralized",
+    eyebrow: "02 — Copies",
+    title: "Each person keeps a copy",
     blocks: [
       {
         type: "paragraph",
-        text: "These three words are often used as if they were the same. They describe different things: where the machines are, and who is allowed to decide.",
-      },
-      {
-        type: "architecture-compare",
-      },
-      {
-        type: "list",
-        items: [
-          {
-            label: "Centralized",
-            text: "Control sits with one authority. Clients send updates to that authority’s system.",
-          },
-          {
-            label: "Distributed",
-            text: "The work or the data is spread across multiple machines. One organization can still own every machine.",
-          },
-          {
-            label: "Decentralized",
-            text: "No single participant has the authority to accept updates alone. Decisions follow rules the peers share.",
-          },
-        ],
-      },
-      {
-        type: "callout",
-        title: "Distributed is not decentralized",
-        text: "A bank can run its ledger on servers in several cities. That system is distributed. It stays centralized if the bank alone decides which entries are official.",
-      },
-    ],
-  },
-  {
-    type: "section",
-    eyebrow: "04 — Ledgers and nodes",
-    title: "Copies, nodes, and peer-to-peer networks",
-    blocks: [
-      {
-        type: "paragraph",
-        text: "A **distributed ledger** is a record stored and updated across multiple participants, so the group is not relying on one notebook. In the trip example, Alice, Bob, Emma, and Alex each keep a copy.",
-      },
-      {
-        type: "callout",
-        title: "What is a node?",
-        text: "A **node** is a computer running the network’s software. It stores a copy of the ledger, checks proposed updates against the rules, and exchanges messages with other nodes. Each notebook below is one node.",
-      },
-      {
-        type: "paragraph",
-        text: "They talk **peer to peer**: computer to computer, with no company database in the middle. A new IOU (“I owe you”) is useful only if the copies still match after it arrives.",
-      },
-      {
-        type: "paragraph",
-        text: "Try two things. Change an amount on Alice’s copy alone, and the others stay put. Then broadcast a new IOU and watch it land on every copy.",
+        text: "They do not want Bob to be the only writer, so each of them keeps the same list. A new debt counts only when it lands in every notebook. Change an amount on Alice’s copy alone. The others still hold the shared list, so her notebook snaps back. Then broadcast the next debt and watch it arrive on all four copies.",
       },
       {
         type: "distributed-ledger",
@@ -162,38 +51,64 @@ export const whatIsBlockchainBlocks: ContentBlock[] = [
       },
       {
         type: "paragraph",
-        text: "A quiet edit on one notebook is visible as a mismatch. It is not yet proof of which copy is right. Linking blocks so a rewrite shows up, and agreeing who may add the next block, are the next two chapters.",
+        text: "Each of those notebooks is a **node**. It stores the list and passes a new line to the others. There is no fifth notebook in the middle that the group has to trust.",
       },
       {
         type: "paragraph",
-        text: "On a larger network, a node does not send every update to everyone at once. It tells its neighbors. Those neighbors tell theirs. That is how information **propagates**.",
+        text: "The broadcast above can reach all four because the group is small. On a larger network Alice still does not call everyone. She tells the people next to her, and they tell theirs. Send Alice’s update and watch that same kind of new line travel from neighbor to neighbor.",
+      },
+      { type: "network-propagation" },
+    ],
+  },
+  {
+    type: "section",
+    eyebrow: "03 — Who decides",
+    title: "One keeper, many machines, no single boss",
+    blocks: [
+      {
+        type: "paragraph",
+        text: "The four copies raise the next question: who is allowed to decide that a new line counts? Bob’s notebook put that decision in one person’s hands. A bank can keep this same ledger on computers in several cities. One office can go down and the record remains. The bank still decides which line is official.",
       },
       {
-        type: "network-propagation",
+        type: "paragraph",
+        text: "The diagram is those two answers, plus the copies you just used. **Centralized** is Bob: everyone asks one keeper. **Distributed** is the bank’s computers: the list is copied, and one organization still decides. **Decentralized** is Alice, Bob, Emma, and Alex: a new line counts only when the copies accept it together.",
+      },
+      { type: "architecture-compare" },
+    ],
+  },
+  {
+    type: "section",
+    eyebrow: "04 — The name",
+    title: "What a blockchain is",
+    blocks: [
+      {
+        type: "paragraph",
+        text: "The four notebooks put the last two arrangements together. The ledger is **distributed**, because each friend keeps a copy. It is **decentralized**, because a new line counts only when the copies accept it together. That pairing is a **blockchain**. The bank’s computers are distributed too, and the bank still decides, so those computers are not a blockchain.",
+      },
+      {
+        type: "paragraph",
+        text: "One question is still open: who else is allowed to keep a copy.",
       },
     ],
   },
   {
     type: "section",
-    eyebrow: "05 — Network types",
+    eyebrow: "05 — Who may join",
     title: "Public, private, and consortium",
     blocks: [
       {
         type: "paragraph",
-        text: "“Blockchain” names the data structure and the shared rules. It does not say who may join. Participation is a separate design choice.",
-      },
-      {
-        type: "network-types",
+        text: "The four friends already hold copies of the same debts, and nobody else was invited. That ledger is **private**. Only Alice, Bob, Emma, and Alex may keep a copy. A stranger cannot open a fifth notebook and join.",
       },
       {
         type: "paragraph",
-        text: "A public network lets anyone read the ledger and run a node. A private network limits that to one organization. A consortium network limits it to a known group of organizations, who share control. None of these labels says which asset, if any, the ledger tracks.",
+        text: "A **public** ledger works the other way. **Bitcoin** is one: anyone can read the history and run a node, and no company has to approve them. A **consortium** is a known group of organizations that share one ledger and the choice of who may join. **Partior** is one: several banks keep a shared record of payments between them. A person on the street does not run a node there.",
       },
       {
-        type: "callout",
-        title: "Where this course goes next",
-        text: "The copies solve who keeps the record. They do not yet show a quiet edit. Next: **hashes**, fingerprints that change when an old line changes.",
+        type: "paragraph",
+        text: "Step through the diagram. Each row asks who may join, who may read, and who may check a new line. The trip notebooks are the private case. Bitcoin is the public case. Partior is the consortium case.",
       },
+      { type: "network-types" },
     ],
   },
 ];

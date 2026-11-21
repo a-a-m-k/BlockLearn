@@ -40,7 +40,7 @@ const TYPES = [
     id: "public",
     label: "Public",
     title: "Public blockchain",
-    note: "Open network. Anyone can join and participate, following the network’s rules.",
+    note: "Open network. Bitcoin is one: anyone can read the history and run a node.",
     cells: {
       join: "anyone",
       read: "anyone",
@@ -52,19 +52,19 @@ const TYPES = [
     id: "private",
     label: "Private",
     title: "Private blockchain",
-    note: "Restricted network, controlled by one organization. Participation requires approval.",
+    note: "Only invited people may join. The four friends’ shared notebooks are this case.",
     cells: {
       join: "invited members",
       read: "members only",
       validate: "authorized nodes",
-      control: "one organization",
+      control: "the invited members",
     },
   },
   {
     id: "consortium",
     label: "Consortium",
     title: "Consortium blockchain",
-    note: "Shared network, run by a group of organizations that set the rules together.",
+    note: "A known group of organizations shares the ledger. Partior is one: several banks settle payments together.",
     cells: {
       join: "member organizations",
       read: "members (and sometimes their customers)",

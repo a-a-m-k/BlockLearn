@@ -79,7 +79,7 @@ const quizzesByChapterSlug: Record<ChapterSlug, ChapterQuiz> = {
         ],
         correctOptionId: "a",
         explanation:
-          "The difference is participation and control. Both kinds still run nodes and follow shared rules. A private ledger is not the same as Bob’s single notebook.",
+          "The difference is who may participate. Bitcoin is public: anyone may join and read. The friends’ shared notebooks are private: only they were invited. That is different from Bob keeping the only notebook.",
       },
     ],
   },
