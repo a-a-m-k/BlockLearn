@@ -71,6 +71,26 @@ const HashCheckBlock = dynamic(
   { loading: DiagramLoading, ssr: true },
 );
 
+const BlockAnatomy = dynamic(
+  () => import("@/components/block-anatomy").then((module) => module.BlockAnatomy),
+  { loading: DiagramLoading, ssr: true },
+);
+
+const ChainLink = dynamic(
+  () => import("@/components/chain-tamper/link-explorer").then((module) => module.ChainLink),
+  { loading: DiagramLoading, ssr: true },
+);
+
+const MerkleTree = dynamic(
+  () => import("@/components/merkle-tree").then((module) => module.MerkleTree),
+  { loading: DiagramLoading, ssr: true },
+);
+
+const TamperDetect = dynamic(
+  () => import("@/components/chain-tamper").then((module) => module.TamperDetect),
+  { loading: DiagramLoading, ssr: true },
+);
+
 const CreateTransactionBlock = dynamic(
   () =>
     import("@/components/create-transaction").then(
@@ -147,6 +167,10 @@ const DIAGRAM_RENDERERS: {
   "network-types": () => <NetworkTypes />,
   "hash-chain": () => <HashChainBlock />,
   "hash-check": () => <HashCheckBlock />,
+  "block-anatomy": () => <BlockAnatomy />,
+  "chain-link": () => <ChainLink />,
+  "merkle-tree": () => <MerkleTree />,
+  "tamper-detect": () => <TamperDetect />,
   "create-transaction": (block) => <CreateTransactionBlock block={block} />,
   "explore-transaction": (block) => <ExploreTransactionBlock block={block} />,
   "consensus-compare": (block) => <ConsensusComparePanel block={block} />,

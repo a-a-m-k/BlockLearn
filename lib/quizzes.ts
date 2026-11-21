@@ -86,62 +86,62 @@ const quizzesByChapterSlug: Record<ChapterSlug, ChapterQuiz> = {
   "blocks-and-hashes": {
     questions: [
       {
-        question: "Why do hashes make a blockchain tamper-evident?",
+        question: "Why group records into a block?",
         options: [
-          {
-            id: "a",
-            text: "They encrypt every transaction so nobody can read it",
-          },
-          {
-            id: "b",
-            text: "Changing old data changes its hash and breaks later links",
-          },
-          { id: "c", text: "They delete invalid blocks automatically" },
+          { id: "a", text: "So the ledger’s history can be handled as ordered batches." },
+          { id: "b", text: "So each payment is encrypted and only Alice can read it." },
+          { id: "c", text: "So every blockchain is required to use the same header." },
         ],
-        correctOptionId: "b",
+        correctOptionId: "a",
         explanation:
-          "Hashes link blocks. Change old data and later blocks no longer match—so the network can spot the edit.",
+          "A block is a collection of records. Protocols differ in what else they store, but the batch is what gives the history a unit to order and check.",
       },
       {
-        question: "What does a hash do in this course?",
+        question: "What is true of a cryptographic hash?",
         options: [
-          {
-            id: "a",
-            text: "It hides the block’s contents so only Alice can read them.",
-          },
+          { id: "a", text: "It encrypts the record so it can be unlocked later." },
           {
             id: "b",
-            text: "It fingerprints the data so any change produces a different result.",
+            text: "The same input always yields the same fixed-length fingerprint, and a small change yields a different one.",
           },
-          {
-            id: "c",
-            text: "It chooses who may propose the next block.",
-          },
+          { id: "c", text: "Every blockchain uses SHA-256 for this fingerprint." },
         ],
         correctOptionId: "b",
         explanation:
-          "Hashing is a fingerprint, not encryption. Same data → same hash; change the data → a different hash.",
+          "Hashing is deterministic and fixed-length, and it is not encryption. SHA-256 is one example of a hash function, not a rule for every protocol.",
       },
       {
-        question:
-          "In the hash diagram, Alice’s payment changes from $22 to $220. What happens?",
+        question: "What does a previous-block reference do, where a protocol uses one?",
         options: [
-          {
-            id: "a",
-            text: "The fingerprint stays the same, because the names on the block did not change.",
-          },
-          {
-            id: "b",
-            text: "The new fingerprint no longer matches what the next block expects, so this copy is invalid.",
-          },
-          {
-            id: "c",
-            text: "The network rewrites the next block so the new amount is accepted automatically.",
-          },
+          { id: "a", text: "It commits the next block to the earlier block’s hash." },
+          { id: "b", text: "It stores the name of the person who was paid the most." },
+          { id: "c", text: "It guarantees every network will accept this copy." },
         ],
-        correctOptionId: "b",
+        correctOptionId: "a",
         explanation:
-          "The fingerprint is of the whole block, including the amount. Change $22 and the result no longer matches the link the next block would store.",
+          "The reference is a fingerprint of the earlier block. If that block changes, the stored reference no longer matches. Not every protocol links blocks identically.",
+      },
+      {
+        question: "What does a Merkle root summarize?",
+        options: [
+          { id: "a", text: "A single hash built by pairing hashes of the records." },
+          { id: "b", text: "Only the first record in the block." },
+          { id: "c", text: "The consensus rule that picks the next block." },
+        ],
+        correctOptionId: "a",
+        explanation:
+          "Leaves hash the records, parents hash pairs of those hashes, and the last hash is the root. Checking one record follows its path. The exact construction varies by protocol.",
+      },
+      {
+        question: "After an earlier block’s data changes, what is true?",
+        options: [
+          { id: "a", text: "Its hash changes, and later references still holding the old hash no longer match." },
+          { id: "b", text: "The hash stays the same, so nobody can see the edit." },
+          { id: "c", text: "The network automatically accepts the edited copy as the new history." },
+        ],
+        correctOptionId: "a",
+        explanation:
+          "The mismatch shows that this copy was edited. Rebuilding later links is a separate step, and which history the network accepts is a consensus question.",
       },
     ],
   },

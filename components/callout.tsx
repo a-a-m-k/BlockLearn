@@ -14,6 +14,11 @@ const TONE = {
     icon: "text-destructive",
     title: "text-foreground",
   },
+  notice: {
+    shell: "items-start rounded-lg border-foreground/15 bg-accent",
+    icon: "text-brand-text",
+    title: "text-foreground",
+  },
   pow: {
     shell: "border-pow/30 bg-pow/10",
     icon: "text-pow",
@@ -60,7 +65,7 @@ export function Callout({
           aria-hidden
         />
       ) : null}
-      <p className="min-w-0 text-foreground/90">
+      <p className="min-w-0 text-pretty text-foreground/90">
         {titleLabel ? (
           <span className={cn("font-semibold", styles.title)}>
             {titleLabel}{" "}

@@ -400,3 +400,112 @@
     }
   }
 }
+
+/* Hash laboratory: bits-changed ring. --bits is set from the progress value. */
+@property --bits {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+
+.hash-bits-ring {
+  --size: 4.5rem;
+  --thickness: 0.5rem;
+  --track-color: color-mix(in oklab, var(--muted-foreground) 28%, var(--background));
+  --fill-color: var(--brand);
+  width: var(--size);
+  height: var(--size);
+  appearance: none;
+  border: 0;
+  border-radius: 50%;
+  background: conic-gradient(
+    var(--fill-color) calc(var(--bits) * 1%),
+    var(--track-color) 0
+  );
+  transition: --bits 0s ease-in-out;
+  mask-image: radial-gradient(
+    transparent calc(50% - var(--thickness)),
+    black calc(50% - var(--thickness) + 0.5px)
+  );
+
+  @media (prefers-reduced-motion: no-preference) {
+    transition-duration: 0.45s;
+  }
+
+  @supports (background-clip: border-area) {
+    border: var(--thickness) solid transparent;
+    background-clip: border-area;
+    background-origin: border-box;
+    mask-image: none;
+  }
+
+  @media (forced-colors: active) {
+    forced-color-adjust: none;
+    --fill-color: CanvasText;
+    --track-color: Canvas;
+  }
+}
+
+.hash-bits-ring::-webkit-progress-bar,
+.hash-bits-ring::-webkit-progress-value,
+.hash-bits-ring::-moz-progress-bar {
+  display: none;
+  background: none;
+}
+
+@keyframes hash-gear {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+@keyframes hash-lamp {
+  0%,
+  100% {
+    opacity: 0.4;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes hash-paper {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  45% {
+    transform: translateX(0.45rem);
+  }
+}
+
+.hash-machine.is-hashing .hash-machine-gear {
+  animation: hash-gear 0.7s linear;
+  will-change: transform;
+}
+
+.hash-machine.is-hashing .hash-machine-gear-reverse {
+  animation-direction: reverse;
+}
+
+.hash-machine.is-hashing .hash-machine-light {
+  animation: hash-lamp 0.7s ease-in-out;
+}
+
+.hash-machine.is-hashing .hash-machine-paper {
+  animation: hash-paper 0.7s ease-in-out;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hash-machine.is-hashing .hash-machine-gear,
+  .hash-machine.is-hashing .hash-machine-light,
+  .hash-machine.is-hashing .hash-machine-paper {
+    animation: none;
+    will-change: auto;
+  }
+
+  .hash-machine.is-hashing .hash-machine-light {
+    opacity: 1;
+  }
+}

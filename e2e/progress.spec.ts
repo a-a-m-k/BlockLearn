@@ -46,7 +46,7 @@ test("finishing a chapter checks it off and moves the syllabus on", async ({
     syllabus.getByRole("link", { name: /Completed\. What is Blockchain\?/ }),
   ).toBeVisible();
   await expect(
-    syllabus.getByRole("link", { name: /Blocks & Hashes/ }),
+    syllabus.getByRole("link", { name: /Blocks & Cryptography/ }),
   ).toHaveAttribute("aria-current", "step");
   await expect(
     syllabus.getByRole("link", { name: /What is Blockchain\?/ }),

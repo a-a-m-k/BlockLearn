@@ -11,18 +11,17 @@ async function editAmount(scope: Locator, who: string, value: string) {
   await field.blur();
 }
 
-test("editing a block changes its fingerprint", async ({ page }) => {
+test("editing the hash lab changes its SHA-256 result", async ({ page }) => {
   await openChapter(page, "blocks-and-hashes");
 
   const figure = page.getByRole("figure", {
-    name: /Change a transaction in a block/,
+    name: /compare SHA-256 hashes/,
   });
-  await expect(figure.getByRole("status")).toContainText("Hash matches");
+  await expect(figure.getByRole("status")).toContainText("Same input, same SHA-256");
 
-  await editAmount(figure, "Alice owes Bob", "23");
+  await figure.getByLabel("Hash input").fill("Alice pays Bob 23");
 
-  await expect(figure.getByRole("status")).toContainText("Hash doesn't match");
-  await expect(figure.getByText("Demo fingerprint, not SHA-256")).toBeVisible();
+  await expect(figure.getByRole("status")).toContainText("The hash changed");
 });
 
 test("Bob's notebook amounts can move up or down", async ({ page }) => {

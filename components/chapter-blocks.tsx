@@ -1,4 +1,4 @@
-import { SparklesIcon, TerminalIcon } from "lucide-react";
+import { InfoIcon, SparklesIcon, TerminalIcon } from "lucide-react";
 import type { ContentBlock } from "@/lib/chapter-content";
 import { Callout } from "@/components/callout";
 import { StepsPanel } from "@/components/chapter-steps";
@@ -108,8 +108,13 @@ function ContentBlockView({ block }: { block: ContentBlock }) {
     );
   }
   if (block.type === "callout") {
+    const notice = block.tone === "notice";
     return (
-      <Callout tone="brand" icon={SparklesIcon} title={block.title}>
+      <Callout
+        tone={notice ? "notice" : "brand"}
+        icon={notice ? InfoIcon : SparklesIcon}
+        title={block.title}
+      >
         {richText(block.text)}
       </Callout>
     );

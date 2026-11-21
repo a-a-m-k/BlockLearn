@@ -36,7 +36,7 @@ export type ConsensusCompareMethod = {
 export type ContentBlock =
   | { type: "paragraph"; text: string }
   | { type: "list"; items: { label: string; text: string }[] }
-  | { type: "callout"; title: string; text: string }
+  | { type: "callout"; title: string; text: string; tone?: "brand" | "notice" }
   | {
       type: "steps";
       title: string;
@@ -59,6 +59,10 @@ export type ContentBlock =
   | { type: "network-types" }
   | { type: "hash-chain" }
   | { type: "hash-check" }
+  | { type: "block-anatomy" }
+  | { type: "chain-link" }
+  | { type: "merkle-tree" }
+  | { type: "tamper-detect" }
   | {
       type: "create-transaction";
       from: string;

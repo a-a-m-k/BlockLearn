@@ -8,7 +8,7 @@ import type { ChapterSlug } from "@/lib/course";
  */
 const quizQuestionCounts = {
   "what-is-blockchain": 3,
-  "blocks-and-hashes": 3,
+  "blocks-and-hashes": 5,
   consensus: 3,
   transactions: 3,
   "smart-contracts": 3,

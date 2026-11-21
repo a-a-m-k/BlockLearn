@@ -36,11 +36,11 @@ const chapterDefinitions = [
   {
     id: "2",
     number: 2,
-    title: "Blocks & Hashes",
+    title: "Blocks & Cryptography",
     slug: "blocks-and-hashes",
     description:
-      "Change one old record. Why does every later block give the edit away?",
-    readMinutes: 4,
+      "Four payments become one block. A hash turns that block into a fingerprint, and linking fingerprints makes an edit show up.",
+    readMinutes: 10,
     icon: BlocksIcon,
     image: {
       src: "/images/chapter-hashes.svg",
