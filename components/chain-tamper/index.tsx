@@ -4,9 +4,23 @@ import { useEffect, useState } from "react";
 
 import { AmountBroadcast } from "@/components/amount-broadcast";
 import { CARD_HEADING, PANEL } from "@/components/explore-transaction/constants";
+import { StableHeight } from "@/components/fundamentals/shell";
 import { Button } from "@/components/ui/button";
 import { sha256Hex } from "@/lib/sha256";
 import { cn } from "@/lib/utils";
+
+const CHAIN_STATUS_CLASS =
+  "text-sm leading-snug text-muted-foreground sm:text-body sm:leading-[inherit]";
+
+const CHAIN_STATUS_SAMPLES = [
+  "Each block stores a reference to the previous block’s hash. On this copy, the links match.",
+  "Block #100’s hash changed. The next block still stores the old reference, so this history no longer lines up.",
+  "Later blocks now cite the new hashes. That rewrites this copy’s links. It does not decide which history a network will accept.",
+].map((text) => (
+  <p key={text} className={CHAIN_STATUS_CLASS}>
+    {text}
+  </p>
+));
 
 const SEEDS = [
   { number: 100, records: ["Alex pays Emma 4"] },
@@ -136,16 +150,15 @@ export function ChainDiagram({ mode }: { mode: "link" | "detect" }) {
           );
         })}
       </ol>
-      <p
-        role="status"
-        className="mt-2.5 text-sm leading-snug text-muted-foreground sm:mt-4 sm:text-body sm:leading-[inherit]"
-      >
-        {rebuilt
-          ? "Later blocks now cite the new hashes. That rewrites this copy’s links. It does not decide which history a network will accept."
-          : linkBroken
-            ? "Block #100’s hash changed. The next block still stores the old reference, so this history no longer lines up."
-            : "Each block stores a reference to the previous block’s hash. On this copy, the links match."}
-      </p>
+      <StableHeight samples={CHAIN_STATUS_SAMPLES} className="mt-2.5 sm:mt-4">
+        <p role="status" className={CHAIN_STATUS_CLASS}>
+          {rebuilt
+            ? "Later blocks now cite the new hashes. That rewrites this copy’s links. It does not decide which history a network will accept."
+            : linkBroken
+              ? "Block #100’s hash changed. The next block still stores the old reference, so this history no longer lines up."
+              : "Each block stores a reference to the previous block’s hash. On this copy, the links match."}
+        </p>
+      </StableHeight>
     </figure>
   );
 }

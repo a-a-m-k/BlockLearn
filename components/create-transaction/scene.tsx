@@ -33,7 +33,7 @@ export function LifecycleScene({
       <div className="min-w-0 rounded-md border border-muted-foreground/50 p-2.5 sm:p-3">
         <p className="font-mono caption text-brand-text">transaction</p>
         <dl className="mt-1.5 flex flex-col gap-1 sm:mt-2 sm:gap-1.5">
-          <Row label="Asset" value={block.asset} />
+          <Row label="Amount" value={block.asset} />
           <Row label="Action" value={block.action} />
           <Row label="From" value={block.from} />
           <Row label="To" value={block.to} />
@@ -134,21 +134,16 @@ function CreatedArt({ reduce }: { reduce: boolean }) {
 
       <g transform="translate(48 80)">
         <rect width="56" height="34" rx="6" fill="var(--stake)" stroke="var(--stake)" />
-        <path
-          d="M0 12h56M18 0v34M38 0v34"
-          stroke="var(--stake-foreground)"
-          strokeOpacity="0.35"
-          strokeWidth="1.4"
-        />
         <text
           x="28"
-          y="23"
+          y="21"
           textAnchor="middle"
-          fontSize="7"
+          fontSize="11"
+          fontWeight="700"
           fontFamily="ui-monospace, monospace"
           fill="var(--stake-foreground)"
         >
-          SH-2048
+          $22
         </text>
       </g>
 
@@ -389,7 +384,7 @@ function ValidatedArt({ reduce }: { reduce: boolean }) {
   const checks = [
     { label: "Authorization", y: 28, delay: 0 },
     { label: "Format", y: 62, delay: 0.15 },
-    { label: "Custody rule", y: 96, delay: 0.3 },
+    { label: "Balance check", y: 96, delay: 0.3 },
   ];
 
   return (
@@ -496,21 +491,16 @@ function IncludedArt({ reduce }: { reduce: boolean }) {
           fill="var(--stake)"
           stroke="var(--stake)"
         />
-        <path
-          d="M98 62h32M108 52v22M120 52v22"
-          stroke="var(--stake-foreground)"
-          strokeOpacity="0.4"
-          strokeWidth="1.1"
-        />
         <text
           x="114"
           y="66"
           textAnchor="middle"
-          fontSize="6"
+          fontSize="9"
+          fontWeight="700"
           fontFamily="ui-monospace, monospace"
           fill="var(--stake-foreground)"
         >
-          SH-2048
+          $22
         </text>
         <circle cx="130" cy="46" r="7" fill="var(--success)" />
         <path
@@ -547,7 +537,7 @@ function IncludedArt({ reduce }: { reduce: boolean }) {
         fontWeight="600"
         fill="var(--brand-text)"
       >
-        SH-2048 inside the accepted block
+        Alice → Bob $22 in the accepted block
       </text>
     </svg>
   );

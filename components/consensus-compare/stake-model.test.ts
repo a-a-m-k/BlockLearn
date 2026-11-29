@@ -4,8 +4,9 @@ import {
   advanceStakeHighlight,
   coinCount,
   selectedIndex,
-  stakeLabel,
+  stakeAmountLabel,
   stakeSnapshot,
+  stakeStatusLabel,
   stakeStepMs,
   validatorMood,
 } from "./stake-model";
@@ -87,7 +88,8 @@ describe("stake selection", () => {
       "happy",
     );
     expect(coinCount(40, 80)).toBe(3);
-    expect(stakeLabel(true)).toBe("Ready");
-    expect(stakeLabel(false)).toBe("Stake");
+    expect(stakeAmountLabel(120)).toBe("120 ETH");
+    expect(stakeStatusLabel(true)).toBe("Waiting for draw…");
+    expect(stakeStatusLabel(false)).toBe("Ready");
   });
 });

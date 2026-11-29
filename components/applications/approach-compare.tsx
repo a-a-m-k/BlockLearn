@@ -7,29 +7,29 @@ import { DiagramFrame } from "@/components/fundamentals/shell";
 
 const ROWS = [
   {
-    criterion: "Who controls the system",
-    database: "One organization operates it and decides which updates count.",
-    ledger: "The participants share membership and the acceptance rule.",
+    criterion: "Who holds the pen",
+    database: "One organization runs the server and decides which updates stick.",
+    ledger: "Independent members share the guest list and the acceptance rule.",
   },
   {
-    criterion: "A trusted operator",
-    database: "The staff already trust their own organization to keep the record.",
-    ledger: "The writers are unwilling to leave that trust with one organization.",
+    criterion: "Do writers trust one boss?",
+    database: "Yes—warehouse staff already work for the company keeping the count.",
+    ledger: "No—rival organizations refuse to hand one party the master key.",
   },
   {
-    criterion: "How an update lands",
-    database: "A person enters it, the application checks it, and the database saves it.",
-    ledger: "A participant proposes it, others verify it, and the rule accepts it.",
+    criterion: "How a new line lands",
+    database: "Scan barcode, app checks format, database saves—done.",
+    ledger: "Propose a change, wait for peers to verify, clear consensus.",
   },
   {
-    criterion: "Speed",
-    database: "High throughput and low latency are ordinary for one operator’s store.",
-    ledger: "Each accepted update waits on the network’s copies and its rule.",
+    criterion: "How fast it feels",
+    database: "Milliseconds per write and thousands of updates per second.",
+    ledger: "Noticeably slower—every update waits on copies across organizations.",
   },
   {
-    criterion: "Cost of running it",
-    database: "One system, one operator, and the coordination that organization already has.",
-    ledger: "Copies, a membership list, and ongoing agreement among the participants.",
+    criterion: "What you pay to run it",
+    database: "One server setup and normal everyday IT maintenance.",
+    ledger: "Extra nodes, governance meetings, and ongoing cross-company coordination.",
   },
 ] as const;
 
@@ -39,7 +39,7 @@ export function ApproachCompare() {
 
   return (
     <DiagramFrame
-      label="A conventional database compared with a shared ledger"
+      label="Plain database vs. shared ledger — side by side"
       className="@container/compare"
     >
       {/* Mobile: criterion cards with Database | Shared ledger side by side */}
@@ -62,7 +62,7 @@ export function ApproachCompare() {
             <div className="grid grid-cols-2 divide-x divide-border">
               <p className="flex min-w-0 flex-col gap-1 px-2.5 py-2.5 text-chrome leading-snug text-pretty text-muted-foreground">
                 <span className="caption font-semibold text-foreground">
-                  Database
+                  Plain database
                 </span>
                 {row.database}
               </p>
@@ -86,8 +86,8 @@ export function ApproachCompare() {
       >
         <table className="w-full border-collapse text-left text-body text-muted-foreground">
           <caption id={captionId} className="sr-only">
-            Conventional database compared with a shared ledger across control,
-            trust, how updates land, speed, and cost
+            Plain database compared with a shared ledger across who holds the pen,
+            trust, how updates land, speed, and operating cost
           </caption>
           <thead>
             <tr className="border-b border-border">
@@ -98,13 +98,13 @@ export function ApproachCompare() {
                 scope="col"
                 className="px-3 py-2.5 caption font-medium text-muted-foreground"
               >
-                Database
+                Plain database
               </th>
               <th
                 scope="col"
                 className="px-3 py-2.5 caption font-medium text-brand-text"
               >
-                Shared ledger
+                Shared ledger (blockchain)
               </th>
             </tr>
           </thead>

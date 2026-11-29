@@ -48,7 +48,7 @@ export function SharedHistory() {
     setRunId((id) => id + 1);
   }
 
-  const label = finished ? "Replay" : "Play simulation";
+  const label = finished ? "Replay" : "Play";
 
   return (
     <DiagramFrame
@@ -57,22 +57,22 @@ export function SharedHistory() {
     >
       <div className="@container flex min-w-0 flex-col gap-3" aria-busy={running}>
         <div className="flex flex-col gap-2.5 border-b border-border pb-3">
-          <Button
-            type="button"
-            size="sm"
-            icon={finished ? RotateCcwIcon : PlayIcon}
-            onClick={play}
-            disabled={running || reduce === null}
-            aria-describedby={statusId}
-            className="w-fit"
-          >
-            <span className="grid">
-              <span className="invisible col-start-1 row-start-1" aria-hidden="true">
-                Play simulation
-              </span>
-              <span className="col-start-1 row-start-1">{label}</span>
-            </span>
-          </Button>
+          <div className="flex items-center justify-between gap-2">
+            <p className="caption font-medium tracking-wide text-muted-foreground uppercase">
+              Shared history check
+            </p>
+            <Button
+              type="button"
+              size="sm"
+              icon={finished ? RotateCcwIcon : PlayIcon}
+              onClick={play}
+              disabled={running || reduce === null}
+              aria-describedby={statusId}
+              className="min-h-10 px-3.5"
+            >
+              {label}
+            </Button>
+          </div>
           <p id={statusId} className="caption max-w-[36ch] text-pretty text-muted-foreground @[23rem]:max-w-none">
             Alice proposes one update. Each copy checks it on its own.
           </p>

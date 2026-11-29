@@ -26,7 +26,7 @@ export function formatCompletedQuestions(
   completedQuestionCount: number,
   total = getTotalQuizQuestions(),
 ) {
-  return `${completedQuestionCount} of ${total} questions complete`;
+  return `${completedQuestionCount} of ${total} quiz questions complete`;
 }
 
 function keysForChapter(slug: ChapterSlug): string[] {

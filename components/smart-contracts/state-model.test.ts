@@ -4,12 +4,12 @@ import { STATE_CODE, STATE_ROWS, stateRevealed, stateStatus } from "./state-mode
 
 describe("swap state", () => {
   it("keeps the code fixed and moves the balances", () => {
-    expect(STATE_CODE[0]).toBe("if (ethIn >= 0.1) {");
+    expect(STATE_CODE[0]).toBe("if (jarsIn >= 2) {");
     expect(STATE_ROWS.map((row) => [row.before, row.after])).toEqual([
-      ["10", "10.1"],
-      ["22,000", "21,780"],
-      ["1.2", "1.1"],
-      ["0", "220"],
+      ["18", "20"],
+      ["240", "228"],
+      ["6", "4"],
+      ["15", "27"],
     ]);
   });
 

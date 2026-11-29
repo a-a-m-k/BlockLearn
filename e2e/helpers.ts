@@ -79,6 +79,6 @@ export async function seedProgress(page: Page, value: readonly string[] | string
 
 export function progressStatus(page: Page, completed: number): Locator {
   return page.getByRole("status").filter({
-    hasText: `${completed} of ${getTotalQuizQuestions()} questions complete`,
+    hasText: `${completed} of ${getTotalQuizQuestions()} quiz questions complete`,
   });
 }

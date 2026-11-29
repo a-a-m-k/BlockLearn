@@ -33,7 +33,7 @@ test("the transaction shows every step through the block", async ({ page }) => {
   await openChapter(page, "transactions");
 
   const figure = page.getByRole("figure", {
-    name: /Shipment custody transfer from creation through an accepted block/,
+    name: /Alice pays Bob \$22 from creation through an accepted block/,
   });
 
   await expect(figure.getByRole("status")).toHaveText(finishedNotice);

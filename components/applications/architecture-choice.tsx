@@ -19,12 +19,12 @@ import {
 import { RadioOption } from "./radio-option";
 
 const FACTS = [
-  ["Who controls the system", "control"],
-  ["Where records are stored", "storage"],
-  ["Who can propose updates", "propose"],
-  ["Who verifies changes", "verify"],
-  ["How an update becomes authoritative", "authority"],
-  ["Trade-offs", "tradeoff"],
+  ["Who’s in charge", "control"],
+  ["Where copies live", "storage"],
+  ["Who proposes changes", "propose"],
+  ["Who checks the homework", "verify"],
+  ["When a line becomes official", "authority"],
+  ["The trade-off", "tradeoff"],
 ] as const;
 
 const FIT_ICON = {
@@ -62,13 +62,13 @@ export function ArchitectureChoice() {
 
   return (
     <DiagramFrame
-      label="Choose an architecture for two situations"
+      label="Pick the right setup for each job"
       className="@container/choice"
     >
       {inventoryOpen ? (
         <fieldset className="m-0 min-w-0 border-0 p-0">
           <legend className="mb-3 text-chrome font-medium text-foreground">
-            Situation
+            Switch between the two jobs
           </legend>
           <div className="grid gap-2 @[40rem]/choice:grid-cols-2">
             {(Object.keys(SCENARIOS) as ScenarioId[]).map((id) => (
@@ -98,7 +98,7 @@ export function ArchitectureChoice() {
 
       <fieldset className="m-0 min-w-0 border-0 p-0">
         <legend className="mb-2 text-chrome font-medium text-foreground sm:mb-3">
-          Choose an architecture
+          Which setup fits best?
         </legend>
         <div className="grid gap-1.5 sm:gap-2 @[48rem]/choice:grid-cols-3">
           {ARCHITECTURES.map((item) => (
@@ -172,14 +172,14 @@ export function ArchitectureChoice() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
           >
-            Choose an architecture to see who would control this record.
+            Pick one of the three setups above to inspect who holds the pen—and what it costs.
           </motion.p>
         )}
       </AnimatePresence>
 
       {!inventoryOpen && picks.logistics ? (
         <Button type="button" variant="outline" onClick={openWarehouse}>
-          Open the warehouse situation
+          Now try Job 2: Häagen-Dazs’s own warehouse
         </Button>
       ) : null}
     </DiagramFrame>

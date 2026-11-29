@@ -82,13 +82,13 @@ export default async function ChapterPage({ params }: ChapterPageProps) {
   return (
     <main className="page-gutter">
       <article>
-        <div className="flex flex-col gap-8 lg:flex-row lg:items-start lg:justify-between">
-          <div className="flex min-w-0 flex-1 flex-col gap-4">
-            <div className="flex flex-wrap items-center gap-3">
+        <div className="flex items-start justify-between gap-4 sm:gap-5 lg:gap-6">
+          <div className="flex min-w-0 flex-1 flex-col items-start gap-3 sm:gap-4">
+            <div className="flex flex-wrap items-center gap-2.5 sm:gap-3">
               <Badge
                 variant="accent"
                 shape="pill"
-                className="font-medium tracking-[0.12em] uppercase"
+                className="h-9 font-medium leading-none tracking-[0.12em] uppercase"
               >
                 {getChapterProgressLabel(chapter)}
               </Badge>
@@ -96,13 +96,13 @@ export default async function ChapterPage({ params }: ChapterPageProps) {
                 icon={Clock}
                 variant="ghost"
                 shape="pill"
-                className="px-0 font-normal"
+                className="h-9 px-0 font-normal leading-none"
               >
                 {`${chapter.readMinutes} min read`}
               </Badge>
             </div>
             <ChapterIcon icon={chapter.icon} />
-            <h1 className="text-display font-semibold text-foreground">
+            <h1 className="text-display text-balance font-semibold text-foreground">
               {chapter.title}
             </h1>
             <p className="max-w-xl text-lead text-muted-foreground">
@@ -110,14 +110,14 @@ export default async function ChapterPage({ params }: ChapterPageProps) {
             </p>
           </div>
           {chapter.image ? (
-            <figure className="mx-auto hidden aspect-square w-full max-w-56 shrink-0 overflow-hidden rounded-xl lg:mx-0 lg:block lg:w-56">
+            <figure className="mt-1 w-24 shrink-0 overflow-hidden rounded-xl sm:mt-0 sm:w-28 lg:w-56">
               <Image
                 src={chapter.image.src}
                 alt={chapter.image.alt}
                 width={380}
                 height={380}
-                sizes="14rem"
-                className="h-full w-full object-contain"
+                sizes="(min-width: 1024px) 14rem, 7rem"
+                className="aspect-square h-auto w-full object-contain"
               />
             </figure>
           ) : null}

@@ -4,11 +4,10 @@ import { useCallback, useId, useState } from "react";
 import { CircleCheckIcon, LoaderCircleIcon, PlayIcon, RefreshCwIcon } from "lucide-react";
 import { motion, useReducedMotion } from "motion/react";
 
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
-import { accentBgSoft, accentFill, accentText } from "./compare-layout";
+import { accentFill } from "./compare-layout";
 import { REVEAL_WAIT_MS } from "./reveal-cycle";
 import type { CompareAccent } from "./types";
 
@@ -45,20 +44,17 @@ export function useDemoPlayback() {
 function statusCopy(playing: boolean, hasPlayed: boolean) {
   if (playing) {
     return {
-      label: "Running",
       hint: "Watch how this method picks the next block.",
       Icon: LoaderCircleIcon,
     };
   }
   if (hasPlayed) {
     return {
-      label: "Complete",
       hint: "Play again to watch the selection once more.",
       Icon: CircleCheckIcon,
     };
   }
   return {
-    label: "Ready",
     hint: "Press Play demo to see how this method picks the next block.",
     Icon: PlayIcon,
   };
@@ -91,53 +87,32 @@ export function DemoPlaybackBar({
   }
 
   return (
-    <div className="relative flex flex-col gap-2 border-b border-border px-4 py-3 sm:gap-2.5 sm:py-3.5">
-      <div className="flex items-center justify-between gap-3">
-        <div className="flex min-w-0 flex-1 flex-col gap-0.5">
-          <div className="flex flex-wrap items-center gap-2">
-            <p className="caption font-medium tracking-[0.16em] text-brand uppercase">
-              Live demo
-            </p>
-            <Badge
-              shape="pill"
-              variant="ghost"
-              icon={status.Icon}
-              iconClassName={cn(
-                playing && "motion-safe:animate-spin",
-                accentText(accent),
-              )}
-              className={cn(
-                "border px-2.5 py-0.5",
-                accentBgSoft(accent),
-                accentText(accent),
-                accent === "pow" ? "border-pow/25" : "border-stake/25",
-              )}
-            >
-              {status.label}
-            </Badge>
-          </div>
-          <p
-            id={hintId}
-            className="caption text-pretty text-muted-foreground max-sm:sr-only"
-            aria-live="polite"
-          >
-            {status.hint}
-          </p>
-        </div>
-
-        <Button
-          type="button"
-          variant={hasPlayed ? "outline" : "default"}
-          size="default"
-          icon={hasPlayed ? RefreshCwIcon : PlayIcon}
-          disabled={playing}
-          title={status.hint}
-          aria-describedby={hintId}
-          onClick={onPlay}
-          className="shrink-0"
+    <div className="relative flex flex-col gap-2 border-b border-border px-3 py-2.5 sm:px-4 sm:py-3">
+      <p className="min-h-6 caption font-medium text-muted-foreground">Live demo</p>
+      <div className="flex items-center justify-between gap-2 sm:gap-3">
+        <p
+          id={hintId}
+          className="min-w-0 flex-1 caption text-pretty text-muted-foreground"
+          aria-live="polite"
         >
-          {playing ? "Running…" : hasPlayed ? "Replay" : "Play demo"}
-        </Button>
+          {status.hint}
+        </p>
+        <div className="flex shrink-0 items-center">
+          <Button
+            type="button"
+            variant={hasPlayed ? "outline" : "default"}
+            size="sm"
+            icon={hasPlayed ? RefreshCwIcon : PlayIcon}
+            iconClassName={cn(playing && "motion-safe:animate-spin")}
+            disabled={playing}
+            title={status.hint}
+            aria-describedby={hintId}
+            onClick={onPlay}
+            className="h-9 rounded-lg px-3 sm:h-10 sm:rounded-xl sm:px-4"
+          >
+            {playing ? "Running..." : hasPlayed ? "Replay" : "Play demo"}
+          </Button>
+        </div>
       </div>
 
       <div

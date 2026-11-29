@@ -14,6 +14,7 @@ import {
   PenLineIcon,
   ShieldCheckIcon,
   VoteIcon,
+  WarehouseIcon,
   type LucideIcon,
 } from "lucide-react";
 import { motion, useReducedMotion } from "motion/react";
@@ -38,7 +39,10 @@ const KIND_ICONS: Record<string, LucideIcon> = {
   credential: BadgeCheckIcon,
   vote: VoteIcon,
   contract: FileCodeIcon,
+  cashier: FileCodeIcon,
 };
+
+const CONTRACT_IDS = new Set(["contract", "cashier"]);
 
 export function StateRequests({ block }: { block: RequestsBlock }) {
   const [index, setIndex] = useState(0);
@@ -52,7 +56,7 @@ export function StateRequests({ block }: { block: RequestsBlock }) {
       <div
         role="group"
         aria-label="Kind of state change"
-        className="mb-3 grid grid-cols-5 gap-2 sm:flex sm:flex-wrap"
+        className="mb-3 flex flex-wrap gap-2"
       >
         {block.items.map((entry, entryIndex) => {
           const selected = entryIndex === index;
@@ -64,7 +68,7 @@ export function StateRequests({ block }: { block: RequestsBlock }) {
               aria-pressed={selected}
               aria-label={entry.label}
               className={cn(
-                "diagram-chip",
+                "diagram-chip w-full",
                 selected
                   ? "border-brand bg-brand/15 font-medium text-foreground"
                   : "border-muted-foreground/50 bg-card text-muted-foreground hover:border-brand/40",
@@ -129,6 +133,8 @@ function PanelBody({
   animate: boolean;
 }) {
   const KindIcon = KIND_ICONS[item.id] ?? FileTextIcon;
+  const voteCopy = VOTE_COPY[item.id];
+  const [ballot, setBallot] = useState<"yes" | "no" | null>(null);
 
   return (
     <>
@@ -137,7 +143,13 @@ function PanelBody({
           <KindIcon aria-hidden className="size-icon" />
         </span>
         <div className="min-w-0 flex-1">
-          <p className="font-mono caption text-brand-text">transaction</p>
+          <p className="font-mono caption text-brand-text">
+            {CONTRACT_IDS.has(item.id)
+              ? "smart contract"
+              : voteCopy
+                ? "group vote"
+                : "transaction"}
+          </p>
           <motion.p
             className="font-semibold text-foreground"
             initial={animate && !reduced ? { opacity: 0, y: 4 } : false}
@@ -152,6 +164,28 @@ function PanelBody({
         </span>
       </div>
 
+      {voteCopy ? (
+        <VoteButtons
+          copy={voteCopy}
+          ballot={ballot}
+          onVote={setBallot}
+          reduced={reduced}
+          animate={animate}
+        />
+      ) : null}
+
+      {voteCopy && ballot ? (
+        <motion.p
+          className="mt-3 caption text-muted-foreground"
+          initial={reduced ? false : { opacity: 0, y: 4 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: reduced ? 0 : 0.2, ease: EASE }}
+          role="status"
+        >
+          {voteCopy.result(ballot)}
+        </motion.p>
+      ) : null}
+
       <Flow item={item} reduced={reduced} animate={animate} />
 
       <motion.p
@@ -163,6 +197,87 @@ function PanelBody({
         {item.effect}
       </motion.p>
     </>
+  );
+}
+
+type VoteCopy = {
+  group: string;
+  yes: string;
+  no: string;
+  result: (ballot: "yes" | "no") => string;
+};
+
+const VOTE_COPY: Record<string, VoteCopy> = {
+  vote: {
+    group: "Cast your vote",
+    yes: "YES — retire them",
+    no: "NO — keep the jeans",
+    result: (ballot) =>
+      `You voted ${ballot === "yes" ? "YES" : "NO"}. Group tally: Alice YES, Emma YES, Bob NO — majority sends the jeans to the donation bin.`,
+  },
+  cashier: {
+    group: "Cast your pineapple vote",
+    yes: "YES — pineapple",
+    no: "NO — no pineapple",
+    result: (ballot) =>
+      ballot === "no"
+        ? "You voted NO. Alice, Bob, and Emma already did too. The contract author loves pineapple pizza, so the code files the ballots and ignores them."
+        : "You voted YES. Alice, Bob, and Emma all voted NO. It still doesn’t matter — the contract author loves pineapple pizza, so the tally is never read.",
+  },
+};
+
+function VoteButtons({
+  copy,
+  ballot,
+  onVote,
+  reduced,
+  animate,
+}: {
+  copy: VoteCopy;
+  ballot: "yes" | "no" | null;
+  onVote: (value: "yes" | "no") => void;
+  reduced: boolean;
+  animate: boolean;
+}) {
+  return (
+    <div
+      role="group"
+      aria-label={copy.group}
+      className="mt-4 flex flex-wrap items-center gap-2"
+    >
+      <span className="caption font-medium text-brand-text">Your vote</span>
+      {(
+        [
+          ["yes", copy.yes],
+          ["no", copy.no],
+        ] as const
+      ).map(([value, label]) => {
+        const selected = ballot === value;
+        return (
+          <motion.button
+            key={value}
+            type="button"
+            aria-pressed={selected}
+            onClick={() => onVote(value)}
+            className={cn(
+              "diagram-chip",
+              selected
+                ? "border-brand bg-brand/15 font-medium text-foreground"
+                : "border-muted-foreground/50 bg-card text-muted-foreground hover:border-brand/40",
+            )}
+            initial={animate && !reduced ? { opacity: 0, y: 4 } : false}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: animate && !reduced ? 0.2 : 0, ease: EASE }}
+          >
+            <VoteIcon
+              aria-hidden
+              className={cn("diagram-chip-icon", selected && "text-brand-text")}
+            />
+            <span className="diagram-chip-label">{label}</span>
+          </motion.button>
+        );
+      })}
+    </div>
   );
 }
 
@@ -182,7 +297,7 @@ function Flow({
   });
 
   return (
-    <div className="mt-4 grid min-w-0 items-stretch gap-2 md:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)_auto_minmax(0,1.2fr)] md:gap-3">
+    <div className="mt-4 grid min-w-0 items-stretch gap-2 @[60rem]/chapter:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)_auto_minmax(0,1.2fr)] @[60rem]/chapter:gap-3">
       <Step title="Signed by">
         <div className="flex items-center gap-3">
           <SignerMark name={item.signer} />
@@ -243,6 +358,9 @@ function Flow({
             {item.after}
           </motion.span>
         </div>
+        {item.note ? (
+          <p className="mt-2 caption text-muted-foreground">{item.note}</p>
+        ) : null}
       </Step>
     </div>
   );
@@ -281,7 +399,7 @@ function Arrow({ delay, reduced }: { delay: number; reduced: boolean }) {
         animate={{ opacity: 1, scale: 1 }}
         transition={{ duration: reduced ? 0 : 0.3, delay: reduced ? 0 : delay, ease: EASE }}
       >
-        <ArrowRightIcon className="size-icon rotate-90 md:rotate-0" />
+        <ArrowRightIcon className="size-icon rotate-90 @[60rem]/chapter:rotate-0" />
       </motion.span>
     </div>
   );
@@ -297,11 +415,13 @@ function SignerMark({ name }: { name: string }) {
     );
   }
 
-  const Icon = /manufactur/i.test(name)
+  const Icon = /store|manufactur/i.test(name)
     ? FactoryIcon
-    : /organization/i.test(name)
-      ? Building2Icon
-      : LandmarkIcon;
+    : /warehouse/i.test(name)
+      ? WarehouseIcon
+      : /organization|club|lounge/i.test(name)
+        ? Building2Icon
+        : LandmarkIcon;
   return (
     <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-accent text-brand-text">
       <Icon aria-hidden className="size-icon" />

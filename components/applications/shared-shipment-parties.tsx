@@ -1,20 +1,20 @@
 import { cn } from "@/lib/utils";
 
 const PARTIES = [
-  { letter: "N", name: "Northline", role: "Loads NL-418" },
-  { letter: "H", name: "Harbor", role: "Carries the crate" },
-  { letter: "P", name: "Portside", role: "Receives it" },
+  { letter: "H", name: "Häagen-Dazs", role: "Packs the gelato crate" },
+  { letter: "F", name: "FedEx", role: "Drives the freezer van" },
+  { letter: "M", name: "Marriott", role: "Receives at the hotel" },
 ] as const;
 
 export function SharedShipmentParties({
-  alt = "Northline, Harbor, and Portside each hold a copy of the same shipment line for crate NL-418.",
+  alt = "Häagen-Dazs, FedEx, and Marriott each hold an independent copy of the custody log for the pistachio gelato crate.",
 }: {
   alt?: string;
 }) {
   return (
     <figure aria-label={alt} className="@container/shipment">
       <p className="mb-2 text-center caption font-medium text-muted-foreground">
-        Shared line
+        One gelato crate — three independent copies
       </p>
 
       {/* Narrow: vertical spine — one shared line tying three copies together */}
@@ -46,7 +46,7 @@ export function SharedShipmentParties({
                   </p>
                 </div>
                 <span className="shrink-0 rounded-md bg-brand/10 px-2 py-0.5 caption font-medium text-brand-text">
-                  Copy
+                  Own copy
                 </span>
               </article>
             </li>
@@ -83,7 +83,7 @@ export function SharedShipmentParties({
                   </p>
                 </div>
                 <span className="shrink-0 rounded-md border border-border bg-surface px-2 py-0.5 caption font-medium text-brand-text">
-                  Copy
+                  Own copy
                 </span>
               </article>
               {!last ? (

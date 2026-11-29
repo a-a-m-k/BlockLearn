@@ -152,11 +152,11 @@ test("consensus can switch methods and play the demo", async ({ page }) => {
   await expect(page.getByRole("button", { name: "Replay" })).toBeEnabled();
 });
 
-test("the custody transfer advances with next step", async ({ page }) => {
+test("the payment request advances with next step", async ({ page }) => {
   await openChapter(page, "transactions");
 
   const figure = page.getByRole("figure", {
-    name: /Shipment custody transfer from creation through an accepted block/,
+    name: /Alice pays Bob \$22 from creation through an accepted block/,
   });
   await expect(figure.getByRole("status")).toContainText("Created");
 
@@ -178,12 +178,12 @@ test("confirming the swap runs the if-then rule", async ({ page }) => {
   await openChapter(page, "smart-contracts");
 
   const figure = page.getByRole("figure", {
-    name: "If-this-then-that swap contract demo",
+    name: "If-this-then-that pretzel machine demo",
   });
-  await figure.getByRole("button", { name: "Confirm swap" }).click();
+  await figure.getByRole("button", { name: "Buy pretzel" }).click();
 
   await expect(figure.getByText("Condition met")).toBeVisible();
-  await expect(figure.getByText("~220 USDC sent to Alice")).toBeVisible();
+  await expect(figure.getByText("Pretzel dropped for Alice")).toBeVisible();
   await expect(figure.getByRole("button", { name: "Replay" })).toBeEnabled();
 });
 

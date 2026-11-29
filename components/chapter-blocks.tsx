@@ -105,7 +105,7 @@ function IconScene({
               key={`${item.icon}-${index}`}
               className={cn(
                 "flex min-w-0 flex-col gap-3",
-                !last && "@[36rem]/scene:flex-1 @[36rem]/scene:flex-row @[36rem]/scene:items-center",
+                !last && "@[36rem]/scene:flex-1 @[36rem]/scene:flex-row @[36rem]/scene:items-stretch",
                 last && "min-w-0 flex-1",
               )}
             >
@@ -199,7 +199,7 @@ function SectionBlock({
             child.type === "paragraph" ? (
               <p
                 key={`after-${index}`}
-                className="max-w-[40ch] text-pretty @[40rem]/chapter:max-w-[62ch]"
+                className="text-pretty"
               >
                 {richText(child.text)}
               </p>

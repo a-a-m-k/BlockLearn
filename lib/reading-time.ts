@@ -43,6 +43,7 @@ const INTERACTIVE_SECONDS: Partial<Record<DiagramBlockType, number>> = {
 
 function countWords(text: string) {
   return text
+    .replace(/\[([^\]]+)\]\([^)]+\)/g, "$1")
     .replace(/\*\*/g, "")
     .replace(/[—–]/g, " ")
     .trim()
@@ -121,6 +122,7 @@ const TEXT_COLLECTORS: {
       item.before,
       item.after,
       item.check,
+      item.note ?? "",
     ]),
   "consensus-compare": collectConsensusText,
 };

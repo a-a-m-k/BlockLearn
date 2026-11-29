@@ -1,18 +1,18 @@
 export const ARCHITECTURES = [
   {
     id: "centralized",
-    label: "Centralized database",
-    detail: "One operator keeps the authoritative store.",
+    label: "One plain database",
+    detail: "Fast and simple—one boss holds the pen.",
   },
   {
     id: "distributed",
-    label: "Distributed system, one organization",
-    detail: "Several copies. One organization still decides.",
+    label: "Backup servers (one boss)",
+    detail: "Copies in several cities, still one company deciding.",
   },
   {
     id: "blockchain",
-    label: "Decentralized blockchain",
-    detail: "Each participant keeps a copy and can verify updates.",
+    label: "Shared blockchain ledger",
+    detail: "Each member keeps a copy and verifies every handoff.",
   },
 ] as const;
 
@@ -20,14 +20,14 @@ export type ArchitectureId = (typeof ARCHITECTURES)[number]["id"];
 
 export const SCENARIOS = {
   logistics: {
-    title: "Three logistics companies",
+    title: "Job 1: Three rival companies, one gelato crate",
     brief:
-      "Northline, Harbor, and Portside need one shipment history. Each company wants to verify updates. None of them wants another company to control the only authoritative database.",
+      "Häagen-Dazs, FedEx, and Marriott pass one pistachio gelato crate from freezer to van to hotel. Each company needs to verify handoffs, and none of them will let a rival run the only official log.",
   },
   inventory: {
-    title: "One company’s warehouse",
+    title: "Job 2: Counting cone boxes in Häagen-Dazs’s own warehouse",
     brief:
-      "Northline tracks boxes inside its own warehouse. Only Northline’s staff update the counts. Harbor and Portside do not write this record, and Northline needs the count to update quickly.",
+      "Häagen-Dazs counts empty waffle-cone boxes on its own back shelves. Only Häagen-Dazs’s staff scan updates, FedEx and Marriott never touch these shelves, and forklift scans need to save right away.",
   },
 } as const;
 
@@ -51,102 +51,113 @@ const ASSESSMENTS: Record<ScenarioId, Record<ArchitectureId, Assessment>> = {
   logistics: {
     centralized: {
       fit: "caveat",
-      fitLabel: "Only if they accept one operator",
+      fitLabel: "Only works if they hand one boss the pen",
       summary:
-        "A single database is simple and fast. For this shipment record it places the authoritative history with one operator.",
+        "Fast and cheap, right up until the gelato melts and everyone realizes one operator owns the only official log.",
       control:
-        "One company, or a vendor the three appoint, operates the system and decides which lines are official.",
+        "One company—or a vendor the three hire—runs the server and decides which custody lines stick.",
       storage:
-        "The authoritative record sits in that operator’s database. The others may receive a login to read it.",
+        "The official log sits inside that single operator’s database; the others only get a login screen.",
       propose:
-        "A company can submit a custody line. The operator can refuse it, edit it, or save a different one.",
+        "Any company can submit a handoff form, and the operator can delay it, edit it, or drop it.",
       verify:
-        "The other companies can read what was stored. They do not hold an independent copy that can reject the operator’s version.",
-      authority: "A line becomes official when the operator’s database saves it.",
+        "Rivals can read whatever appears on screen, with no independent copy to block a quiet edit.",
+      authority:
+        "A handoff becomes official the instant that single database saves the row.",
       tradeoff:
-        "Updates stay fast and the system stays small. The condition that no company controls the only authoritative history is unmet.",
+        "Writes stay snappy and setup stays tiny, yet the core goal—nobody owning the sole log—fails.",
     },
     distributed: {
       fit: "caveat",
-      fitLabel: "Copies, and still one decider",
+      fitLabel: "Backup machines, still one boss",
       summary:
-        "Several machines can hold the shipment record. One organization still approves every change.",
+        "Spreading servers across three cities survives power cuts, yet one organization still calls every shot.",
       control:
-        "One of the companies, or a host they share, administers the servers and the acceptance rule.",
+        "One of the companies, or a single cloud host, still owns the servers and the rulebook.",
       storage:
-        "Replicas sit in more than one place. They follow the controlling organization’s copy.",
+        "Replica servers mirror the primary machine controlled by that one operator.",
       propose:
-        "A company can send an update into the system. The controlling organization decides whether the replicas take it.",
+        "Companies send updates in, and the controlling organization decides what the replicas copy.",
       verify:
-        "The other companies can read a replica and notice a difference. They do not share the decision about which line counts.",
+        "Partners can read a replica, yet they have zero vote on which version wins a dispute.",
       authority:
-        "An update becomes authoritative when the controlling organization commits it and the replicas catch up.",
+        "A line becomes official when the controlling operator commits it and replicas sync up.",
       tradeoff:
-        "Extra machines help when one server fails, and one operator can still order writes quickly. Governance stays with that operator.",
+        "Great uptime if one data center goes dark, while trust and governance stay parked in one pair of hands.",
     },
     blockchain: {
       fit: "fits",
-      fitLabel: "Fits this situation",
+      fitLabel: "Best fit — shared custody, zero lone boss",
       summary:
-        "Each company can check the shipment history, and none of them keeps the only authoritative copy.",
+        "Every company keeps a matching gelato log, checks proposed handoffs, and blocks solo rewrites.",
       control:
-        "Membership and the acceptance rule belong to the participants together. No single company operates the record alone.",
-      storage: "Northline, Harbor, and Portside each keep a copy.",
-      propose: "Any member can propose a custody update.",
+        "Membership and acceptance rules are shared across the consortium. No single company runs the log alone.",
+      storage:
+        "Häagen-Dazs, FedEx, and Marriott each maintain a full independent copy.",
+      propose:
+        "Any member company can propose a signed custody handoff when the crate moves.",
       verify:
-        "The other members check the proposal against their copy and the shared rules.",
+        "The other members check the signature and custody sequence against their own copy.",
       authority:
-        "The update becomes shared history when the acceptance rule is met. A proposal that fails the check stays off the record.",
+        "A handoff becomes official history once the shared consensus rule accepts it—invalid lines bounce.",
       tradeoff:
-        "The companies gain a history none of them can rewrite alone. They take on slower updates, a membership process, and more coordination than one database requires.",
+        "Slower writes and real governance overhead, paid in exchange for a log no rival can doctor alone.",
     },
   },
   inventory: {
     centralized: {
       fit: "fits",
-      fitLabel: "Fits this situation",
+      fitLabel: "Best fit — fast, simple, and Bob-proof",
       summary:
-        "Northline already trusts its own staff with the warehouse count. One database matches that job.",
-      control: "Northline controls the system.",
-      storage: "The count lives in Northline’s database.",
-      propose: "Northline’s staff submit the updates.",
+        "Häagen-Dazs already employs the crew counting its own shelves. One plain database nails the job.",
+      control:
+        "Häagen-Dazs runs its own database and sets its own internal permissions.",
+      storage:
+        "Cone-box counts live cleanly inside Häagen-Dazs’s private database.",
+      propose:
+        "Häagen-Dazs’s warehouse staff scan barcodes straight into the app.",
       verify:
-        "Northline’s own application checks them. Harbor and Portside are not parties to this record.",
-      authority: "A count becomes official when Northline’s database saves it.",
+        "Häagen-Dazs’s software checks permissions and stock math—FedEx and Marriott stay out of it.",
+      authority:
+        "Each scan is official the millisecond Häagen-Dazs’s database commits the write.",
       tradeoff:
-        "Writes stay fast and the system stays small. There is no shared membership to run, because one organization is the writer.",
+        "Blazing speed and low cost, with zero outside committee needed because there is only one company involved.",
     },
     distributed: {
       fit: "caveat",
-      fitLabel: "Heavier than this count needs",
+      fitLabel: "Fine for backups, still internal IT",
       summary:
-        "Northline can keep replicas of its own database. That is still one operator, and it is more system than a single warehouse count requires.",
-      control: "Northline controls every server.",
-      storage: "Copies sit on more than one of Northline’s machines.",
-      propose: "Northline’s staff submit the updates.",
+        "Adding replica servers protects Häagen-Dazs if one machine dies—still one company, not a blockchain.",
+      control:
+        "Häagen-Dazs alone owns and administers every replica server.",
+      storage:
+        "Backup copies sit on extra Häagen-Dazs machines in case hardware fails.",
+      propose:
+        "Häagen-Dazs’s own forklift crew submits every shelf update.",
       verify:
-        "Northline’s system checks them. The other logistics companies are not verifiers of this count.",
+        "Häagen-Dazs’s internal app validates writes; outside carriers never touch these counts.",
       authority:
-        "A count becomes official when Northline’s system commits it and the replicas match.",
+        "Counts become official when Häagen-Dazs’s primary database commits and replicas catch up.",
       tradeoff:
-        "Replicas help when a machine fails. They add operating cost, and they still leave the decision with Northline. A shared ledger would add participants who do not write this record.",
+        "Useful crash insurance for busy warehouses, at higher server cost—and still governed by one boss.",
     },
     blockchain: {
       fit: "extra",
-      fitLabel: "More machinery than this count needs",
+      fitLabel: "Total overkill — put the marker down, Bob",
       summary:
-        "A blockchain asks independent parties to verify and govern a record that only Northline writes.",
+        "Asking outside companies to validate Häagen-Dazs’s cardboard cone boxes adds every cost for zero benefit.",
       control:
-        "Membership and acceptance would be shared, including with companies that do not run this warehouse.",
-      storage: "Each participant would keep a copy of Northline’s internal counts.",
+        "Governance and rule changes would be shared with outsiders who don’t even use this warehouse.",
+      storage:
+        "Every network member would store a copy of Häagen-Dazs’s private shelf counts.",
       propose:
-        "Updates would enter as proposals on the shared system, in front of parties who do not stock the warehouse.",
+        "Simple barcode scans would turn into signed network proposals broadcast to outside nodes.",
       verify:
-        "Other organizations would check lines that belong to Northline’s operation.",
+        "Outside organizations would spend compute checking boxes they never touch.",
       authority:
-        "A count would become official only after the shared acceptance rule, which waits on participants who are not the warehouse.",
+        "Every shelf count would wait on multi-party consensus before becoming official.",
       tradeoff:
-        "Shared governance, extra latency, and coordination cost arrive without a second organization that needs to check the history.",
+        "Slower forklift scans, leaked internal stock numbers, and committee headaches solving a trust problem nobody had.",
     },
   },
 };

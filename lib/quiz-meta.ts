@@ -7,9 +7,9 @@ import type { ChapterSlug } from "@/lib/course";
  * Keep counts in sync with `quizzesByChapterSlug` — `lib/content.test.ts` checks.
  */
 const quizQuestionCounts = {
-  "what-is-blockchain": 3,
+  "what-is-blockchain": 4,
   "blocks-and-hashes": 5,
-  consensus: 3,
+  consensus: 6,
   transactions: 6,
   "smart-contracts": 5,
   "beyond-blockchain": 5,

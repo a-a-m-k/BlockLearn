@@ -23,11 +23,11 @@ const TONES = [
     ink: "text-brand",
   },
   {
-    border: "border-[#146b45]/45 dark:border-success/50",
-    tab: "bg-[#146b45]/15 dark:bg-success/20",
-    badge: "bg-[#146b45] text-white dark:bg-success dark:text-[#062116]",
-    chip: "bg-[#146b45]/10 text-[#146b45] dark:bg-success/15 dark:text-success",
-    ink: "text-[#146b45] dark:text-success",
+    border: "border-success/45",
+    tab: "bg-success/15",
+    badge: "bg-success text-white dark:text-[#062116]",
+    chip: "bg-success/10 text-success",
+    ink: "text-success",
   },
   {
     border: "border-stake/55",
@@ -197,7 +197,6 @@ function BlockPlate({
     <button
       type="button"
       aria-expanded={open}
-      aria-label={`Block ${index + 1}, payments ${amounts}${invalid ? ", link broken" : ""}`}
       onClick={onToggle}
       className={cn(
         "relative flex h-full w-full min-w-0 flex-col gap-2 overflow-hidden rounded-2xl border bg-background p-2.5 text-left shadow-sm outline-none focus-visible:ring-3 focus-visible:ring-ring/50 @[60rem]/chain:gap-3 @[60rem]/chain:rounded-[1.75rem] @[60rem]/chain:px-4 @[60rem]/chain:pt-4 @[60rem]/chain:pb-3",
@@ -205,11 +204,14 @@ function BlockPlate({
         open && "ring-2 ring-foreground/20",
       )}
     >
+      <span className="sr-only">
+        {`Block ${index + 1}, payments ${amounts}${invalid ? ", link broken" : ""}`}
+      </span>
       <span
         aria-hidden
         className={cn("absolute top-0 left-6 h-2 w-14 rounded-b-lg @[60rem]/chain:left-8 @[60rem]/chain:h-3 @[60rem]/chain:w-20 @[60rem]/chain:rounded-b-xl", tone.tab)}
       />
-      <span className="flex items-center justify-between gap-2">
+      <span aria-hidden className="flex items-center justify-between gap-2">
         <span className="flex min-w-0 items-center gap-1.5 @[60rem]/chain:gap-2">
           <span
             className={cn(
@@ -233,6 +235,7 @@ function BlockPlate({
           </span>
         </span>
         <span
+          aria-hidden
           className={cn(
             "flex size-6 shrink-0 items-center justify-center rounded-full @[60rem]/chain:size-7",
             invalid ? "bg-destructive text-destructive-foreground" : "bg-success/15 text-success",
@@ -241,7 +244,7 @@ function BlockPlate({
           {invalid ? <XIcon className="size-3.5 @[60rem]/chain:size-4" /> : <CheckIcon className="size-3.5 @[60rem]/chain:size-4" />}
         </span>
       </span>
-      <span className="flex min-w-0 w-full flex-col gap-2 @[60rem]/chain:gap-3">
+      <span aria-hidden className="flex min-w-0 w-full flex-col gap-2 @[60rem]/chain:gap-3">
         <span
           className={cn(
             "min-w-0 w-full flex-col items-center gap-2 py-1",

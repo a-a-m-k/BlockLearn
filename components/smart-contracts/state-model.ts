@@ -1,23 +1,17 @@
-import type { PlaybackPhase } from "./playback";
+import type { PlaybackPhase } from "@/components/lab-controls";
 
 export const STATE_ROWS = [
-  { id: "pool-eth", label: "Pool ETH", before: "10", after: "10.1", delta: "+0.1" },
-  {
-    id: "pool-usdc",
-    label: "Pool USDC",
-    before: "22,000",
-    after: "21,780",
-    delta: "−220",
-  },
-  { id: "alice-eth", label: "Alice ETH", before: "1.2", after: "1.1", delta: "−0.1" },
-  { id: "alice-usdc", label: "Alice USDC", before: "0", after: "220", delta: "+220" },
+  { id: "stall-jars", label: "Stall jars", before: "18", after: "20", delta: "+2" },
+  { id: "stall-cash", label: "Stall cash", before: "240", after: "228", delta: "−12" },
+  { id: "alice-jars", label: "Alice jars", before: "6", after: "4", delta: "−2" },
+  { id: "alice-cash", label: "Alice cash", before: "15", after: "27", delta: "+12" },
 ] as const;
 
-export const STATE_CODE = ["if (ethIn >= 0.1) {", "  sendUSDC();", "}"];
+export const STATE_CODE = ["if (jarsIn >= 2) {", "  payCash();", "}"];
 
 export const STATE_STEPS = [
-  { id: "submit", label: "Submit", detail: "Alice calls the swap with 0.1 ETH." },
-  { id: "execute", label: "Execute", detail: "The contract exchanges ETH and USDC." },
+  { id: "submit", label: "Submit", detail: "Alice calls the trade with 2 jars." },
+  { id: "execute", label: "Execute", detail: "The stall takes the jars and pays $12." },
   { id: "update", label: "Update", detail: "Stored balances now match the trade." },
 ] as const;
 
@@ -28,7 +22,7 @@ export function stateRevealed(phase: PlaybackPhase, step: number, reduced: boole
 
 export function stateStatus(phase: PlaybackPhase, step: number, reduced: boolean) {
   if (reduced) return "Animation is off. The after column is the updated state.";
-  if (phase === "idle") return "Press Play to run a valid 0.1 ETH swap.";
+  if (phase === "idle") return "Press Play to run a valid honey trade.";
   const item = STATE_STEPS[step] ?? STATE_STEPS[0];
   const word =
     phase === "playing" ? "Playing" : phase === "done" ? "Finished" : "Paused";

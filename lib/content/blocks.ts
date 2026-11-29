@@ -48,7 +48,13 @@ export type ContentIconName =
   | "bug"
   | "users"
   | "key"
-  | "pen-line";
+  | "pen-line"
+  | "wallet"
+  | "circle-dollar-sign"
+  | "lock-open"
+  | "sprout"
+  | "cloud-sun"
+  | "arrow-left-right";
 
 /** Non-diagram content shapes. Diagram types are every other `ContentBlock["type"]`. */
 export type StructuralBlockType =
@@ -164,6 +170,7 @@ export type ContentBlock =
         before: string;
         after: string;
         check: string;
+        note?: string;
       }[];
     }
   | { type: "smart-contract-flow" }

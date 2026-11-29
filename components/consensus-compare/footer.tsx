@@ -136,12 +136,13 @@ function AttemptCount({
       return;
     }
 
+    const countingOneByOne = target <= 20;
+
     if (!playing) {
-      setDisplay(0);
+      // Stake demos show the roster size at rest; PoW attempts stay at 0 until play.
+      setDisplay(countingOneByOne ? target : 0);
       return;
     }
-
-    const countingOneByOne = target <= 20;
     const tickMs = countingOneByOne
       ? Math.max(280, Math.floor(REVEAL_WAIT_MS / (target + 1)))
       : HASH_TICK_MS;

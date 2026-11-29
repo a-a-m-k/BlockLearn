@@ -4,12 +4,12 @@ import { useEffect, useId, useState } from "react";
 import { CheckIcon } from "lucide-react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 
-import { DiagramFrame } from "@/components/fundamentals/shell";
+import { DiagramFrame, StableHeight } from "@/components/fundamentals/shell";
 import { PersonAvatar } from "@/components/ledger/person-avatar";
 import {
   PlaybackControls,
   useStepPlayback,
-} from "@/components/smart-contracts/playback";
+} from "@/components/lab-controls";
 import { cn } from "@/lib/utils";
 
 import { RadioOption } from "./radio-option";
@@ -26,6 +26,12 @@ import {
 
 const STEP_MS = 1100;
 
+const ANNOUNCEMENT_SAMPLES = RECORD_STEPS.map((item) => (
+  <p key={item.id} className="text-pretty text-chrome sm:text-[length:inherit]">
+    {stepAnnouncement(item.id)}
+  </p>
+));
+
 const TONE_CLASS = {
   history: "border-border bg-card text-foreground",
   proposal: "border-dashed border-brand bg-card text-foreground",
@@ -33,9 +39,9 @@ const TONE_CLASS = {
 } as const;
 
 const TONE_LABEL = {
-  history: "On every copy",
-  proposal: "Proposal",
-  accepted: "Accepted",
+  history: "Already agreed",
+  proposal: "Proposed handoff",
+  accepted: "Official on every copy",
 } as const;
 
 export function SharedRecord() {
@@ -61,13 +67,23 @@ export function SharedRecord() {
 
   return (
     <DiagramFrame
-      label="Three organizations sharing a shipment record"
+      label="How Häagen-Dazs, FedEx, and Marriott pass one gelato crate"
       className="@container/record"
     >
-      <fieldset className="m-0 min-w-0 border-0 p-0">
-        <legend className="mb-1.5 text-chrome font-medium text-foreground sm:mb-3">
-          Follow the update
-        </legend>
+      <div role="group" aria-label="Follow the handoff" className="min-w-0">
+        <div className="mb-2 flex items-center justify-between gap-2 border-b border-border/70 pb-2 sm:mb-3 sm:pb-2.5">
+          <p className="caption font-medium tracking-wide text-muted-foreground uppercase">
+            Gelato custody handoff — step by step
+          </p>
+          <PlaybackControls
+            phase={playback.phase}
+            reduced={reduced}
+            onToggle={playback.toggle}
+            onReplay={playback.replay}
+            playLabel="Play"
+            mobileLabels
+          />
+        </div>
 
         {/* Narrow: numbered progress strip — avoids cramped wrapping radios */}
         <div
@@ -147,36 +163,30 @@ export function SharedRecord() {
             />
           ))}
         </div>
-      </fieldset>
-
-      <PlaybackControls
-        phase={playback.phase}
-        reduced={reduced}
-        onToggle={playback.toggle}
-        onReplay={playback.replay}
-        playLabel="Play the update"
-      />
+      </div>
 
       <p className="sr-only" role="status" aria-live="polite">
         {announcement}
       </p>
-      <AnimatePresence mode="wait" initial={false}>
-        <motion.p
-          key={step}
-          className="text-pretty text-chrome text-foreground sm:text-[length:inherit]"
-          initial={reduced ? { opacity: 0 } : { opacity: 0, y: 6 }}
-          animate={{ opacity: 1, y: 0 }}
-          exit={reduced ? { opacity: 0 } : { opacity: 0, y: -4 }}
-          transition={{ duration: reduced ? 0.12 : 0.28 }}
-        >
-          {stepAnnouncement(step)}
-        </motion.p>
-      </AnimatePresence>
+      <StableHeight samples={ANNOUNCEMENT_SAMPLES}>
+        <AnimatePresence mode="wait" initial={false}>
+          <motion.p
+            key={step}
+            className="text-pretty text-chrome text-foreground sm:text-[length:inherit]"
+            initial={reduced ? { opacity: 0 } : { opacity: 0, y: 6 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={reduced ? { opacity: 0 } : { opacity: 0, y: -4 }}
+            transition={{ duration: reduced ? 0.12 : 0.28 }}
+          >
+            {stepAnnouncement(step)}
+          </motion.p>
+        </AnimatePresence>
+      </StableHeight>
 
       {/* Narrow: one shared ledger board with three syncing orgs */}
       <div className="overflow-hidden rounded-xl border border-border @[42rem]/record:hidden">
         <div className="border-b border-border bg-surface px-3 py-2">
-          <p className="caption font-medium text-brand-text">Shared ledger</p>
+          <p className="caption font-medium text-brand-text">Gelato custody log</p>
           <RecordLines lines={lines} reduced={reduced} />
         </div>
         <ul className="grid grid-cols-3 divide-x divide-border">

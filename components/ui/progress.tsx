@@ -7,7 +7,7 @@ import { cn } from "@/lib/utils";
 function Progress({
   className,
   children,
-  label = "Your progress:",
+  label = "Quiz progress:",
   value,
   ...props
 }: ProgressPrimitive.Root.Props & { label?: React.ReactNode }) {

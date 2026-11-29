@@ -110,7 +110,7 @@ export function HairBack({
     case "long":
       return (
         <path
-          d="M12 26C12 14 20 6 32 6s20 8 20 20v28c-4 2-8 3-12 3h-16c-4 0-8-1-12-3V26Z"
+          d="M12 25C12 12 21 5 33 5c12.5 0 20 7.5 20 21v28H11.5l.5-29Z"
           fill={palette.hairShade}
         />
       );
@@ -236,23 +236,19 @@ export function HairFront({
       return (
         <>
           <path
-            d="M13 24c1-11 7-16 13-16 2.2 0 4 .6 5.5 1.8C27 18 21 23 13 26v28l-4 1.2V24Z"
+            d="M13 28C13 13 21 7 33 7c8.5 0 15 4.5 18 12-8.5-.5-16.5-4-22-8.5C26 17 21.5 22 13 24v4Z"
             fill={palette.hair}
           />
           <path
-            d="M51 24c-1-11-7-16-13-16-2.2 0-4 .6-5.5 1.8C37 18 43 23 51 26v28l4 1.2V24Z"
+            d="M13 24c3.5-1 6.5-2.8 9-5.2V56h-9V24Zm30-6c3 1 5.5 1.4 8 1.5V56h-8V18Z"
             fill={palette.hair}
           />
           <path
-            d="M20 20c4-7 8.2-9.5 12-9.5s8 2.5 12 9.5c-4-2.2-8-3.2-12-3.2s-8 1-12 3.2Z"
-            fill={palette.hair}
-          />
-          <path
-            d="M24 16.5c2.6-2.4 5.2-3.6 8-3.6"
+            d="M22 18.8c2.7-2.6 4.7-5.5 6.2-8.7"
             fill="none"
             stroke={palette.hairShade}
             strokeLinecap="round"
-            strokeWidth="1.8"
+            strokeWidth="2"
           />
         </>
       );

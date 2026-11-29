@@ -83,6 +83,37 @@ export function agreementView(state: AgreementState): AgreementView {
   return { status, approvals, rejections, undecided, summary };
 }
 
+export function quorumStatusWord(view: AgreementView) {
+  return view.status === "accepted"
+    ? "Quorum reached. Accepted"
+    : view.status === "rejected"
+      ? "Quorum not reached"
+      : "Pending";
+}
+
+/** Every status line that can appear under the quorum diagram. */
+export function quorumStatusSamples() {
+  const choices = [undefined, "approve", "reject", "abstain"] as const;
+  const lines = new Set<string>();
+
+  function walk(index: number, votes: Partial<Record<ParticipantName, Vote>>) {
+    if (index === PARTICIPANTS.length) {
+      const state = { votes };
+      const view = agreementView(state);
+      lines.add(`${quorumStatusWord(view)}. ${quorumExplanation(state, view)}`);
+      return;
+    }
+    for (const choice of choices) {
+      const next = { ...votes };
+      if (choice) next[PARTICIPANTS[index]!] = choice;
+      walk(index + 1, next);
+    }
+  }
+
+  walk(0, {});
+  return [...lines];
+}
+
 /** Narrative under the network. The status word stays in the summary. */
 export function quorumExplanation(state: AgreementState, view: AgreementView) {
   if (view.status === "accepted") {

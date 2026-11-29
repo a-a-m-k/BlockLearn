@@ -80,9 +80,12 @@
     control-sm 7/4 · control 2 · control-lg / mark 5/2 · control-cta 11/4
   Space:       chrome-* and control-* track body. callout-* still steps.
   BPs:         base < sm 640 < md 768 < lg 1024 < xl 1280 < 2xl 1536
+  Min width:   --size-app-min (320px). Below that, the document scrolls
+               horizontally instead of shrinking the layout.
   Use role utilities / CSS vars only — avoid ad-hoc text-sm / size-4 / h-8.
 */
 @theme {
+  --size-app-min: 20rem; /* 320px — minimum supported viewport */
   --container-page: 72rem;
 
   --text-body: clamp(1rem, 0.95rem + 0.2vw, 1.125rem);
@@ -156,20 +159,22 @@
   --muted-foreground: #5c6570;
   --accent: #e7f0ff;
   --accent-foreground: #111318;
-  --destructive: #c4454e;
+  /* Dark enough for caption text on destructive/10–15 tints (WCAG AA 4.5:1). */
+  --destructive: #a8323a;
   --destructive-foreground: #fff7f7;
 
   --border: #e2e4e8;
   --input: #d5d8de;
-  --ring: #1f6bf0;
+  --ring: #0d56d6;
 
-  --brand: #1f6bf0;
+  /* Brand/success/stake tuned so text on their own /10–/15 fills stays AA. */
+  --brand: #0d56d6;
   --brand-foreground: #ffffff;
-  --brand-text: #1a5fd6;
-  --success: #1c8f5e;
-  --pow: #1f6bf0;
+  --brand-text: #0d4db8;
+  --success: #0d6b42;
+  --pow: #0d56d6;
   --pow-foreground: #ffffff;
-  --stake: #9a6b1a;
+  --stake: #7a5209;
   --stake-foreground: #171006;
 
   --panel: var(--surface);
@@ -357,10 +362,12 @@
 
   html {
     @apply font-sans;
+    min-width: var(--size-app-min);
   }
 
   body {
     @apply bg-background text-foreground;
+    min-width: var(--size-app-min);
     position: relative;
     background-image: radial-gradient(
       circle at 75% 7%,
@@ -637,6 +644,85 @@
   .hash-lab-busy > span {
     animation: none;
     opacity: 1;
+  }
+}
+
+/* Consensus result card — waiting / searching state */
+@keyframes compare-hourglass-flip {
+  0%,
+  40% {
+    transform: rotate(0deg);
+  }
+  50%,
+  90% {
+    transform: rotate(180deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes compare-wait-ring {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: scale(0.92);
+  }
+  50% {
+    opacity: 0.85;
+    transform: scale(1);
+  }
+}
+
+@keyframes compare-search-dot {
+  0%,
+  80%,
+  100% {
+    opacity: 0.25;
+    transform: translateY(0);
+  }
+  40% {
+    opacity: 1;
+    transform: translateY(-1.5px);
+  }
+}
+
+.compare-wait-hourglass {
+  transform-origin: center;
+  animation: compare-hourglass-flip 2.4s ease-in-out infinite;
+}
+
+.compare-wait-ring {
+  animation: compare-wait-ring 1.6s ease-in-out infinite;
+}
+
+.compare-search-dots > span {
+  animation: compare-search-dot 1.05s ease-in-out infinite;
+}
+
+.compare-search-dots > span:nth-child(2) {
+  animation-delay: 0.15s;
+}
+
+.compare-search-dots > span:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .compare-wait-hourglass,
+  .compare-wait-ring,
+  .compare-search-dots > span {
+    animation: none;
+  }
+
+  .compare-wait-ring {
+    opacity: 0.55;
+    transform: none;
+  }
+
+  .compare-search-dots > span {
+    opacity: 0.7;
+    transform: none;
   }
 }
 

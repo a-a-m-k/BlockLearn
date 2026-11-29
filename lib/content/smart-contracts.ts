@@ -3,233 +3,254 @@ import type { ContentBlock } from "@/lib/content/blocks";
 export const smartContractsBlocks: ContentBlock[] = [
   {
     type: "section",
-    eyebrow: "01",
+    eyebrow: "01 — The program",
     title: "What is a smart contract?",
     blocks: [
       {
         type: "paragraph",
-        text: "A transaction is a request to change shared state. The last chapter followed that request through authorization and into an accepted block. Some requests transfer an asset. This one asks a **program** on the ledger to run.",
+        text: "Suppose Alice has an extra concert ticket and a stranger across town wants to buy it for $50. Neither wants to go first: if Alice mails the ticket today, the buyer might vanish without paying; if the buyer sends $50 first, Alice could ghost them. Right on cue, Bob strolls into the kitchen wearing a clip-on tie and volunteers to be the “neutral middleman”—just hand both the cash and the ticket to Bob! Knowing Bob, he would pocket the $50, scalp the ticket, and blame “postal delays” from a beach chair.",
       },
       {
         type: "paragraph",
-        text: "Alice holds **ETH**, Ethereum’s own coin, and wants **USDC**, a token on Ethereum that aims to stay worth $1. She cannot send ETH to a stranger and hope they send USDC back. They can keep the ETH.",
+        text: "Now compare Bob to a humble hallway **vending machine**. When you want a $2 bag of pretzels, you don’t interview the machine about its morals or worry it will grab your $2 bill and sprint for the parking lot. Inside its metal door sits one dead-simple mechanical rule: if $2 drops in, turn the coil and drop the pretzels; if less than $2 drops in, keep the gate shut. Nobody in the middle has to be trustworthy, because the machine can only run the rule built into it.",
       },
       {
         type: "paragraph",
-        text: "She opens a **swap** app. The confirm popup’s **To** is not a person. It is code already deployed on the blockchain: a **smart contract**. That code defines conditions and actions. Her transaction invokes one of its functions. If the trade can happen, the program takes her ETH and sends USDC to Alice. If it cannot, she keeps the ETH. The contract does not understand what she meant. It executes the rules that were deployed.",
+        text: "A **smart contract** puts that exact vending-machine idea onto a blockchain. In Chapter 4, Alice’s signed transaction asked every copy of the ledger to send $22 to a person. The **To** field of a transaction can name a **program** already stored on the ledger instead. Say the buyer still wants Alice’s concert ticket for $50. Rather than mailing the cash to a stranger—or to “Bob’s Honest Escrow LLC”—and praying the ticket comes back, the buyer sends $50 to a program whose address sits in **To**. When that transaction runs, every honest node executes the deployed code together: if $50 arrives, release the ticket to the buyer; if not, the buyer keeps the $50. Despite the fancy name, the contract isn’t a legal document and isn’t intelligent—it has zero common sense and strictly runs the rules that were deployed.",
       },
       {
         type: "icon-scene",
-        label: "Alice signs. The contract runs: if ETH comes in, send USDC. USDC returns.",
+        label: "The buyer signs a $50 payment to the ticket program. The vending-machine contract runs if $50 arrived, then releases the ticket.",
         items: [
-          { icon: "smartphone", label: "Alice signs" },
           {
-            icon: "file-code",
-            label: "Contract runs",
-            detail: "if ETH in, send USDC",
+            icon: "wallet",
+            label: "Buyer signs payment",
+            detail: "$50 → contract",
           },
-          { icon: "hand-coins", label: "USDC returns" },
+          {
+            icon: "bot",
+            label: "Vending-machine code",
+            detail: "if $50 arrived → release ticket",
+          },
+          {
+            icon: "circle-dollar-sign",
+            label: "Ticket to the buyer",
+            detail: "zero middlemen",
+          },
         ],
       },
       {
         type: "callout",
         title: "Key idea",
-        text: "When the wallet shows a confirm for a program, you are not paying a person. You are asking every honest node to run the same rules. The wallet only signs.",
+        text: "When your wallet pops up **Confirm** for a smart contract, you are not paying a person or hoping a company keeps its promise. Your wallet only signs the request; every honest node on the network runs the exact same vending-machine rules to produce the outcome.",
       },
     ],
   },
   {
     type: "section",
-    eyebrow: "02",
+    eyebrow: "02 — The path",
     title: "From transaction to execution",
     blocks: [
       {
         type: "paragraph",
-        text: "**To** is a **contract address**. Someone **deploys** the program once. That write stores the code and gives it an address. Later, other users deposit ETH and USDC into it, forming a **pool** the contract uses to settle trades. Later transactions **call** that address. A call asks the code to execute.",
+        text: "Before anyone can buy midnight pretzels, two setup jobs have to happen first: someone has to bolt the vending machine to the break-room wall, and someone has to stock its coils with snacks and change. Smart contracts work the same way. First, a developer **deploys** the program once in a transaction, storing its code on the ledger and giving it a permanent **contract address**—bolting the machine to the wall. Next, users stock it by depositing ETH and USDC into that address, forming a shared **pool** the contract uses to fill trades. Only later does Alice’s transaction **call** that **To** address to ask the code to run.",
       },
       {
         type: "paragraph",
-        text: "Those are different moments. Alice can create, sign, and submit a transaction while the contract has not run. The call waits in pending lists. **Inclusion** is when a proposer puts the call in a block. **Execution** is when each node, processing that block, loads the code and checks its conditions. A signature does not guarantee that the swap fills. A call whose check fails is still included, and Alice still pays the fee from chapter 4.",
+        text: "Just like pressing the button on a snack machine isn’t the same instant the bag lands in the tray, submitting a call and running the code are separate moments. When Alice creates, signs, and broadcasts her swap, the contract has **not** run yet—her call sits waiting in pending lists. **Inclusion** is when a proposer packs her call into a block; **execution** is when each node processing that block loads the contract’s code and tests its conditions. Signing never guarantees the trade fills: if her condition fails during execution, the failed call is still recorded in the block, and Alice still pays Chapter 4’s fee for making the network check it. Click through the five stages below.",
       },
       { type: "smart-contract-flow" },
       {
         type: "callout",
         title: "Same path, richer message",
-        text: "Create, sign, and broadcast still apply. The message can be a swap, an approval, or a record update. Signing submits the request. It does not decide the result.",
+        text: "Create, sign, and broadcast work just like Alice’s $22 payment from Chapter 4—whether the message asks for a token swap, a spending permission, or a record update. Signing drops your request into the slot; execution inside a block decides what happens.",
       },
     ],
   },
   {
     type: "section",
-    eyebrow: "03",
+    eyebrow: "03 — Conditions",
     title: "Conditions and execution",
     blocks: [
       {
         type: "paragraph",
-        text: "A simple send is already a tiny rule: if Alice signed and has enough balance, then move the amount. A swap has the same shape: if she sent enough ETH, then send USDC to Alice. That is what the confirm popup is asking her to run.",
+        text: "Five minutes after watching Alice use the pretzel machine, Bob walks up with a single quarter, a button tied to dental floss, and his most charming smile. He mashes B4 six times. Nothing budges. You might talk a sleepy human cashier into “letting $1.95 slide just this once,” whereas a machine only speaks **if this, then that**: did the full amount arrive? Yes—release the snack. No—keep the gate shut.",
       },
       {
         type: "paragraph",
-        text: "A normal app could skip the check. Here every honest node runs it, so the wallet cannot pretend the swap went through.",
+        text: "Even a basic payment in Chapter 4 hid a tiny rule: **if** Alice signed and has enough balance, **then** move $22. The pretzel machine writes that same shape in code—here, `if (paid >= 2) { dropPretzel(); }`. Insert `$2` and the condition passes, firing `dropPretzel()`. Try sneaking `$1.95` past it and every honest node runs the exact same check and keeps the gate shut—no sweet-talking wallet screen can pretend the bag dropped. Switch between **Alice · $2** and **Bob · $1.95** below and press **Buy pretzel**.",
       },
       { type: "smart-contract-if-then" },
       {
         type: "callout",
         tone: "notice",
         title: "A failed check is not a free attempt",
-        text: "If the condition fails, the action is skipped. The transaction can still be recorded, and the fee can still be paid.",
+        text: "When `$1.95` fails the `$2` condition, `dropPretzel()` is skipped and the money stays with the sender—yet proposers and validators still did the work of including and checking the call, so the transaction is recorded and the fee is still paid.",
       },
     ],
   },
   {
     type: "section",
-    eyebrow: "04",
+    eyebrow: "04 — State",
     title: "Contract state",
     blocks: [
       {
         type: "paragraph",
-        text: "**Code** is the program that was deployed: the conditions and the actions. **State** is the data that program stores — pool balances, allowances, lock timers. A call does not rewrite the code. A successful call writes new state.",
+        text: "Peek inside the vending machine right after Alice buys her pretzels and notice what stayed still versus what moved. The **wiring** inside the door didn’t rewrite itself—pretzels still cost $2. What changed is the **inventory**: the cash box holds $2 more, and coil B4 holds one fewer bag. Smart contracts split into those exact two halves. **Code** is the fixed wiring deployed on day one (the conditions and actions). **State** is the live scoreboard the program stores on the ledger—pool balances, spending allowances, or countdown timers. Calling a contract doesn’t rewrite its code; a passing call writes new **state**.",
       },
       {
         type: "paragraph",
-        text: "Alice’s swap leaves the rule as it was. The numbers move. ETH enters the pool. USDC leaves it. Her own balances change the other way.",
+        text: "Saturday at the farmers’ market, Alice trades two jars of honey for cash from a stall program. When that call succeeds, the rule `if (jarsIn >= 2) { payCash(); }` doesn’t budge a hair, while four stored balances update in lockstep: 2 jars enter the stall, $12 leaves the cash box, and Alice’s own jars and cash move the opposite way. Press **Play** below to watch the code stay unchanged while the state updates.",
       },
       { type: "smart-contract-state" },
     ],
   },
   {
     type: "section",
-    eyebrow: "05",
+    eyebrow: "05 — Custody",
     title: "Smart contracts can hold assets",
     blocks: [
       {
         type: "icon-scene",
-        label: "10 ETH go in. The contract holds them. After 10 days they come out.",
+        label: "10 ETH are deposited into a time-locked vault contract, held for 10 days, and released when withdraw() is called.",
         items: [
-          { icon: "coins", label: "10 ETH in" },
-          { icon: "vault", label: "Contract holds them" },
-          { icon: "hourglass", label: "After 10 days" },
+          {
+            icon: "coins",
+            label: "Deposit 10 ETH",
+            detail: "sent to vault address",
+          },
+          {
+            icon: "vault",
+            label: "Time-lock safe",
+            detail: "locked 10 days on-chain",
+          },
+          {
+            icon: "lock-open",
+            label: "Unlock after Day 10",
+            detail: "withdraw() releases ETH",
+          },
         ],
       },
       {
         type: "paragraph",
-        text: "A contract address can **hold assets** until its rules release them. Swap pools, lockups, and NFT markets keep that value in shared balances on the chain, not in an app’s database.",
+        text: "Last summer Alice, Emma, and Alex chipped into a vacation envelope and foolishly let Bob guard it in his desk drawer “until July 10.” By July 3, the cash had mysteriously transformed into a rented jet ski and a crumpled IOU reading “Good for $400ish — Bob.” Handing money to a person—or to an ordinary website—always leaves one finger on the lock.",
       },
       {
         type: "paragraph",
-        text: "A withdrawal succeeds only if the code’s conditions pass and the network agrees on the result. If the code gives no one an override, no one person can quietly empty it. Some contracts do include an admin key. Whoever holds it can change the rules.",
+        text: "On a blockchain, a **contract address** can **hold assets** directly on the shared ledger, like a steel time-lock safe bolted to the town square. Swap pools, savings vaults, and **NFT** marketplaces (where an NFT is a unique ledger item and the listing contract releases it only when a buyer pays the exact asking price) keep custody in public ledger balances rather than inside a company’s private database. Funds leave **only** when a transaction passes the code’s rules and consensus agrees. If the code was deployed with zero override buttons, nobody—not even the creator—can raid it early, though some contracts **do** build in an **admin key** whose holder can change the rules.",
       },
       {
         type: "paragraph",
-        text: "Other contracts hold assets the same way. An NFT is a unique item on the ledger. Buy one on a marketplace and the listing contract moves it only if the price is met. Ownership is a ledger entry, not a row in the app’s database. A **lockup** holds coins until a set date, like the vault below. That is a contract rule, not the staking from chapter 3.",
-      },
-      {
-        type: "paragraph",
-        text: "Time passing does not wake the contract. When a lock ends, the assets stay where they are until a transaction calls the withdraw function.",
+        text: "Below, Alice locked **10 ETH** into a 10-day vault—a voluntary contract **lockup** rule, separate from Chapter 3’s validator staking. Notice one quirky detail about smart contracts: they have no pulse and **never wake up on their own** when the clock strikes midnight. Even after 10 days pass, the ETH sits motionless inside the vault until someone sends a transaction calling the withdraw function. Try pulling a Bob with **Try to withdraw** on Day 1, then jump **10 days later** and withdraw again.",
       },
       { type: "smart-contract-vault" },
     ],
   },
   {
     type: "section",
-    eyebrow: "06",
+    eyebrow: "06 — Oracles",
     title: "External data and oracles",
     blocks: [
       {
         type: "icon-scene",
-        label: "Rain is measured. The oracle reports 4 mm. The contract pays.",
+        label: "Emma’s farm gauge measures 4 mm, the oracle posts 4 mm on-chain, and the drought contract pays 500 USDC.",
         items: [
-          { icon: "cloud-rain", label: "Rain measured" },
-          { icon: "satellite", label: "Oracle reports", detail: "4 mm" },
+          {
+            icon: "sprout",
+            label: "Emma’s farm gauge",
+            detail: "4 mm measured off-chain",
+          },
+          {
+            icon: "satellite",
+            label: "Oracle posts reading",
+            detail: "signed tx: rain = 4 mm",
+          },
           {
             icon: "hand-coins",
-            label: "Contract pays",
-            detail: "if rain < 10 mm",
+            label: "Drought payout fires",
+            detail: "4 mm < 10 mm → 500 USDC",
           },
         ],
       },
       {
         type: "paragraph",
-        text: "A contract can read its own state and the transaction that called it. It cannot look up the weather, whether a shipment arrived, or a stock price. Those facts live outside the chain.",
+        text: "Imagine locking a very strict accountant inside a windowless underground bunker with zero Wi-Fi and handing them one rule: “If less than 10 mm of rain falls on Emma’s tomato farm this week, pay her $500 from the drought pool.” The accountant is great at math, yet completely blind to the sky. Someone upstairs has to drop the weekly rain reading through the mail slot—and if Bob placed a side bet on a drought and got hired as the weather messenger, he’d stand over the rain gauge holding a golf umbrella in a thunderstorm and shout down, “Four millimeters! Bone dry!”",
       },
       {
         type: "paragraph",
-        text: "An **oracle** is an external source that brings one of those facts in. It submits the value in a transaction. The contract then evaluates its condition and updates state if the rule says so.",
+        text: "Blockchains live inside that exact windowless bunker. A smart contract can read balances on the ledger and the transaction that called it, yet it **cannot** reach out to check the weather, a FedEx delivery scan, or a stock price—because thousands of nodes checking the open internet a second apart might get slightly different answers and split the chain.",
       },
       {
         type: "paragraph",
-        text: "A crop-insurance contract can pay a farmer when verified rainfall for the week is under 10 mm. The contract does not measure the field. It uses the reading the oracle submitted.",
+        text: "Instead, contracts rely on an **oracle**: an external reporting service that brings an off-chain fact onto the ledger in a signed transaction. Once the oracle posts `4 mm` or `18 mm`, the crop-insurance contract checks `rain < 10 mm` and updates state if the rule says to pay. The contract never feels a raindrop—it only knows the number the oracle submitted. Switch between **Dry · 4 mm** and **Storm · 18 mm** below and press **Play**.",
       },
       { type: "smart-contract-oracle" },
       {
         type: "callout",
         tone: "notice",
         title: "Another dependency",
-        text: "The oracle has to be available, correct, and hard to manipulate. If the reading is late or wrong, the contract still executes on what it received.",
+        text: "Locking the money in code still leaves you trusting the messenger at the mail slot. An oracle must stay online, accurate, and hard to rig—if its report is late or wrong, the contract still executes faithfully on what it received.",
       },
     ],
   },
   {
     type: "section",
-    eyebrow: "07",
+    eyebrow: "07 — Limits",
     title: "Limitations and security",
     blocks: [
       {
         type: "paragraph",
-        text: "Contracts execute the code that was deployed, including bugs. A swap written to pay ten times too much still runs on every honest node.",
+        text: "Ever hear the joke about the programmer whose spouse said, “Go to the store and buy a carton of milk; if they have eggs, get six,” and who came home with six cartons of milk? Smart contracts are that programmer—multiplied across thousands of nodes with zero sense of humor. They execute the exact code that was deployed, **bugs and all**. If a developer accidentally writes a swap to pay out ten times too much (`2,200 USDC` instead of `220 USDC`), every honest node runs that bug right on schedule.",
       },
       {
         type: "paragraph",
-        text: "Users can authorize dangerous actions. “Allow this contract to spend your USDC” is not a payment yet. It gives the program permission to pull tokens later. Confirm that for a scam, and the code spends the tokens. It does not know it is a scam.",
+        text: "Bob doesn’t even need a code bug if he can trick **you** into signing a bad permission. One Friday night he drops a glittering link in the group chat: “Free VIP Airdrop—just connect your wallet!” Alice’s popup doesn’t say “Send Bob money”; it asks, **“Allow this contract to spend your USDC?”** That **approval** is not a one-time payment—it hands Bob’s contract a standing permission slip to pull her USDC later without asking again. Confirm that for a scammer, and the contract legally empties her USDC because it has no idea Bob’s site is a trap.",
       },
       {
         type: "paragraph",
-        text: "After deployment, changing the logic may be difficult or impossible, depending on how the contract was designed. Where an admin key can upgrade it, users are trusting whoever holds that key.",
-      },
-      {
-        type: "paragraph",
-        text: "External data can be incorrect or manipulated. The insurance contract pays on the oracle’s number, not on the rain that actually fell. And a valid execution is not necessarily a fair or desirable outcome. The nodes did what the code said.",
+        text: "Even without scammers, rigid code cuts both ways. Many deployed contracts are impossible to edit—so if Alice locks ETH for 10 days and spots a family emergency on day 9, nobody on earth can unlock it early; conversely, if a contract **does** include an upgradeable admin key, users are trusting whoever holds that key not to pull a Bob. Add the oracle risk—where a storm drops `18 mm` of rain on the farm while a broken feed reports `4 mm` and triggers a payout anyway—and one lesson stands out: **valid execution** only means nodes followed the code, not that the result was fair or what anyone intended. Explore all four traps below.",
       },
       { type: "smart-contract-risks" },
       {
         type: "callout",
         title: "Not actually smart",
-        text: "If a lockup says withdraw after 10 days, it will not notice that day 9 feels unfair. It runs the rule and cannot tell what you meant. Read the popup before you confirm.",
+        text: "If a lockup says 10 days, the code won’t notice that day 9 feels unfair, and if an approval says “spend my USDC,” it won’t check whether Bob built the site ten minutes ago. Always read what the popup authorizes before tapping Confirm.",
       },
     ],
   },
   {
     type: "section",
-    eyebrow: "08",
+    eyebrow: "08 — Challenge",
     title: "Build the rule",
     blocks: [
       {
         type: "paragraph",
-        text: "Alice is swapping ETH for USDC. Choose the condition that checks enough ETH arrived, and the action that sends USDC to her. A matching rule should change shared balances. A mismatched rule should leave them alone.",
+        text: "Your turn to wire up the vending machine so Alice never needs Bob as a middleman. Alice is swapping `0.1 ETH` for `USDC`: pick the **condition** that checks enough ETH arrived and the **action** that sends USDC back to her, then press **Run rule**. A matching pair updates shared balances; the wrong wiring leaves state untouched.",
       },
       { type: "smart-contract-builder" },
     ],
   },
   {
     type: "section",
+    eyebrow: "09 — Recap",
     title: "What the pieces add up to",
     blocks: [
       {
         type: "paragraph",
-        text: "You started with Bob’s notebook and one writer. Shared copies replaced him. Hashes link the blocks so an edit shows. Consensus decides which proposed block becomes the shared history.",
+        text: "Look how far the group has come from Chapter 1, when Bob held the only notebook and a midnight pen. Giving everyone a copy exposed secret edits; Chapter 2’s hashes chained blocks together so a single nudged digit breaks the trail; Chapter 3’s consensus rules let independent peers settle on one history without crowning a new boss.",
       },
       {
         type: "paragraph",
-        text: "Alice’s $22 is a signed message: “pay Bob $22.” A proposer packs it into a block. The other nodes check her signature and that she has enough. If they accept it, Bob receives $22.",
+        text: "In Chapter 4, Alice’s **$22** grocery payment became a signed message—“pay Bob $22”—stamped by her private key inside a wallet, checked by peers against her live balance, and made official inside an accepted block.",
       },
       {
         type: "paragraph",
-        text: "Her swap is that same kind of message, aimed at a program. The nodes load its code, test the condition, and — if it passes — write new balances. If she confirms a bad rule instead, an approval that lets a scam spend her tokens, or a lock the code will not open early, those nodes still carry it out. The contract only did what it was told.",
+        text: "Here in Chapter 5, Alice sends that exact same kind of signed request to a **program** on the ledger instead of a person. Every honest node loads the contract’s code, checks the `if / then` condition, and—when it passes—writes new state without trusting Bob to hold either half of the trade. And because code obeys instructions rather than good intentions, confirming a buggy rule, a 10-day lockup you regret on day 9, or a sneaky “spend my USDC” approval gets carried out with the exact same mechanical loyalty.",
       },
       {
         type: "callout",
         title: "One chapter left",
-        text: "The quick check below closes this chapter. The last chapter asks when a shared ledger is the right tool.",
+        text: "Take the quick check below to wrap up Smart Contracts. Then head into the final chapter to answer the most practical question of all: when is a shared ledger actually worth the cost—and when should you just use a normal database?",
       },
     ],
   },

@@ -18,15 +18,45 @@ function cubeMotion(hidden: boolean, reduced: boolean | null) {
   };
 }
 
+function GhostCube({
+  accent,
+  className,
+}: {
+  accent: CompareAccent;
+  className?: string;
+}) {
+  return (
+    <svg
+      viewBox="0 0 100 100"
+      className={cn(
+        "fill-transparent motion-safe:animate-pulse",
+        accent === "pow" ? "text-pow/45" : "text-stake/45",
+        className,
+      )}
+      stroke="currentColor"
+      strokeDasharray="5 4"
+      strokeLinejoin="round"
+      strokeWidth="1.6"
+      aria-hidden
+    >
+      <polygon points="50,6 88,28 50,50 12,28" />
+      <polygon points="12,28 50,50 50,94 12,72" />
+      <polygon points="88,28 50,50 50,94 88,72" />
+    </svg>
+  );
+}
+
 function ChainLink({
   index,
   pending,
   reduced,
+  accent,
   cubeClass,
 }: {
   index: number;
   pending: boolean;
   reduced: boolean | null;
+  accent: CompareAccent;
   cubeClass: string;
 }) {
   const incoming = index === 2;
@@ -36,24 +66,35 @@ function ChainLink({
     <div className="flex items-center">
       {index > 0 ? (
         <motion.div
-          className="h-px w-2 origin-left bg-muted-foreground/50"
+          className={cn(
+            "h-px w-2 origin-left",
+            pending && incoming
+              ? "bg-muted-foreground/30"
+              : "bg-muted-foreground/50",
+          )}
           initial={false}
           animate={{
             transform:
-              hidden && !reduced ? "scaleX(0)" : "scaleX(1)",
-            opacity: hidden ? 0 : 1,
+              hidden && !reduced ? "scaleX(0.35)" : "scaleX(1)",
+            opacity: hidden ? 0.45 : 1,
           }}
           transition={springPop}
         />
       ) : null}
-      <motion.div
-        className="flex size-8 shrink-0 items-center justify-center @[28rem]/stage:size-10"
-        initial={false}
-        animate={cubeMotion(hidden, reduced)}
-        transition={springPop}
-      >
-        <WireCube className={cubeClass} />
-      </motion.div>
+      <div className="relative flex size-8 shrink-0 items-center justify-center @[28rem]/stage:size-10">
+        {incoming && pending ? (
+          <GhostCube accent={accent} className="size-full" />
+        ) : (
+          <motion.div
+            className="flex size-full items-center justify-center"
+            initial={false}
+            animate={cubeMotion(hidden, reduced)}
+            transition={springPop}
+          >
+            <WireCube className={cubeClass} />
+          </motion.div>
+        )}
+      </div>
     </div>
   );
 }
@@ -79,6 +120,7 @@ export function MiniChain({
           index={index}
           pending={pending}
           reduced={shouldReduceMotion}
+          accent={accent}
           cubeClass={cubeClass}
         />
       ))}

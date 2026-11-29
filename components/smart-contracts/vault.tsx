@@ -2,12 +2,14 @@
 
 import { useEffect, useState } from "react";
 import {
-  BanIcon,
+  FastForwardIcon,
   HandCoinsIcon,
   HourglassIcon,
   LockIcon,
   LockOpenIcon,
   RotateCcwIcon,
+  ShieldAlertIcon,
+  VaultIcon,
   type LucideIcon,
 } from "lucide-react";
 import {
@@ -20,12 +22,14 @@ import {
   useTransform,
 } from "motion/react";
 
+import { StableHeight } from "@/components/fundamentals/shell";
 import { PersonAvatar } from "@/components/ledger/person-avatar";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
 import { ScPanel } from "./shell";
 import {
+  VAULT_MESSAGES,
   advanceLock,
   resetLock,
   vaultView,
@@ -33,11 +37,17 @@ import {
   type VaultState,
 } from "./vault-model";
 
+const VAULT_STATUS_SAMPLES = Object.values(VAULT_MESSAGES).map((message) => (
+  <p key={message.text} className="text-body">
+    {message.text}
+  </p>
+));
+
 const MARKS: { id: VaultState; label: string; detail: string; icon: LucideIcon }[] = [
-  { id: "locked", label: "Locked", detail: "10 ETH sit in the contract.", icon: LockIcon },
-  { id: "denied", label: "Early call", detail: "A withdraw transaction fails.", icon: BanIcon },
-  { id: "ready", label: "Time passed", detail: "Still held until a call arrives.", icon: HourglassIcon },
-  { id: "unlocked", label: "Released", detail: "The call succeeds. ETH returns.", icon: LockOpenIcon },
+  { id: "locked", label: "Locked in safe", detail: "10 ETH sit at the vault address.", icon: VaultIcon },
+  { id: "denied", label: "Early grab blocked", detail: "Day 1 call fails—even Bob can’t open it.", icon: ShieldAlertIcon },
+  { id: "ready", label: "Day 10 reached", detail: "Still held until someone calls withdraw.", icon: HourglassIcon },
+  { id: "unlocked", label: "Withdrawn", detail: "Withdraw call passes; ETH returns.", icon: LockOpenIcon },
 ];
 
 const messageTone = {
@@ -144,9 +154,9 @@ export function SmartContractVault() {
                 {view.eth}{" "}
                 <span className="text-body font-normal text-muted-foreground">ETH</span>
               </p>
-              <p className="caption text-muted-foreground">Held by the contract</p>
+              <p className="caption text-muted-foreground">In time-lock vault</p>
               <p className="caption text-muted-foreground tabular-nums">
-                Day <DayCount ready={ready} reduced={reduced} /> of 10
+                Timer: Day <DayCount ready={ready} reduced={reduced} /> of 10
               </p>
             </div>
           </div>
@@ -175,23 +185,27 @@ export function SmartContractVault() {
 
           <div className="flex flex-col items-center gap-0.5">
             <PersonAvatar
-              name="Alice"
-              variant="short"
-              mood={unlocked ? "happy" : state === "denied" ? "disappointed" : "neutral"}
+              name={state === "denied" ? "Bob" : "Alice"}
+              variant={state === "denied" ? "mustache" : "short"}
+              mood={unlocked ? "happy" : state === "denied" ? "angry" : "neutral"}
               showName={false}
               className="size-11"
             />
             <motion.span
-              key={unlocked ? "has" : "none"}
+              key={state === "denied" ? "bob" : unlocked ? "has" : "none"}
               className={cn(
                 "caption tabular-nums",
-                unlocked ? "font-medium text-brand-text" : "text-muted-foreground",
+                unlocked
+                  ? "font-medium text-brand-text"
+                  : state === "denied"
+                    ? "font-medium text-destructive"
+                    : "text-muted-foreground",
               )}
-              initial={unlocked && !reduced ? { scale: 0.6, opacity: 0 } : false}
+              initial={(unlocked || state === "denied") && !reduced ? { scale: 0.6, opacity: 0 } : false}
               animate={{ scale: 1, opacity: 1 }}
               transition={{ type: "spring", bounce: 0.5, visualDuration: 0.35, delay: unlocked && !reduced ? 0.7 : 0 }}
             >
-              {unlocked ? "+10 ETH" : "Alice"}
+              {state === "denied" ? "Bob blocked!" : unlocked ? "+10 ETH" : "Alice"}
             </motion.span>
           </div>
         </div>
@@ -258,8 +272,8 @@ export function SmartContractVault() {
           <Button
             type="button"
             variant="outline"
-            size="lg"
-            className="min-h-11 flex-1 sm:min-h-0"
+            size="cta"
+            className="min-h-(--size-control-cta) flex-1"
             icon={HandCoinsIcon}
             disabled={unlocked}
             onClick={tryWithdraw}
@@ -269,9 +283,9 @@ export function SmartContractVault() {
           <Button
             type="button"
             variant={ready && !unlocked ? "cta" : "softOutline"}
-            size="lg"
-            className="min-h-11 flex-1 sm:min-h-0"
-            icon={HourglassIcon}
+            size="cta"
+            className="min-h-(--size-control-cta) flex-1"
+            icon={FastForwardIcon}
             disabled={unlocked || ready}
             onClick={() => setState((current) => advanceLock(current))}
           >
@@ -284,9 +298,11 @@ export function SmartContractVault() {
           </Button>
         ) : null}
 
-        <p role="status" className="text-body text-muted-foreground">
-          <span className={messageTone[view.message.tone]}>{view.message.text}</span>
-        </p>
+        <StableHeight samples={VAULT_STATUS_SAMPLES}>
+          <p role="status" className="text-body text-muted-foreground">
+            <span className={messageTone[view.message.tone]}>{view.message.text}</span>
+          </p>
+        </StableHeight>
       </ScPanel>
     </figure>
   );

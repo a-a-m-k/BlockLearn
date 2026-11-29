@@ -1,6 +1,6 @@
 "use client";
 
-import type * as React from "react";
+import * as React from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -29,50 +29,62 @@ import {
 import { Progress, ProgressValue } from "@/components/ui/progress";
 import { ChapterSidebarItem } from "@/components/chapter-sidebar-item";
 import { chapters, totalChapters } from "@/lib/course";
-import { chapterPath } from "@/lib/site";
+import { chapterPath, siteConfig } from "@/lib/site";
 import { useProgress } from "@/components/progress-provider";
 import { formatCompletedQuestions } from "@/lib/progress";
-import { RotateCcwIcon, XIcon } from "lucide-react";
+import { LayersIcon, RotateCcwIcon, XIcon } from "lucide-react";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
-function SidebarBrand({ onNavigate }: { onNavigate: () => void }) {
+const headerControlClass =
+  "size-10 rounded-xl border-border bg-card text-foreground shadow-none hover:bg-surface-raised";
+
+function SidebarBrand({
+  onNavigate,
+}: {
+  onNavigate: () => void;
+}) {
   return (
-    <div className="flex h-[72px] w-full items-center justify-between gap-[11px] border-b border-grid px-[18px]">
-      <Link
-        href="/"
-        onClick={onNavigate}
-        className="flex min-w-0 items-center gap-[11px] rounded-md outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
-      >
-        <span className="flex size-[37px] shrink-0 items-center justify-center rounded-[9px] bg-brand shadow-brand">
-          <Image
-            src="/assets/design-7-5/sidebar-logo.svg"
-            alt=""
-            width={18}
-            height={18}
-          />
-        </span>
-        <span className="flex min-w-0 flex-col">
-          <span className="text-chrome font-bold leading-[18px] text-foreground">
-            Chainlab
-          </span>
-          <span className="pt-[3px] caption leading-[13.5px] text-muted-foreground">
-            {totalChapters} chapters
-          </span>
-        </span>
-      </Link>
-      <div className="flex shrink-0 items-center gap-1">
-        <ThemeToggle />
-        <Button
+    <div className="flex w-full flex-col">
+      <div className="flex w-full items-center justify-between gap-3 px-4 py-3.5">
+        <Link
+          href="/"
           onClick={onNavigate}
-          variant="ghost"
-          size="icon-sm"
-          aria-label="Close sidebar"
-          className="text-muted-foreground lg:hidden"
+          className="flex min-w-0 items-center gap-2.5 rounded-xl outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
         >
-          <XIcon className="size-icon" aria-hidden />
-        </Button>
+          <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-brand">
+            <Image
+              src="/assets/design-7-5/sidebar-logo.svg"
+              alt=""
+              width={18}
+              height={18}
+            />
+          </span>
+          <span className="flex min-w-0 flex-col justify-center leading-tight">
+            <span className="text-chrome font-semibold text-foreground">
+              {siteConfig.shortName}
+            </span>
+            <span className="caption text-muted-foreground">
+              {totalChapters} chapters
+            </span>
+          </span>
+        </Link>
+        <div className="flex shrink-0 items-center gap-2">
+          <ThemeToggle className={headerControlClass} />
+          <Button
+            onClick={onNavigate}
+            variant="outline"
+            size="icon-sm"
+            aria-label="Close sidebar"
+            className={cn(headerControlClass, "text-muted-foreground lg:hidden")}
+          >
+            <XIcon className="size-icon" aria-hidden />
+          </Button>
+        </div>
+      </div>
+      <div className="relative mx-4 h-px bg-border" aria-hidden>
+        <span className="absolute inset-y-0 left-0 w-16 rounded-full bg-brand" />
       </div>
     </div>
   );
@@ -85,9 +97,11 @@ function ResetProgressDialog({ onReset }: { onReset: () => void }) {
         variant="ghost"
         size="xs"
         icon={RotateCcwIcon}
-        className="-ml-2 mt-2 text-muted-foreground"
+        iconClassName="size-3"
+        aria-label="Reset progress"
+        className="h-auto min-h-0 shrink-0 gap-1 px-0 py-0 caption font-medium text-muted-foreground hover:bg-transparent hover:text-foreground [&_svg:not([class*='size-'])]:size-3"
       >
-        Reset progress
+        <span>Reset progress</span>
       </AlertDialogTrigger>
       <AlertDialogContent className="sm:max-w-md">
         <AlertDialogHeader className="items-center gap-3 px-5 py-6 text-center">
@@ -98,8 +112,8 @@ function ResetProgressDialog({ onReset }: { onReset: () => void }) {
             Reset progress?
           </AlertDialogTitle>
           <AlertDialogDescription className="text-body">
-            This clears every correct answer on this device. You can start the
-            course again anytime.
+            This clears every correct quiz answer on this device. You can start
+            the course again anytime.
           </AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>
@@ -125,29 +139,52 @@ function SidebarProgress() {
     totalQuestions,
     reset,
   } = useProgress();
+  const showReset = hydrated && completedQuestionCount > 0;
 
   return (
-    <div className="border-b border-grid px-[18px] py-5">
-      <Progress
-        label="Your progress"
-        value={hydrated ? progressPercent : 0}
-        aria-busy={!hydrated || undefined}
-        className="gap-0 text-chrome font-bold leading-[16.5px] text-card-foreground [&_[data-slot=progress-indicator]]:bg-brand [&_[data-slot=progress-indicator]]:shadow-brand [&_[data-slot=progress-label]]:py-0 [&_[data-slot=progress-track]]:mt-3.5 [&_[data-slot=progress-track]]:h-[3px] [&_[data-slot=progress-track]]:rounded-[4px] [&_[data-slot=progress-track]]:bg-grid [&_[data-slot=progress-value]]:font-mono [&_[data-slot=progress-value]]:font-bold [&_[data-slot=progress-value]]:text-[10px] [&_[data-slot=progress-value]]:text-brand-text"
-      >
-        <ProgressValue />
-      </Progress>
-      <p
-        role="status"
-        aria-live="polite"
-        className="mt-3 caption leading-snug text-muted-foreground"
-      >
-        {hydrated
-          ? formatCompletedQuestions(completedQuestionCount, totalQuestions)
-          : "\u00a0"}
-      </p>
-      {hydrated && completedQuestionCount > 0 ? (
-        <ResetProgressDialog onReset={reset} />
-      ) : null}
+    <div className="px-3 py-4 sm:px-4">
+      <div className="w-full rounded-2xl border border-border bg-card px-3 py-4 shadow-[0_1px_2px_rgba(15,23,42,0.04)] sm:px-4">
+        <Progress
+          label="Quiz progress"
+          value={hydrated ? progressPercent : 0}
+          aria-busy={!hydrated || undefined}
+          className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-3 text-chrome font-semibold text-card-foreground [&_[data-slot=progress-indicator]]:bg-brand [&_[data-slot=progress-label]]:py-0 [&_[data-slot=progress-track]]:col-span-2 [&_[data-slot=progress-track]]:h-1 [&_[data-slot=progress-track]]:w-full [&_[data-slot=progress-track]]:rounded-full [&_[data-slot=progress-track]]:bg-grid [&_[data-slot=progress-value]]:ml-0 [&_[data-slot=progress-value]]:text-chrome-meta [&_[data-slot=progress-value]]:font-semibold [&_[data-slot=progress-value]]:text-brand-text"
+        >
+          <ProgressValue />
+        </Progress>
+        <div
+          className={cn(
+            "mt-3 flex min-w-0 items-center gap-2",
+            showReset ? "justify-between" : "justify-start",
+          )}
+        >
+          <p
+            role="status"
+            aria-live="polite"
+            className="min-w-0 flex-1 truncate caption text-muted-foreground"
+          >
+            {hydrated
+              ? formatCompletedQuestions(completedQuestionCount, totalQuestions)
+              : "\u00a0"}
+          </p>
+          {showReset ? <ResetProgressDialog onReset={reset} /> : null}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function SidebarDivider() {
+  return (
+    <div className="px-4 pb-3 pt-1" aria-hidden>
+      <div className="flex items-center gap-3">
+        <span className="h-px min-w-0 flex-1 bg-border" />
+        <LayersIcon
+          className="size-3.5 text-muted-foreground"
+          strokeWidth={1.75}
+        />
+        <span className="h-px min-w-0 flex-1 bg-border" />
+      </div>
     </div>
   );
 }
@@ -163,23 +200,31 @@ export function AppSidebar(props: React.ComponentProps<typeof Sidebar>) {
   return (
     <Sidebar
       {...props}
+      style={
+        {
+          ...(props.style as React.CSSProperties),
+          "--sidebar-width-mobile": "20rem",
+        } as React.CSSProperties
+      }
       className={cn("border-r border-border bg-sidebar", props.className)}
     >
       <SidebarHeader className="gap-0 p-0">
         <SidebarBrand onNavigate={closeMobileSidebar} />
         <SidebarProgress />
+        <SidebarDivider />
       </SidebarHeader>
       <SidebarContent>
         <SidebarGroup>
           <SidebarGroupContent>
             <nav aria-label="Course chapters">
-              <SidebarMenu className="flex flex-col gap-0 px-[9px] py-[11px]">
-                {chapters.map((chapter) => (
+              <SidebarMenu className="flex flex-col px-3 pb-4">
+                {chapters.map((chapter, index) => (
                   <ChapterSidebarItem
                     key={chapter.id}
                     chapter={chapter}
                     href={chapterPath(chapter.slug)}
                     isActive={pathname === chapterPath(chapter.slug)}
+                    isLast={index === chapters.length - 1}
                     onNavigate={closeMobileSidebar}
                   />
                 ))}

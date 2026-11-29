@@ -1,33 +1,33 @@
 export const FLOW_STEPS = [
   {
     id: "create",
-    label: "Create",
+    label: "Draft swap",
     band: "submission",
-    detail: "Alice writes a swap: 0.1 ETH to the contract.",
+    detail: "Alice drafts a swap: 0.1 ETH → USDC at the contract’s address.",
   },
   {
     id: "submit",
     label: "Sign and submit",
     band: "submission",
-    detail: "She signs and sends it. The contract has not run.",
+    detail: "Her wallet signs and broadcasts the call—the contract still has not run.",
   },
   {
     id: "invoke",
-    label: "Invoke",
+    label: "Load code",
     band: "execution",
-    detail: "Execution loads the deployed code and calls it.",
+    detail: "A proposer includes the call, and nodes load the contract’s deployed code.",
   },
   {
     id: "evaluate",
-    label: "Evaluate",
+    label: "Check rule",
     band: "execution",
-    detail: "The condition can pass or fail. Signing did not decide that.",
+    detail: "Nodes test ethIn >= 0.1—the condition can pass or fail regardless of her signature.",
   },
   {
     id: "record",
-    label: "Record",
+    label: "Seal in block",
     band: "inclusion",
-    detail: "The protocol writes the outcome into a block, filled or not.",
+    detail: "Consensus seals the result into the block, filled or not—and the fee is paid.",
   },
 ] as const;
 

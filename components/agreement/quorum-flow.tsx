@@ -123,7 +123,8 @@ export function QuorumFlow({
       if (choice === "abstain") onAbstain(name);
       return;
     }
-    launch(name, choice, origin);
+    // Offline sits the person out. It does not send a token to the proposal.
+    if (choice !== "abstain") launch(name, choice, origin);
     if (choice === "abstain") onAbstain(name);
     else onVote(name, choice);
   }
@@ -412,18 +413,36 @@ function ParticipantCard({
   choice: Choice | null;
   onChoose: (choice: Choice, origin: HTMLElement) => void;
 }) {
+  const offline = choice === "abstain";
+
   return (
-    <div className="z-10 flex min-w-0 flex-col gap-1.5 rounded-xl border border-border bg-card p-2 @min-[36rem]:flex-row @min-[36rem]:flex-wrap @min-[36rem]:items-center @min-[36rem]:gap-x-2 @min-[36rem]:px-2.5 @min-[36rem]:py-2">
-      <div className="flex min-w-0 items-center gap-1.5">
+    <div
+      data-offline={offline ? "true" : undefined}
+      className={cn(
+        "z-10 flex min-w-0 flex-col gap-1.5 rounded-xl border bg-card p-2 @min-[36rem]:flex-row @min-[36rem]:flex-wrap @min-[36rem]:items-center @min-[36rem]:gap-x-2 @min-[36rem]:px-2.5 @min-[36rem]:py-2",
+        offline ? "border-border/80 bg-muted/70" : "border-border",
+      )}
+    >
+      <div
+        className={cn(
+          "flex min-w-0 items-center gap-1.5",
+          offline && "grayscale",
+        )}
+      >
         <PersonAvatar
           name={name}
           variant={faceFor(name)}
           mood={moodFor(choice)}
           showName={false}
           faceClassName="size-7 @min-[36rem]:size-(--size-control)"
-          className="shrink-0"
+          className={cn("shrink-0", offline && "opacity-60")}
         />
-        <p className="truncate text-chrome font-semibold text-foreground @min-[36rem]:text-body">
+        <p
+          className={cn(
+            "truncate text-chrome font-semibold @min-[36rem]:text-body",
+            offline ? "text-muted-foreground" : "text-foreground",
+          )}
+        >
           {name}
         </p>
       </div>

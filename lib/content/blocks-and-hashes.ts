@@ -4,17 +4,25 @@ export const blocksAndHashesBlocks: ContentBlock[] = [
   {
     type: "section",
     eyebrow: "01 — Records",
-    title: "From records to blocks",
+    title: "From loose notes to blocks",
     blocks: [
       {
         type: "paragraph",
-        text: "A **record** is one update to a shared ledger. Chapter 1 wrote debts: who owes whom. From here each record is a payment among Alice, Bob, Emma, and Alex: who paid whom, and how much. Add up a person’s payments in and out and you get a **balance**, what they can still spend. Four payments written on separate scraps are easy to lose, reorder, or quietly rewrite. A blockchain gathers them into a **block**, one batch of history that can be named, ordered, and checked as a whole.",
+        text: "Months after the weekend trip, Alice, Bob, Emma, and Alex are still using their four shared notebooks—only now they track everyday payments instead of trip IOUs. One afternoon Alice sends Bob $22 for groceries, Bob pays Emma $2 for coffee, Emma sends Alice $5 for parking, and Alex pays Bob $8 for movie tickets. Add up everything a person has received and spent so far and you get their **balance**: what they still have left to spend.",
       },
       {
         type: "paragraph",
-        text: "Think of the block as one page in a shared notebook. The page holds several lines, and anyone who wants to point at this moment in the history can point at the page instead of at every line. In the diagram, the four payments arrive one by one. When the batch closes, they are no longer four loose notes. They are the contents of a single block.",
+        text: "When those payments float around on separate sticky notes or scattered chat messages, trouble starts quickly. A loose scrap goes missing, two friends copy the afternoon’s payments down in a different order, and checking whether Bob quietly nudged a number from six weeks ago means reading hundreds of old lines aloud from day one.",
+      },
+      {
+        type: "paragraph",
+        text: "So the friends stop leaving updates on loose scraps. Each payment written into the ledger is a **record**, and instead of letting records pile up one loose line at a time, they gather a small batch onto one numbered notebook page and rule a line under it once the page is full. That sealed page is a **block**: one batch of history the group can name, put in order, and check as a unit. Watch the four afternoon payments arrive below as separate scraps and close into a single block.",
       },
       { type: "hash-chain" },
+      {
+        type: "paragraph",
+        text: "Sealing those four payments onto one page solves the loose-scrap problem: nobody can drop one payment without missing the whole page. Still, a stack of unlabelled pages in a binder can be shuffled out of order—so what else belongs on a page besides the payments?",
+      },
     ],
   },
   {
@@ -24,13 +32,17 @@ export const blocksAndHashesBlocks: ContentBlock[] = [
     blocks: [
       {
         type: "paragraph",
-        text: "Open that page and you find two layers. The **records** are the payments themselves: Alice pays Bob $22, Bob pays Emma $2, Emma pays Alice $5, and Alex pays Bob $8. Beside the list sits a short **header**. The header is the label on the folder. It does not repeat every payment. It records which block came before this one, a time for when the batch was assembled, and a summary of the payments, so the label can stand for the list.",
+        text: "On paper, you would keep pages in order by writing a short heading across the top margin: when the page was closed and which page came right before it. A block splits into those exact two layers. Underneath sit the **records** themselves—Alice’s $22, Bob’s $2, Emma’s $5, and Alex’s $8. Across the top sits a compact **header**, like the label on a folder.",
       },
       {
         type: "paragraph",
-        text: "Networks add their own extra fields to that label, such as the guess number miners change in chapter 3. The idea stays the same: a list of records plus a short description that lets someone check the batch. The diagram walks through those parts: the header, the link to the previous block, the time, and the records. The link is a fingerprint of the earlier page. The next sections show how that fingerprint is made, and why changing a payment makes the following page disagree.",
+        text: "Without repeating every payment, the header records which block came before this one, a timestamp for when the batch was assembled, and a short summary standing in for the list below. Different networks tuck extra protocol-specific fields into that label too—such as a guess number miners adjust in Chapter 3—while keeping the core job identical. Step through the five parts of a block below.",
       },
       { type: "block-anatomy" },
+      {
+        type: "paragraph",
+        text: "Notice the catch hiding inside “previous-block reference.” If Page 2 merely writes “comes after Page 1,” Bob can alter a digit on Page 1 and Page 2’s heading still looks fine—it is still called Page 1. To expose an edit, Page 2 needs a reference built from the exact words and numbers written on Page 1.",
+      },
     ],
   },
   {
@@ -40,47 +52,39 @@ export const blocksAndHashesBlocks: ContentBlock[] = [
     blocks: [
       {
         type: "paragraph",
-        text: "A blockchain stores a fingerprint of each block so anyone can see that an old payment was changed. They do not have to trust the person who hands them the page, and they do not have to compare every line by eye.",
+        text: "Fast-forward to winter: the notebooks are fifty pages thick, and late one night Bob flips back to Page 1 on his copy, where **Alice pays Bob $22** is written. What if he quietly turns that 2 into a 3 so it reads $23? Alice still holds her untouched notebook, yet nobody wants to spend Friday night reading fifty pages aloud digit by digit to see whether an old number moved—and tired eyes skim right past a single changed character anyway.",
       },
       {
         type: "paragraph",
-        text: "Alice pays Bob $22. Later, Bob says the notebook still says $22. To check that, you rebuild a short stand-in from the sentence in front of you and compare it with the stand-in the next page stored. A second full copy of every payment is a lot to pass around, and a person can miss one changed digit. Anyone can rebuild the stand-in from the sentence they see. If the stand-ins match, the sentences match. If Alice’s $22 became $23, the stand-in changes too, and the edit shows up.",
-      },
-      {
-        type: "paragraph",
-        text: "A **cryptographic hash** is the public recipe that makes that stand-in. You hand it a message. It reads every character and writes a **fingerprint**: a string of letters and digits. The string is always the same length. A one-line payment and a whole block of payments both come out the same size, so the next block can store the fingerprint without growing when the history grows.",
+        text: "Instead of comparing whole pages by eye, computers feed the text into a public math recipe called a **cryptographic hash**. Hand it any message—one short payment or an entire block—and it reads every character and outputs a fixed-length string of letters and digits: a digital **fingerprint** (often simply called a **hash**). Because the output length never changes, a one-line payment and a packed page produce fingerprints of identical size, keeping every block header compact no matter how long the history grows.",
       },
       {
         type: "callout",
         title: "One sentence, one fingerprint",
-        text: "Take the payment **Alice pays Bob $22**. **SHA-256**, the hash your browser can calculate, turns that exact sentence into `4a6f1c4f9ec94d1065a51e490c210d31a4109ed4aff5096afdd216e96927e9b1`. Count it: **64 characters**. The name Alice and the amount $22 are not hiding inside the string. Change one digit, to **Alice pays Bob $23**, and the fingerprint becomes `53a0ac3d2af3156c79e8e763e1f1c7616fd2e1248cb59d32732a19acaa9644e2`. The **2** did not become a **3** in place. Almost every character moved.",
+        text: "Feed **Alice pays Bob $22** into **SHA-256**, a hash recipe built into your browser, and out comes `4a6f1c4f9ec94d1065a51e490c210d31a4109ed4aff5096afdd216e96927e9b1`—always **64 characters**. Change one digit so it says **Alice pays Bob $23**, and the output jumps to `53a0ac3d2af3156c79e8e763e1f1c7616fd2e1248cb59d32732a19acaa9644e2`. The 2 did not turn into a 3 in place; almost every character across the string moved.",
       },
       {
         type: "paragraph",
-        text: "That jump is the **avalanche effect**. A small edit produces a fingerprint that does not look like a lightly edited copy of the old one. Someone who still holds the old fingerprint can see that the block changed, even without being told which payment moved.",
+        text: "Engineers call that scramble the **avalanche effect**: even a tiny edit produces an unmistakably different fingerprint. Better still, the recipe is public and deterministic—feed **Alice pays Bob $22** into SHA-256 on Alice’s phone, Emma’s laptop, or Alex’s tablet, and that exact same `4a6f1c4f…` string comes back every time. Two friends never have to read fifty pages over the phone; if their 64-character fingerprints match, their pages match.",
       },
       {
         type: "paragraph",
-        text: "Run the recipe again on Alice pays Bob $22 and the first fingerprint comes back, on any computer. The recipe is public. Anyone who has the block can hash it and compare. Matching fingerprints mean the blocks match. That is how two people can check the same page without asking the person who wrote it.",
-      },
-      {
-        type: "paragraph",
-        text: "There is no backwards step. Hash **Alice pays Bob $22** and you get the fingerprint. Start from that fingerprint and the sentence is not sitting inside it, scrambled and waiting. No recipe turns those 64 characters back into Alice pays Bob $22. The only way back is to guess: hash candidate sentences until one matches. For a long block that is hopeless. For a short, predictable line like this one, guessing can work, so a hash is no way to keep a sentence secret.",
+        text: "Crucially, there is no reverse step. Nothing inside `4a6f1c4f…` can be unfolded back into **Alice pays Bob $22**. The only way to work backward is to guess: hash candidate sentences until one happens to match. For a full block of payments, guessing is hopeless; for a short, predictable line like **Alice pays Bob $22**, a computer can guess it quickly, so a hash alone is no way to keep a sentence secret.",
       },
       {
         type: "callout",
         tone: "notice",
         title: "This is not encryption",
-        text: "Encryption uses a **key** to lock a message and open it again. A hash has no key. On a blockchain the payments stay readable. The fingerprint is there so a change can be checked, not so the page can be hidden.",
+        text: "Encryption uses a **key** to lock a message so someone holding the right key can unlock and read it again. A hash has no key and never unlocks. On a blockchain the payments stay readable—the fingerprint is there so a change can be checked, not so the page can be hidden.",
       },
       {
         type: "paragraph",
-        text: "Finding two different payment lists that produce the same fingerprint is a **collision**. If Bob could find one, he could swap the history and the next block would still match. For a strong hash that search is so hard that a matching fingerprint is treated as evidence the payments stayed the same.",
+        text: "Could Bob craft a phony list of payments that happens to land on the exact same 64-character fingerprint as the real page? Two different inputs producing one hash is called a **collision**. For a strong hash function, searching for a collision is so hard that matching fingerprints are treated as solid evidence the payments stayed the same.",
       },
       {
         type: "callout",
         title: "SHA-256 is one recipe",
-        text: "The lab uses SHA-256 because browsers can calculate it. A blockchain may use this recipe or another. The job stays the same: the next block stores the fingerprint, and an edited page no longer matches it. Edit the sentence below and watch a new fingerprint appear.",
+        text: "The lab below runs real **SHA-256** because browsers can calculate it directly. Different blockchains choose this recipe or another, yet the job stays the same: turn a block into a fixed-length fingerprint that scrambles the instant anything inside changes. Edit the sentence below and watch a new fingerprint appear.",
       },
       { type: "hash-check" },
     ],
@@ -90,15 +94,15 @@ export const blocksAndHashesBlocks: ContentBlock[] = [
     eyebrow: "04 — Links",
     title: "Linking blocks",
     mobileDescription:
-      "Each new block stores the previous block’s hash. Change an earlier payment and the link no longer matches, making the edit visible.",
+      "Each new block writes the previous block’s hash into its header. Change an earlier payment and that stored fingerprint no longer matches, exposing the edit.",
     blocks: [
       {
         type: "paragraph",
-        text: "The fingerprint becomes part of the chain when the next block stores it. The new block writes down the previous block’s hash. It says: I come after the block whose fingerprint is this exact string.",
+        text: "Now the friends have the missing piece for that “previous block” slot at the top of each page. Where a blockchain links blocks this way, Block 2 does not merely say “comes after Block 1”—its header writes down Block 1’s exact hash, committing to the contents sealed on that earlier page. Block 3 then stores Block 2’s hash, locking page after page into a **chain**.",
       },
       {
         type: "paragraph",
-        text: "Edit a payment in the earlier block and its fingerprint changes. The next block still holds the old string, so the two no longer agree. Anyone who hashes the earlier block again can see the edit. Where a blockchain links blocks this way, that mismatch is what makes a quiet rewrite visible. Change an earlier amount in the diagram and watch the link break.",
+        text: "Watch what happens when Bob tries his midnight edit now. If he sneaks back into Block 1 and bumps **Alice pays Bob** from $22 to $23, Block 1’s hash scrambles—while Block 2 still holds the original string. Anyone who hashes Block 1 again sees the mismatch immediately without comparing every payment by eye. Change Alice’s amount below and watch the link break.",
       },
       { type: "chain-link" },
     ],
@@ -110,15 +114,15 @@ export const blocksAndHashesBlocks: ContentBlock[] = [
     blocks: [
       {
         type: "paragraph",
-        text: "The header stays short on purpose. It does not copy every payment onto the label. A **Merkle tree** folds the list into one fingerprint, the **Merkle root**, and that root is the summary the header stores. With the root and a few fingerprints, someone can check that Alice’s $22 is in the block without holding the other payments.",
+        text: "Linking headers locks the sequence of pages together, yet remember the other summary tucked inside each block’s header: one short fingerprint standing in for every payment on that page. With four friends and four payments, anyone can glance at the whole list. On a busy public blockchain, though, a single block can hold thousands of records—and Emma, checking on her phone, only wants to confirm one thing: “Was Alice’s $22 payment really sealed inside this block?” Must she download thousands of strangers’ payments just to check?",
       },
       {
         type: "paragraph",
-        text: "Start with four payments. Hash each payment on its own. Those four fingerprints are the **leaves**, the bottom row of the tree. Pair them. Hash the first leaf together with the second, and the third together with the fourth. Those two results are **parents**. Hash the two parents together and one root is left. That root is a fingerprint of all four payments.",
+        text: "Not if the block summarizes its records with a **Merkle tree**—a bracket of hashes built from the bottom up. Start with four payments and hash each one on its own; those four fingerprints form the **leaves** along the bottom row. Next, pair neighboring leaves and hash each pair together to make two **parent** hashes. Hash the two parents together and one fingerprint crowns the top: the **Merkle root**, which is the summary stored in the header.",
       },
       {
         type: "paragraph",
-        text: "Change one payment, such as Alice’s $22. Its leaf changes, the parent above that leaf changes, and the Merkle root changes. The other pair was left alone, so that branch stays the same. To show that one payment belongs in the block, follow the short path from its leaf up to the root. At each step you need the fingerprint beside it: one leaf, then one parent. You do not need the other payments in hand. The diagram draws that tree and lets you edit one amount.",
+        text: "If Bob changes Alice’s $22, her leaf changes, the parent above it changes, and the **Merkle root** in the header changes—while the other branch stays untouched. Better yet, to check that Alice’s payment belongs in the block, Emma only needs the header’s Merkle root plus the partner fingerprint at each step along the short path from Alice’s leaf to the top: one neighboring leaf, then one neighboring parent, never the rest of the payments. Edit Alice’s amount in the tree below and trace the change up to the root.",
       },
       { type: "merkle-tree" },
     ],
@@ -130,11 +134,16 @@ export const blocksAndHashesBlocks: ContentBlock[] = [
     blocks: [
       {
         type: "paragraph",
-        text: "Put the pieces on one edit. Each block stores the fingerprint of the block before it. Change an earlier payment. That block’s hash changes, so the next block’s stored fingerprint no longer matches. Anyone who hashes the blocks again can see the break, without comparing every payment by eye.",
+        text: "At first glance, Bob looks boxed in: changing an old payment scrambles that block’s hash and snaps the link stored in the block after it. Then Bob spots a loophole. Hashing on a computer is fast—so after editing an old block on his copy, what stops him from calculating its new hash, pasting that into the next block’s header, re-hashing that block, and repeating all the way to the latest page?",
       },
       {
         type: "paragraph",
-        text: "Repairing this one copy means rebuilding every later reference so the links match the edited payments. Hashing is fast, so that rebuild takes seconds. Chapter 3 shows how some networks make it expensive. The repair also only fixes the copy in front of you. Another copy that still has the original payments will disagree with it. Hashes and links make a changed copy visible. When two copies disagree, deciding which history the network keeps is a separate job, called **consensus**.",
+        text: "Try Bob’s cover-up below. Change **Alex pays Emma** in Block #100 to break the chain, then click **Rebuild later links** and watch his copy line back up—only here.",
+      },
+      { type: "tamper-detect" },
+      {
+        type: "paragraph",
+        text: "On Bob’s own screen, the red warnings vanish in seconds and every link matches again. Why doesn’t he get away with it? Two reasons. First, that rebuild was instant only because plain hashing is nearly free; Chapter 3 shows how some networks attach heavy work or financial stake to building blocks so rewriting old pages becomes painfully expensive. Second, Bob only repaired **his own copy**. The moment he compares Block #102 with Alice, Emma, and Alex, his final hash clashes with theirs. Hashes and links make a changed copy visible at a glance; deciding which history the network keeps when copies disagree is a separate job called **consensus**, where Chapter 3 picks up.",
       },
     ],
   },

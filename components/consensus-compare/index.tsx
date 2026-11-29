@@ -213,7 +213,14 @@ function MethodSteps({ method }: { method: MethodView }) {
                 />
               ) : null}
             </div>
-            <p className="pb-3 text-body text-foreground">{richText(item)}</p>
+            <p
+              className={cn(
+                "max-w-[65ch] text-pretty text-body text-muted-foreground",
+                index < arr.length - 1 && "pb-3.5",
+              )}
+            >
+              {richText(item)}
+            </p>
           </li>
         ))}
       </ol>

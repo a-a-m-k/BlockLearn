@@ -67,7 +67,7 @@ export function AmountBroadcast({
         panel &&
           "flex-col items-stretch gap-2 @min-[48rem]/explorer:flex-row @min-[48rem]/explorer:items-center @min-[48rem]/explorer:gap-3",
         chain &&
-          "flex flex-nowrap items-center gap-1.5 rounded-xl border border-border bg-muted/35 p-1.5 shadow-sm @min-[60rem]/chain:flex-wrap @min-[60rem]/chain:justify-center @min-[60rem]/chain:gap-3 @min-[60rem]/chain:rounded-none @min-[60rem]/chain:border-0 @min-[60rem]/chain:bg-transparent @min-[60rem]/chain:p-0 @min-[60rem]/chain:shadow-none",
+          "flex flex-nowrap items-center gap-1 rounded-xl border border-border bg-muted/35 p-1 shadow-sm @min-[60rem]/chain:flex-wrap @min-[60rem]/chain:justify-center @min-[60rem]/chain:gap-3 @min-[60rem]/chain:rounded-none @min-[60rem]/chain:border-0 @min-[60rem]/chain:bg-transparent @min-[60rem]/chain:p-0 @min-[60rem]/chain:shadow-none",
       )}
       onSubmit={(event) => {
         event.preventDefault();
@@ -80,7 +80,7 @@ export function AmountBroadcast({
           panel &&
             "min-h-11 w-full gap-2 rounded-xl shadow-none @min-[48rem]/explorer:min-h-0 @min-[48rem]/explorer:w-auto @min-[48rem]/explorer:gap-2 @min-[48rem]/explorer:rounded-full @min-[48rem]/explorer:shadow-sm",
           chain &&
-            "min-h-10 min-w-0 flex-1 gap-1.5 rounded-lg px-2 py-1 shadow-none pointer-coarse:min-h-11 @min-[60rem]/chain:min-h-0 @min-[60rem]/chain:w-auto @min-[60rem]/chain:flex-none @min-[60rem]/chain:gap-2 @min-[60rem]/chain:rounded-full @min-[60rem]/chain:px-3 @min-[60rem]/chain:py-1.5 @min-[60rem]/chain:shadow-sm",
+            "min-h-9 min-w-0 flex-1 gap-1.5 rounded-lg px-1.5 py-1 shadow-none pointer-coarse:min-h-10 @min-[60rem]/chain:min-h-0 @min-[60rem]/chain:w-auto @min-[60rem]/chain:flex-none @min-[60rem]/chain:gap-2 @min-[60rem]/chain:rounded-full @min-[60rem]/chain:px-3 @min-[60rem]/chain:py-1.5 @min-[60rem]/chain:shadow-sm",
         )}
       >
         {leading}
@@ -96,9 +96,9 @@ export function AmountBroadcast({
         </label>
         <span
           className={cn(
-            "flex items-center gap-0.5 rounded-lg border-2 border-brand bg-brand/10 px-2 py-1 text-brand-text has-[:focus-visible]:ring-3 has-[:focus-visible]:ring-ring/40",
+            "flex h-9 items-center gap-0.5 rounded-md border border-input bg-card px-1.5 py-0.5 text-foreground has-[:focus-visible]:ring-3 has-[:focus-visible]:ring-ring/40",
             panel && "ms-auto min-h-11 @min-[48rem]/explorer:ms-0 @min-[48rem]/explorer:min-h-0",
-            chain && "ms-auto min-h-9 shrink-0 @min-[60rem]/chain:ms-0 @min-[60rem]/chain:min-h-0",
+            chain && "ms-auto h-8 shrink-0 px-1.25 @min-[60rem]/chain:ms-0 @min-[60rem]/chain:h-9 @min-[60rem]/chain:px-1.5",
           )}
         >
           <span className="text-[length:max(1rem,1em)] font-semibold" aria-hidden>
@@ -110,7 +110,7 @@ export function AmountBroadcast({
             enterKeyHint="done"
             value={draft}
             onChange={(event) => setDraft(event.target.value.replace(/[^\d]/g, "").slice(0, 4))}
-            className="w-12 bg-transparent text-center text-[length:max(1rem,1em)] font-semibold text-foreground outline-none"
+            className="w-10 bg-transparent text-center text-[length:max(1rem,1em)] font-semibold tabular-nums text-foreground outline-none"
           />
         </span>
       </div>
@@ -121,7 +121,7 @@ export function AmountBroadcast({
             size="sm"
             icon={chainReset ? RefreshCwIcon : RadioIcon}
             disabled={!canBroadcast && !dirty}
-            className="h-10 min-w-0 shrink-0 rounded-lg px-3 pointer-coarse:h-11 @min-[60rem]/chain:hidden"
+            className="h-9 min-w-[8.5rem] shrink-0 justify-center rounded-lg px-2.5 pointer-coarse:h-10 @min-[60rem]/chain:hidden"
             onClick={() => {
               if (chainReset) reset();
               else broadcast();
@@ -154,7 +154,7 @@ export function AmountBroadcast({
             disabled={!canBroadcast}
             className={cn(
               panel &&
-                "min-h-11 min-w-0 flex-1 basis-48 rounded-lg pointer-coarse:min-h-12 @min-[48rem]/explorer:min-h-0 @min-[48rem]/explorer:flex-none @min-[48rem]/explorer:basis-auto @min-[48rem]/explorer:rounded-md",
+                "min-h-11 min-w-0 shrink flex-1 basis-48 rounded-lg shadow-none pointer-coarse:min-h-12 @min-[48rem]/explorer:min-h-0 @min-[48rem]/explorer:flex-none @min-[48rem]/explorer:basis-auto @min-[48rem]/explorer:rounded-md",
             )}
           >
             Broadcast ${next}
@@ -167,7 +167,7 @@ export function AmountBroadcast({
             disabled={!dirty}
             className={cn(
               panel &&
-                "min-h-11 min-w-0 flex-1 basis-28 rounded-lg pointer-coarse:min-h-12 @min-[48rem]/explorer:min-h-0 @min-[48rem]/explorer:flex-none @min-[48rem]/explorer:basis-auto @min-[48rem]/explorer:rounded-md",
+                "min-h-11 min-w-0 shrink flex-1 basis-28 rounded-lg shadow-none pointer-coarse:min-h-12 @min-[48rem]/explorer:min-h-0 @min-[48rem]/explorer:flex-none @min-[48rem]/explorer:basis-auto @min-[48rem]/explorer:rounded-md",
             )}
             onClick={reset}
           >

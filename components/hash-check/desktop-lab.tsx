@@ -79,7 +79,7 @@ export function DesktopLab({
               icon={PencilIcon}
               onClick={() => setText(tweakOneCharacter)}
             >
-              Change one character
+              Edit 1 character
             </Button>
             <Button
               type="button"

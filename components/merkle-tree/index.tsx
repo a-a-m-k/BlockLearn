@@ -11,11 +11,21 @@ import {
 } from "lucide-react";
 
 import { AmountBroadcast } from "@/components/amount-broadcast";
+import { StableHeight } from "@/components/fundamentals/shell";
 import { LedgerPersonFace, FACE_CHROME_CLASS, FACE_INSET_CLASS } from "@/components/ledger/person-face";
 import type { FaceVariant } from "@/components/ledger/face-types";
 import { cn } from "@/lib/utils";
 
 import { merkleLevels } from "./model";
+
+const WHAT_HAPPENS_SAMPLES = [
+  "Change the amount. The leaf, its parent, and the Merkle root will change. The other branch stays the same.",
+  "The transaction hash changes, which updates its parent hash and the Merkle root. The other branch stays the same.",
+].map((text) => (
+  <p key={text} className="caption text-pretty">
+    {text}
+  </p>
+));
 
 type Tx = {
   from: string;
@@ -72,8 +82,8 @@ export function MerkleTree() {
       aria-label="Merkle tree of four transactions."
     >
       <div className="flex flex-col gap-3 rounded-2xl border border-border bg-card p-3 text-foreground sm:gap-4 sm:p-5">
-        <div className="flex items-center gap-2 sm:items-start sm:gap-3">
-          <GitForkIcon className="size-icon shrink-0 text-brand sm:mt-0.5" aria-hidden />
+        <div className="flex items-center gap-2 sm:gap-3">
+          <GitForkIcon className="size-icon shrink-0 text-brand" aria-hidden />
           <div className="min-w-0">
             <h3 className="text-body font-semibold text-balance">Merkle tree explorer</h3>
             <p className="caption text-pretty text-muted-foreground">
@@ -98,8 +108,8 @@ export function MerkleTree() {
           className="flex flex-col gap-3 rounded-2xl border border-border bg-card p-3 text-foreground sm:p-4"
           aria-labelledby={`${amountId}-title`}
         >
-          <div className="flex items-center gap-2 sm:items-start sm:gap-3">
-            <FlaskConicalIcon className="size-icon shrink-0 text-brand sm:mt-0.5" aria-hidden />
+          <div className="flex items-center gap-2 sm:gap-3">
+            <FlaskConicalIcon className="size-icon shrink-0 text-brand" aria-hidden />
             <div className="min-w-0">
               <h3 id={`${amountId}-title`} className="text-body font-semibold text-balance">
                 Try it: change a transaction
@@ -176,11 +186,13 @@ function HowItWorks() {
 
 function WhatHappens({ dirty }: { dirty: boolean }) {
   return (
-    <p role="status" className="caption text-pretty text-muted-foreground">
-      {dirty
-        ? "The transaction hash changes, which updates its parent hash and the Merkle root. The other branch stays the same."
-        : "Change the amount. The leaf, its parent, and the Merkle root will change. The other branch stays the same."}
-    </p>
+    <StableHeight samples={WHAT_HAPPENS_SAMPLES}>
+      <p role="status" className="caption text-pretty text-muted-foreground">
+        {dirty
+          ? "The transaction hash changes, which updates its parent hash and the Merkle root. The other branch stays the same."
+          : "Change the amount. The leaf, its parent, and the Merkle root will change. The other branch stays the same."}
+      </p>
+    </StableHeight>
   );
 }
 

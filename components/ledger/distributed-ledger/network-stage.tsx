@@ -1,17 +1,11 @@
 "use client";
 
-import {
-  useLayoutEffect,
-  useRef,
-  useState,
-  type ReactNode,
-  type RefObject,
-} from "react";
+import { useLayoutEffect, useRef, useState, type ReactNode, type RefObject } from "react";
 import { NetworkIcon, RefreshCwIcon } from "lucide-react";
 
 import { cn } from "@/lib/utils";
 
-import { connectorLines, copyFrameHeight, type StageBox } from "./measure";
+import { connectorLines, type StageBox } from "./measure";
 import type { NetworkStatus } from "./model";
 import { isPersonPosition, type PersonPosition } from "./scene";
 
@@ -22,71 +16,6 @@ type NetworkStageProps = {
   /** Replaces the NetworkIcon when the large-screen hub is visible. */
   hub?: ReactNode;
 };
-
-const CARD_LAYOUT = "(min-width: 640px)";
-
-function lengthOf(value: string) {
-  const parsed = Number.parseFloat(value);
-  return Number.isFinite(parsed) ? parsed : 0;
-}
-
-function readCopyFrame(card: HTMLElement) {
-  const inner = card.querySelector("[data-notebook-body]");
-  const frame = inner instanceof HTMLElement ? inner : card;
-  const frameStyle = getComputedStyle(frame);
-  const cardStyle = getComputedStyle(card);
-  return copyFrameHeight({
-    childHeights: [...frame.children].flatMap((child) =>
-      child instanceof HTMLElement ? [child.offsetHeight] : [],
-    ),
-    padding: lengthOf(frameStyle.paddingTop) + lengthOf(frameStyle.paddingBottom),
-    gap: lengthOf(frameStyle.rowGap),
-    border:
-      lengthOf(cardStyle.borderTopWidth) + lengthOf(cardStyle.borderBottomWidth),
-  });
-}
-
-/** Keep every copy as tall as the tallest one, including after a new row lands. */
-function useEqualCopyHeight() {
-  const ref = useRef<HTMLDivElement>(null);
-
-  useLayoutEffect(() => {
-    const root = ref.current;
-    if (!root) return;
-
-    const sync = () => {
-      const cards = [
-        ...root.querySelectorAll<HTMLElement>("[data-notebook-copy]"),
-      ];
-      if (cards.length === 0) return;
-      if (!window.matchMedia(CARD_LAYOUT).matches) {
-        for (const card of cards) {
-          if (card.style.minHeight) card.style.minHeight = "";
-        }
-        return;
-      }
-      const max = Math.max(...cards.map(readCopyFrame));
-      const next = `${max}px`;
-      for (const card of cards) {
-        if (card.style.minHeight !== next) card.style.minHeight = next;
-      }
-    };
-
-    sync();
-    const media = window.matchMedia(CARD_LAYOUT);
-    media.addEventListener("change", sync);
-    const observer = new ResizeObserver(sync);
-    for (const body of root.querySelectorAll("[data-notebook-body]")) {
-      observer.observe(body);
-    }
-    return () => {
-      media.removeEventListener("change", sync);
-      observer.disconnect();
-    };
-  }, []);
-
-  return ref;
-}
 
 /** `name` on details is exclusive where supported. Older browsers keep every opened row shut except the latest. */
 function useExclusiveCopies(ref: RefObject<HTMLDivElement | null>) {
@@ -161,7 +90,7 @@ export function NetworkStage({
   overlay,
   hub,
 }: NetworkStageProps) {
-  const copiesRef = useEqualCopyHeight();
+  const copiesRef = useRef<HTMLDivElement>(null);
   useExclusiveCopies(copiesRef);
   const network = useNetworkLines();
 
@@ -173,7 +102,10 @@ export function NetworkStage({
       )}
       aria-label="Distributed notebooks. Broadcast a new transaction to every copy."
     >
-      <div ref={network.ref} className="relative overflow-hidden">
+      <div
+        ref={network.ref}
+        className="relative overflow-hidden sm:h-[30rem] md:h-[31rem] lg:h-[38rem]"
+      >
         <div
           className="pointer-events-none absolute inset-0 text-grid opacity-35 [background-image:radial-gradient(circle,currentColor_1px,transparent_1px)] [background-size:1.5rem_1.5rem]"
           aria-hidden
@@ -245,8 +177,8 @@ export function NetworkStage({
         <div
           ref={copiesRef}
           className={cn(
-            "relative z-10 mx-auto grid w-full min-w-0 grid-cols-1 items-stretch gap-x-2 gap-y-2 p-3",
-            "sm:max-w-none sm:grid-cols-2 sm:grid-rows-2 sm:gap-x-3 sm:gap-y-3 sm:p-3",
+            "relative z-10 mx-auto grid w-full min-w-0 grid-cols-1 gap-2 p-3",
+            "sm:h-full sm:max-w-none sm:grid-cols-2 sm:grid-rows-2 sm:auto-rows-fr sm:items-stretch sm:gap-x-3 sm:gap-y-3 sm:p-3",
             "lg:gap-x-28 lg:gap-y-8 lg:p-6",
           )}
         >

@@ -89,7 +89,7 @@ export function WireCube({
     <svg
       viewBox="0 0 100 100"
       className={cn(
-        accent ? "text-brand-text" : "text-muted-foreground/70",
+        accent ? "text-brand-text" : "text-muted-foreground",
         "fill-panel/45",
         className ??
           "size-14 sm:size-24 md:size-28 lg:size-32",

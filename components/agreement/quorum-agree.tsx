@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { motion, useReducedMotion } from "motion/react";
 
-import { DiagramFrame } from "@/components/fundamentals/shell";
+import { DiagramFrame, StableHeight } from "@/components/fundamentals/shell";
 import { cn } from "@/lib/utils";
 
 import { QuorumFlow, VOTE_TRAVEL_MS } from "./quorum-flow";
@@ -11,6 +11,8 @@ import {
   INITIAL_AGREEMENT,
   agreementView,
   quorumExplanation,
+  quorumStatusSamples,
+  quorumStatusWord,
   withAbstain,
   withVote,
   type AgreementState,
@@ -25,18 +27,22 @@ const STATUS_CLASS = {
   rejected: "border-destructive/30 bg-destructive/10 text-foreground",
 } as const;
 
+const NOTE_CLASS =
+  "rounded-lg border px-2.5 py-1.5 caption leading-snug text-pretty sm:px-3 sm:py-2 sm:text-sm";
+
+const STATUS_SAMPLES = quorumStatusSamples().map((text) => (
+  <p key={text} className={cn(NOTE_CLASS, STATUS_CLASS.pending)}>
+    {text}
+  </p>
+));
+
 export function QuorumAgree() {
   const reduce = useReducedMotion();
   const [state, setState] = useState<AgreementState>(INITIAL_AGREEMENT);
   const [shown, setShown] = useState<AgreementState>(INITIAL_AGREEMENT);
   const view = agreementView(shown);
   const explanation = quorumExplanation(shown, view);
-  const statusWord =
-    view.status === "accepted"
-      ? "Quorum reached. Accepted"
-      : view.status === "rejected"
-        ? "Quorum not reached"
-        : "Pending";
+  const statusWord = quorumStatusWord(view);
 
   useEffect(() => {
     if (reduce) {
@@ -92,19 +98,18 @@ function StatusNote({
   status: AgreementView["status"];
 }) {
   return (
-    <motion.p
-      key={explanation}
-      role="status"
-      className={cn(
-        "rounded-lg border px-2.5 py-1.5 caption leading-snug text-pretty sm:px-3 sm:py-2 sm:text-sm",
-        STATUS_CLASS[status],
-      )}
-      initial={reduce ? false : { opacity: 0, y: 4 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: reduce ? 0 : 0.25 }}
-    >
-      <span className="font-medium">{statusWord}. </span>
-      {explanation}
-    </motion.p>
+    <StableHeight samples={STATUS_SAMPLES}>
+      <motion.p
+        key={explanation}
+        role="status"
+        className={cn(NOTE_CLASS, STATUS_CLASS[status])}
+        initial={reduce ? false : { opacity: 0, y: 4 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: reduce ? 0 : 0.25 }}
+      >
+        <span className="font-medium">{statusWord}. </span>
+        {explanation}
+      </motion.p>
+    </StableHeight>
   );
 }

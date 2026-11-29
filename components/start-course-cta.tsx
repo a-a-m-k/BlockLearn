@@ -10,7 +10,7 @@ import { chapterPath } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
 function getCtaLabel(completedChapterCount: number) {
-  if (completedChapterCount === 0) return "Continue learning";
+  if (completedChapterCount === 0) return "Start the course";
   if (completedChapterCount >= totalChapters) return "Review course";
   return "Continue learning";
 }
@@ -20,7 +20,7 @@ export function StartCourseCta({ className }: { className?: string }) {
   const href = chapterPath(getResumeChapterSlug(completedSlugs));
   const label = hydrated
     ? getCtaLabel(completedChapterCount)
-    : "Continue learning";
+    : "Start the course";
 
   return (
     <Link

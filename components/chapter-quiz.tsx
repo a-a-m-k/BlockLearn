@@ -117,12 +117,15 @@ export function ChapterQuiz({ quiz, chapterSlug }: ChapterQuizProps) {
     // eslint-disable-next-line react-hooks/exhaustive-deps -- chapterSlug is the intentional trigger
   }, [chapterSlug]);
 
-  useEffect(() => {
-    questionShellRef.current?.scrollIntoView({
-      block: "nearest",
-      behavior: "smooth",
+  function goToQuestion(next: number) {
+    setActiveIndex(next);
+    requestAnimationFrame(() => {
+      questionShellRef.current?.scrollIntoView({
+        block: "nearest",
+        behavior: "smooth",
+      });
     });
-  }, [activeIndex]);
+  }
 
   const correctOnPage = correctAnswerCount(
     selectedIds,
@@ -147,7 +150,7 @@ export function ChapterQuiz({ quiz, chapterSlug }: ChapterQuizProps) {
           <h2 className="text-title font-semibold">Quick check</h2>
           <p className="mt-1 text-sm text-muted-foreground sm:mt-1.5 sm:text-[length:inherit]">
             {total > 1
-              ? `Each correct answer adds to your course progress. Answer all ${total} to finish this chapter.`
+              ? `Each correct answer adds to your quiz progress. Answer all ${total} to finish this chapter.`
               : "Answer the question to finish this chapter."}
           </p>
         </div>
@@ -185,7 +188,7 @@ export function ChapterQuiz({ quiz, chapterSlug }: ChapterQuizProps) {
             size="icon"
             aria-label="Previous question"
             disabled={activeIndex === 0}
-            onClick={() => setActiveIndex((index) => Math.max(0, index - 1))}
+            onClick={() => goToQuestion(Math.max(0, activeIndex - 1))}
           >
             <ChevronLeftIcon className="size-5" aria-hidden />
           </Button>
@@ -198,9 +201,7 @@ export function ChapterQuiz({ quiz, chapterSlug }: ChapterQuizProps) {
             size="icon"
             aria-label="Next question"
             disabled={activeIndex === lastIndex}
-            onClick={() =>
-              setActiveIndex((index) => Math.min(lastIndex, index + 1))
-            }
+            onClick={() => goToQuestion(Math.min(lastIndex, activeIndex + 1))}
           >
             <ChevronRightIcon className="size-5" aria-hidden />
           </Button>

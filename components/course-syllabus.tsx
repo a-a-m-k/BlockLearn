@@ -67,7 +67,7 @@ function SyllabusChapterCard({
       >
         <div className={styles.chapterTop}>
           <span>{String(chapter.number).padStart(2, "0")}</span>
-          {upNext ? <i>IN PROGRESS</i> : null}
+          {upNext ? <i>UP NEXT</i> : null}
         </div>
 
         <div className={styles.chapterArt} aria-hidden>
@@ -77,7 +77,7 @@ function SyllabusChapterCard({
               alt=""
               width={380}
               height={380}
-              sizes="6rem"
+              sizes="5.5rem"
             />
           ) : null}
           {completed ? <CheckIcon /> : null}

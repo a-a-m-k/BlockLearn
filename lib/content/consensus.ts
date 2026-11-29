@@ -4,68 +4,64 @@ export const consensusBlocks: ContentBlock[] = [
   {
     type: "section",
     eyebrow: "01 — The problem of agreement",
-    title: "Four copies, one proposed update",
+    title: "Four notebooks, zero referees",
     blocks: [
       {
         type: "paragraph",
-        text: "Alice, Bob, Emma, and Alex each keep a copy of the same ledger. A new update is proposed: Bob pays Emma $15. The proposal can arrive on every copy. That does not, by itself, make it part of the history they share.",
+        text: "It is Friday night, pizza just arrived, and Bob owes Emma $15 for his half of the pie. He drops **Bob pays Emma $15** into the group chat. Emma writes it down before the cheese cools. Alice spots the message from the kitchen and adds it too. Alex’s phone is face-down on silent while he hunts for napkins, and Bob suddenly claims his Wi-Fi blinked right as he tapped send. Before anyone finishes a slice, four “identical” notebooks already disagree on how much money Bob has left.",
       },
       {
         type: "paragraph",
-        text: "Several copies create a coordination problem. If Alice adds the payment and Bob does not, the notebooks no longer describe one sequence of spends. A later update would then be built on two different pasts.",
+        text: "Even without midnight tampering, separate copies drift apart easily. Messages arrive late, phones lose signal in elevators, and—whenever Bob feels creative—two conflicting payments show up at the same time. If Alice and Emma seal that $15 onto their next page while Bob and Alex leave it off, every balance and block hash after tonight builds on two incompatible pasts.",
       },
       {
         type: "paragraph",
-        text: "The group needs a rule, agreed in advance, for who may propose an update and what counts as accepting it. That rule is a **consensus protocol**. It is a procedure the participants run. It is not a person in the middle who declares the official copy.",
-      },
-      {
-        type: "paragraph",
-        text: "Participants can still disagree. One copy may not have received the proposal yet. Another may see a second proposal that conflicts with the first. Honest participants can hold different views for a while. Without a rule for that case, the copies drift.",
+        text: "Back in Chapter 1, the friends fired Bob as the lone keeper and refused to put a company in the middle. Without a referee to bang a gavel, they need a rulebook fixed in advance for who may offer the next page and what counts as accepting it. That shared procedure is a **consensus protocol**: every participant runs the same rules on their own copy so separate checks still converge on one history.",
       },
       {
         type: "callout",
-        title: "Copies are not a decision",
-        text: "Distributing the ledger lets everyone read it, and it lets them notice when copies differ. The previous chapter showed how a changed block can be detected. Detection shows a problem. It does not choose which version the group will keep.",
+        title: "Hashes sound the alarm; consensus picks the winner",
+        text: "Chapter 2’s fingerprints let everyone spot when two copies differ. Spotting a split, though, only tells you something went sideways—it does not choose which version the group keeps.",
       },
     ],
   },
   {
     type: "section",
     eyebrow: "02 — Proposals and validation",
-    title: "How a proposal becomes shared history",
+    title: "How a rumor becomes shared history",
     blocks: [
       {
         type: "paragraph",
-        text: "A **block** is the package. The payment is the record inside it. Turning that package into shared history is a sequence of jobs, and they are not all done by the same person.",
+        text: "Shouting “Bob paid Emma $15!” across the table does not put ink in anyone’s notebook. Someone first packages waiting updates into a candidate **block** and offers it to the group, and every copy inspects it before anyone treats it as official. Press **Play** below as Alice proposes the page carrying Bob’s $15 payment.",
       },
       { type: "shared-history" },
       {
         type: "paragraph",
-        text: "The simulation separates the check from a later decision. **Validation** asks whether this proposal follows the rules. For a payment, those rules include a valid signature from the sender and enough balance to cover it. Chapter 4 shows how both are checked. **Acceptance** asks whether the protocol now treats the proposal as shared history. In this picture the update becomes shared history only after every participant shown has approved the check. That is the simplest rule. The next section shows rules that need fewer approvals, or no vote at all. One node can finish its check and still be waiting on that second decision. A competing proposal can also be the one the protocol keeps.",
+        text: "Notice the beat between the four green checkmarks and the final banner: **validation** and **acceptance** are two distinct steps. **Validation** is one copy doing its homework—checking that Bob actually authorized the $15 payment and has $15 left to spend (Chapter 4 unpacks both checks). **Acceptance** is the protocol’s decision that the proposed page now belongs to shared history. Emma’s copy can finish validating first and still be waiting on the rest of the protocol—here, all four approvals; in the next section, faster rules that need fewer votes or no roll call at all.",
       },
       {
         type: "callout",
         title: "The sender is not the proposer",
-        text: "**Bob** prepared the payment: Bob pays Emma $15. He is the **sender** of that record. **Alice** is the **proposer** in this illustration: she packages that record. Bob, Emma, and Alex check it, and Alice’s copy checks it too. All four are **network participants**. Each holds a copy and follows the protocol, whether or not they propose on this round.",
+        text: "**Bob** created **Bob pays Emma $15**—he is the **sender**, and nobody is letting Bob seal his own pages alone. **Alice** has the turn to assemble this candidate block, making her the **proposer**. Then Alice, Bob, Emma, and Alex each check that block on their own copy as **validators** and **network participants**.",
       },
       {
         type: "list",
         items: [
           {
             label: "Transaction sender",
-            text: "The person or system that created the record. Creating it does not grant the right to append the block.",
+            text: "Creates and signs a single update. Writing the payment never grants the right to append the block.",
           },
           {
             label: "Block proposer",
-            text: "The participant selected or authorized to package records into the next proposed block.",
+            text: "The participant selected or authorized on this round to bundle pending records into the next proposed block.",
           },
           {
             label: "Validator",
-            text: "A participant who checks a proposal against the protocol rules. A passed check is not, by itself, the group’s acceptance.",
+            text: "Checks a proposed block against the protocol rules. One passed check is a local thumbs-up, not group acceptance.",
           },
           {
             label: "Network participant",
-            text: "Anyone who holds a copy and runs the protocol. On another round they might propose, only validate, or only store the history.",
+            text: "Anyone holding a copy and running the protocol—proposing on some rounds, validating on others, or simply keeping and verifying history.",
           },
         ],
       },
@@ -74,60 +70,72 @@ export const consensusBlocks: ContentBlock[] = [
   {
     type: "section",
     eyebrow: "03 — How participants reach agreement",
-    title: "Different rules, different assumptions",
+    title: "From kitchen-table votes to open networks",
     blocks: [
       {
         type: "paragraph",
-        text: "A consensus protocol has to answer four practical questions: who may propose, how others check that proposal, what makes a dishonest proposal costly or detectable, and what happens when two proposals conflict. The answers rest on different assumptions about trust. They are not four ways of saying “everyone casts the same vote.”",
-      },
-      {
-        type: "paragraph",
-        text: "Proposing takes work, so open networks pay for it. The proposer of an accepted block usually earns a **block reward** of new coins, plus the **fees** senders attached to their transactions. Chapter 4 shows where those fees come from.",
+        text: "Requiring all four friends to say yes works for about five minutes—right up until Bob owes $15, flips his phone to airplane mode, and freezes the notebook all weekend. Engineers have designed **dozens of consensus protocols** to break deadlocks like that, each settling four practical questions: who gets a turn to propose, how everyone else checks that proposal, what makes cheating backfire, and how ties break when two valid blocks collide. Rather than memorizing every variant, let’s look at the **most popular approaches**—starting with how ordinary groups of people already make decisions.",
       },
       {
         type: "list",
         items: [
           {
-            label: "Proof of Work",
-            text: "Participation is open. Proposers, often called miners, spend computing work for a chance to propose. Other nodes check the result cheaply. The work is what makes the rebuild from chapter 2 expensive: an attacker who edits an old block has to redo the work for it and every block after it, faster than the rest of the network adds new ones. Bitcoin is one network that uses this. The cost is energy and machines.",
-          },
-          {
-            label: "Proof of Stake",
-            text: "Participants lock stake, and these networks call every staker a validator, a wider use of the word than the checking role above. The protocol selects one of them to propose. More stake can raise the chance. It does not mean the largest holder writes every block, and the other validators are not all doing that proposing job. A validator who signs two conflicting histories can lose stake. Ethereum is one network that uses this.",
-          },
-          {
             label: "Voting and quorum",
-            text: "A known set of participants exchanges explicit votes. The protocol accepts a proposal when a stated threshold is met, such as a majority of a committee or two-thirds of the voting weight. Someone who is offline may still count against that threshold. The participants who vote are not always the ones who proposed.",
+            text: "The everyday human approach: a known roster—four friends, a co-op board, a committee of banks—casts explicit votes and accepts a proposal once a set threshold is reached, such as three of four or two-thirds. Someone who is offline is not casting a “no” vote, yet their silence still leaves fewer hands available to clear the bar.",
           },
           {
             label: "Permissioned membership",
-            text: "Not a fourth way to agree, but a limit on who takes part. An operator, or a group of organizations, decides who may join and who may validate. Those known nodes then usually run a voting protocol. Trust sits in that membership and in how it is governed, not in an open race.",
+            text: "Not a separate voting formula, rather a guest list at the door. One organization or a consortium decides who is allowed into the room to validate in the first place, and those known members then typically run a quorum vote inside. Trust rests on vetting the members and how that club is governed.",
           },
         ],
       },
       {
-        type: "callout",
-        title: "Not one ballot each",
-        text: "A protocol can weigh computing work, locked stake, or organizational membership. Some participants propose. Others check or attest. Reaching a threshold is one design. It is not the definition of consensus, and validators do not all hold the same role.",
+        type: "paragraph",
+        text: "Try the kitchen-table version below. With a **3-of-4 quorum**, put Bob on **Offline** (the Wi-Fi icon) while Alice, Emma, and Alex approve—Bob’s strategic nap can no longer hold the ledger hostage. Then put a second friend offline too: nobody voted to reject, yet the proposal stalls because fewer than three voices remain. Production quorum systems tune their own thresholds, vote weights, and timeout rules, yet the core idea stays this simple.",
       },
       { type: "quorum-agree" },
       {
         type: "paragraph",
-        text: "The simulation above is a simplified quorum among four known participants. It accepts the proposal only when at least three of the four approve. Abstaining is not a rejection, but that participant still counts against the threshold. Someone who is offline can count against a threshold the same way: absence is not an automatic rejection. Real quorum protocols differ in the threshold, in how they weight votes, and in what they do when messages are late. Reaching three approvals here is specific to this example. Proof of Work does not work this way. Proof of Stake does not reduce to this picture either.",
+        text: "Quorum voting works neatly as long as you can count the chairs around the table. Tear up the guest list on the open internet, though, and “one account, one vote” collapses before lunch: Bob could spin up five hundred free sockpuppet accounts in his pajamas and outvote the entire room by himself. Worse, why would a stranger burn time and hardware packaging blocks for people they have never met? Open networks pay the winning proposer a **block reward** of new coins plus the **fees** senders attach to their transactions.",
+      },
+      {
+        type: "paragraph",
+        text: "To be clear, **this is not a cryptocurrency course**—we are not here to watch coin prices or hype tokens. Still, public networks like **Bitcoin** and **Ethereum** had to solve that “millions of strangers, zero bouncers” puzzle in the wild, and the two intricate mechanisms they popularized are genuinely fascinating engineering.",
+      },
+      {
+        type: "paragraph",
+        text: "**Proof of Work (Bitcoin’s approach)** turns Chapter 2’s unpredictable hashes into a global lottery you can only enter by burning real electricity. To earn a shot at proposing the next block, hopefuls—called **miners**—tweak a **guess number** (a **nonce**) inside the candidate header and hash the block over and over, hoping the 64-character fingerprint lands below a strict **target** (for instance, starting with a long row of zeros). Because hashes cannot be predicted in advance, the only way to find a winner is brute-force trial and error across specialized chips. Spinning up five hundred free Bob accounts buys zero extra guesses per second—only real hardware and power buy tickets.",
+      },
+      {
+        type: "paragraph",
+        text: "Better still, that puzzle is wonderfully lopsided, like a combination padlock that takes hours to guess and one second to test. Once a miner broadcasts a winning nonce, every other node runs a single hash to confirm it works—and still checks every payment inside before accepting the block, so a cheating miner only burns their own electric bill for zero reward. That wasted-energy barrier is also what locks history down: if Bob edits an old block as in Chapter 2, he cannot re-stitch the later hashes in a blink anymore—he has to redo the entire guessing race for that block and every block after it faster than the rest of the world combined. **Bitcoin** runs this way, trading heavy energy and hardware costs for battle-tested simplicity.",
+      },
+      {
+        type: "paragraph",
+        text: "**Proof of Stake (Ethereum’s approach)** asks a natural follow-up question: why burn a small city’s worth of electricity to prove you have skin in the game when you could post a refundable security deposit instead? Rather than buying warehouse heaters that guess hashes, participants lock up real coins inside the ledger as **stake** (these networks call every staker a **validator**, a broader title that covers proposing when chosen and checking on other rounds). Splitting a hundred coins across five hundred fake Bob accounts gives Bob the exact same total stake as keeping them in one pile, so sockpuppets gain nothing—and the power bill drops by more than 99%.",
+      },
+      {
+        type: "paragraph",
+        text: "With deposits locked in, there is no hash-guessing race at all. Every round—every twelve seconds on **Ethereum**—the protocol uses weighted randomness to tap **one** validator to propose the next block while a committee of peers checks the rules. Locking up more stake buys more raffle tickets without letting the richest wallet win every turn. Where Proof of Work makes you pay the electric company **before** you propose, Proof of Stake punishes bad behavior **after**: an invalid block is simply rejected, and a validator caught signing two rival histories at once has part of their locked deposit destroyed—a penalty called **slashing**. The trade-off shifts from electricity and hardware to locked capital and much more intricate protocol rules.",
+      },
+      {
+        type: "callout",
+        title: "Not one ballot each",
+        text: "Because fake online accounts are free, open protocols weigh scarce skin in the game—burned electricity or locked financial stake—where closed networks weigh vetted organizational membership. Even inside one network, proposing and checking stay separate jobs.",
       },
       {
         type: "consensus-compare",
-        title: "How do these two networks choose a proposer?",
-        text: "An optional look at two public networks. **Bitcoin** is a Proof of Work example. **Ethereum** is a Proof of Stake example. They are separate ledgers. Each demo shows how that network offers a next block, not a second copy of Bob’s payment.",
+        title: "A peek under the hood: Bitcoin vs. Ethereum",
+        text: "Put those two designs side by side: **Bitcoin** makes hopefuls spend real electricity (**Proof of Work**), while **Ethereum** makes them put real collateral on the line (**Proof of Stake**). Switch tabs and play each demo to watch how a proposer gets picked.",
         proofOfWork: {
           title: "Proof of Work",
-          subtitle: "Bitcoin is one example — computing work decides who may propose",
-          text: "Miners compete by trying many guesses. The first valid answer is a right to propose, not a finished decision. Everyone else can check that answer quickly.",
+          subtitle: "Bitcoin — one block round, step by step",
+          text: "Miners race through millions of guesses. Finding a valid answer earns the right to propose a block, not automatic acceptance—every other node still checks the block quickly.",
           items: [
-            "**Who may propose** → Open participation. More computing work means more attempts, not a guaranteed turn.",
-            "**How the update is checked** → Other nodes recompute the answer and check that the proposed block follows the rules. Checking is much cheaper than searching.",
-            "**Why dishonesty is costly** → A rejected proposal has already spent electricity and machine time. The search does not become a reward.",
-            "**Conflicting proposals** → Two valid answers can appear close together. Nodes follow the branch that accumulates more work. The other branch is left behind. That rule is not a vote in which every person has one ballot.",
+            "**Pack a candidate page** — Alice, Bob, and Alex each bundle waiting payments into a block and drop a starting **nonce** into the header. No guest list—anyone with hardware and power can jump in.",
+            "**Race through guesses** — All three hash their headers millions of times per second, bumping the nonce after every miss until **Alex** lands under the network’s **target** first.",
+            "**Peers check in one hash** — Winning only earns Alex the right to propose. Alice and Bob run one quick hash to verify his answer and check every payment rule; a bad line means rejection and a wasted power bill.",
+            "**Extend the chain** — Honest nodes add Alex’s checked block and he collects the reward plus fees. If another miner found a rival block at the same moment, nodes follow whichever branch stacks up more work.",
           ],
           minersTitle: "Miners are searching...",
           miners: [
@@ -159,8 +167,8 @@ export const consensusBlocks: ContentBlock[] = [
             waitingText: "Searching for an answer",
           },
           callout: {
-            title: "What this race is showing",
-            text: "Miners change a **guess number**, called a **nonce**, until the hash meets the network’s **target**. The hashes in the race are illustrative. Finding one is the right to propose. It is not yet shared history.",
+            title: "Watch the counter at the bottom",
+            text: "In the demo, miners burn through **12,481,204 attempts** before **Alex** hits a winning hash—yet once he shares that **nonce**, every other node checks it in a single step before the block joins shared history.",
           },
           footer: {
             attemptsLabel: "Attempts",
@@ -171,18 +179,18 @@ export const consensusBlocks: ContentBlock[] = [
         },
         proofOfStake: {
           title: "Proof of Stake",
-          subtitle: "Ethereum is one example — the protocol selects a proposer",
-          text: "Validators lock stake. The protocol then selects who may propose the next block. There is no computing race. Selection is not the same job as checking, and it is not acceptance.",
+          subtitle: "Ethereum — one block round, step by step",
+          text: "Validators lock coins as collateral, and the protocol picks one to propose the next block—no hash-guessing race required. Selection is still separate from checking and acceptance.",
           items: [
-            "**Who may propose** → The protocol selects one validator. More stake raises the chance. The largest stake does not win every round.",
-            "**How the update is checked** → Other validators check the block against the rules. Being selected does not make the block shared history.",
-            "**Why dishonesty is detectable** → A proposal that breaks the rules can be rejected. A validator who signs conflicting histories can lose stake, a penalty often called **slashing**.",
-            "**Conflicting proposals** → A fork-choice rule picks one chain while votes are still arriving. On Ethereum, finality comes later, when enough stake has committed. In a given slot one validator proposes and others attest. Those are different roles.",
+            "**Post a security deposit** — Instead of firing up mining rigs, Alice (120), Emma (250), and Bob (80) lock coins in escrow as **stake** while they validate.",
+            "**Draw one proposer** — When the twelve-second slot opens, the protocol’s weighted draw taps **Emma** to propose. Her bigger deposit bought better odds, never every turn.",
+            "**Peers check the homework** — Emma broadcasts her candidate block, and Alice, Bob, and fellow validators check every payment rule inside. Winning the draw never skips verification.",
+            "**Reward honesty, slash cheating** — Valid blocks earn rewards and bad ones get rejected; a validator caught signing two rival histories at once gets **slashed**, losing part of that locked deposit.",
           ],
           validatorsTitle: "Validators and their stake",
           validators: [
-            { name: "Alice", stake: 120, winner: true },
-            { name: "Alex", stake: 250, winner: false },
+            { name: "Alice", stake: 120, winner: false },
+            { name: "Emma", stake: 250, winner: true },
             { name: "Bob", stake: 80, winner: false },
           ],
           result: {
@@ -191,8 +199,8 @@ export const consensusBlocks: ContentBlock[] = [
             waitingText: "Selecting a proposer",
           },
           callout: {
-            title: "What this selection is showing",
-            text: "This run selects **Alice**. **Alex** locked more stake. More stake raises the chance, and the biggest stake still loses some rounds. The other validators are not proposing this block. They check it.",
+            title: "Notice who won the draw",
+            text: "**Emma** holds **250 ETH**—more than twice **Alice’s** 120—and the draw picks her on this slot. More stake raises the odds; it still does not write every block. Notice the footer: **3 validators**, zero hash-guessing attempts.",
           },
           footer: {
             attemptsLabel: "Validators",
@@ -205,93 +213,85 @@ export const consensusBlocks: ContentBlock[] = [
       {
         type: "callout",
         title: "Key idea",
-        text: "Consensus is the protocol for one shared history. The security assumption changes with the design: the cost of computing work, the risk to locked stake, the honesty of a known voting set, or the membership an operator controls.",
+        text: "Consensus is how independent copies settle on one history. Only the anchor changes: accountable members in a known quorum, burned electricity in Proof of Work, or collateral at risk in Proof of Stake.",
       },
     ],
   },
   {
     type: "section",
     eyebrow: "04 — Governance",
-    title: "Who makes the rules?",
+    title: "Who gets to rewrite the rulebook?",
     blocks: [
       {
         type: "paragraph",
-        text: "**Consensus** is how participants agree while they follow the protocol they already have. **Governance** is how that protocol is maintained or changed: who may join, who may validate, who may propose a rule change, and how an upgrade becomes official.",
+        text: "Having lost the 3-of-4 vote fair and square, Bob clears his throat and proposes a tiny update: “Starting tonight, anyone named Bob gets four votes.” The table laughs him down, yet Bob just stumbled onto the boundary between two very different powers. **Consensus** is how participants agree on the next block under today’s rules. **Governance** is how those rules get written or changed: who may join, who may validate, and how a software upgrade becomes official.",
       },
       {
         type: "paragraph",
-        text: "On many public networks, joining is open. Anyone may read the history and, if they meet the protocol’s cost, try to validate. Changing the rules is slow. Bitcoin and Ethereum have both changed their software over time, through public proposals and through which software the node operators actually run. No single office can ship an upgrade that every node must accept.",
+        text: "On public networks like Bitcoin and Ethereum, there is no headquarters that can force an update onto everyone’s computer. Rule changes move slowly through public proposals and debates, taking effect only when independent node operators choose to run the new software.",
       },
       {
         type: "paragraph",
-        text: "A private network is the other end. Membership is closed, as it was for the four friends. Often one organization runs it and decides who may join, who may validate, and which version of the rules is in force. The copies can still check one another. When that one organization also decides which line counts, control is centralized again, like the bank’s computers in chapter 1.",
-      },
-      {
-        type: "paragraph",
-        text: "A consortium sits between them. Several organizations share the ledger. They agree, among themselves, who may operate a node and how a protocol change is approved. Customers of those organizations may be allowed to read. Reading does not give them a vote on the rules.",
+        text: "Compare the two private setups below. On the left, three organizations—**Harbor**, **Lab**, and **Archive**—form a consortium and share the rulebook: membership changes and protocol upgrades need joint approval, even if outside customers are allowed to read the ledger without a vote. On the right, a single **Warehouse** operator holds the master key: it decides alone who joins, who validates, and when the rules change. Copies may still check one another, yet control sits back in one pair of hands—just like the bank’s servers in Chapter 1.",
       },
       { type: "governance-split" },
       {
         type: "callout",
         title: "Rules and records are different questions",
-        text: "The copies can follow the protocol honestly and the rules can still be narrow. Governance asks who is allowed to write and change those rules. Consensus asks whether one proposal passes the rules that already exist.",
+        text: "Nodes can run a consensus check honestly while one operator still owns the power to rewrite the rulebook tomorrow. Consensus asks whether this block follows existing rules; governance asks who controls the rules themselves.",
       },
     ],
   },
   {
     type: "section",
     eyebrow: "05 — Conflicts, forks and finality",
-    title: "Two histories cannot both be the record",
+    title: "Bob’s last $15 and the fork in the road",
     blocks: [
       {
         type: "paragraph",
-        text: "A **competing proposal** is a second block that also claims to come next. If different participants accept different proposals, the ledger has **conflicting histories**: two sequences that share an earlier prefix and then diverge. That split is a **fork**.",
+        text: "Splits in the chain are not always malicious—network lag alone lets two honest proposers offer valid next blocks at almost the same moment. Of course, with Bob in the group, splits are not always innocent either. Down to his last $15 after Block 100, Bob tries a classic **double-spend**: he whispers **Bob pays Emma $15** to one side of the network for pizza and **Bob pays Alice $15** to the other side for concert snacks, hoping to walk off with both.",
       },
       {
         type: "paragraph",
-        text: "A fork is not proof that someone cheated. Messages arrive at different times. Two proposers can both be following the rules and still offer different next blocks. A fork can also be deliberate. Either way, the protocol has to name one branch to extend.",
+        text: "Two **competing proposals** now claim to follow Block 100, splitting the chain into **conflicting histories**—a **fork**. **History A** pays Emma $15; **History B** pays Alice $15. Keeping both would spend the same $15 twice, and letting each friend keep whichever rumor reached their phone first would leave Alice and Alex on History A while Bob and Emma live on History B forever.",
       },
       {
         type: "paragraph",
-        text: "The picture shows the deliberate kind. Bob signed two payments of the same $15 and sent them to different parts of the network. Each proposer saw only one of them. **History A** records Bob pays Emma $15. **History B** records Bob pays Alice $15. The ledger can keep one of those payments. Keeping both would record the same money spent twice.",
-      },
-      {
-        type: "paragraph",
-        text: "The choice is which branch the next block extends. A **fork-choice rule**, fixed before the fork, compares the two branches. Every participant who follows the protocol then builds on the branch that comparison selects. Alice and Alex may see History A first. Bob and Emma may see History B first. The rule still names one branch.",
+        text: "To heal splits without a referee, every protocol fixes a **fork-choice rule** in advance—an objective yardstick that compares rival branches and tells every honest node which one to build on next, regardless of which message arrived first. Watch the tie-breaker settle Bob’s stunt below.",
       },
       { type: "competing-histories" },
       {
         type: "paragraph",
-        text: "Here the rule keeps History A. Blocks 101 through 104 are built on A, so Bob pays Emma $15 stays in the record. History B stops, and Bob pays Alice $15 does not. Alice and Alex seeing A, while Bob and Emma see B, is not the comparison. The picture shows the outcome. What the rule measures depends on the protocol.",
+        text: "History A wins the comparison, so Blocks 101 through 104 stack onto History A while History B hits a dead end—Emma keeps her $15, Alice’s rival payment drops out of the record, and Bob owes Alice an awkward explanation. Which yardstick picked History A depends on the protocol:",
       },
       {
         type: "list",
         items: [
           {
             label: "Proof of Work",
-            text: "Nodes extend the branch that has accumulated more work. The other branch is left behind. Bitcoin uses this comparison.",
+            text: "Nodes extend whichever branch has accumulated more total computing work and abandon the lighter branch, as on Bitcoin.",
           },
           {
             label: "Proof of Stake",
-            text: "While votes are still arriving, the rule follows the head with more attesting stake. Ethereum uses this comparison. A later checkpoint can become final when enough stake has committed.",
+            text: "While votes are arriving, nodes follow the branch backed by more attesting stake, as on Ethereum, before a later checkpoint locks it in.",
           },
           {
             label: "Quorum",
-            text: "The proposal that reaches the threshold continues, and the other is dropped. That commitment can also be the moment the block is treated as final.",
+            text: "The proposal that clears the voting threshold continues and the rival proposal is dropped—often settling the choice immediately.",
           },
         ],
       },
       {
         type: "paragraph",
-        text: "**Confirmations** are the later blocks on the branch the rule already chose — 101 through 104 in the picture. On a network such as Bitcoin, each added block makes it more expensive to replace the branch underneath. People often treat a record as safer after several confirmations. That safety is probabilistic. A heavier branch can still appear.",
+        text: "Each block stacked on top of the winning branch—Blocks 101 through 104 above—is a **confirmation**. On networks like Bitcoin, every added confirmation buries the payment deeper under computing work, making a reversal dramatically harder to afford. That safety stays probabilistic rather than absolute: a heavier rival branch remains theoretically possible, just increasingly out of reach.",
       },
       {
         type: "paragraph",
-        text: "**Finality** is a stronger claim, and only some protocols make it. Once a block is finalized under those rules, the protocol does not expect honest participants to revert it. A confirmation count is not that proof. Ethereum’s checkpoint becomes final when enough stake has committed. A quorum protocol may treat a block as final as soon as its threshold commits.",
+        text: "**Finality** is a stronger, point-of-no-return guarantee offered only by some protocols. Once enough stake has committed to an Ethereum checkpoint—or once a quorum threshold formally locks a block—the protocol treats that history as irreversible for honest nodes, something a confirmation count alone does not promise.",
       },
       {
         type: "paragraph",
-        text: "Independent participants can validate a proposal, follow a protocol until they share one history, and still need a separate process for who maintains the rules. The next chapter stays with the sender. It follows one payment from the moment that person creates it to the moment a block includes it. The rules in this chapter are what decide whether that block stays.",
+        text: "Bob’s solo notebook failed in Chapter 1, his midnight hash-editing failed in Chapter 2, and both his airplane-mode stall and his two-faced $15 fork just hit consensus rules in Chapter 3. One mystery is still hiding in plain sight, though: when Emma’s computer checked **Bob pays Emma $15**, how did it know **Bob** actually wrote that payment—and that Alice didn’t type Bob’s name to buy herself pizza? Chapter 4 opens up a single transaction to see how wallets and digital signatures make forgery impossible.",
       },
     ],
   },

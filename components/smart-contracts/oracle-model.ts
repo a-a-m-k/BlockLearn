@@ -1,20 +1,20 @@
-import type { PlaybackPhase } from "./playback";
+import type { PlaybackPhase } from "@/components/lab-controls";
 
 export const RAIN_THRESHOLD_MM = 10;
 
 export const READINGS = [
-  { id: "dry", mm: 4, label: "4 mm" },
-  { id: "wet", mm: 18, label: "18 mm" },
+  { id: "dry", mm: 4, label: "Dry · 4 mm" },
+  { id: "wet", mm: 18, label: "Storm · 18 mm" },
 ] as const;
 
 export type ReadingId = (typeof READINGS)[number]["id"];
 
 export const ORACLE_STEPS = [
-  { id: "data", label: "Weather", detail: "A station measures the week’s rain." },
-  { id: "oracle", label: "Oracle", detail: "An oracle attests to that measurement." },
-  { id: "tx", label: "Transaction", detail: "The attestation is submitted on-chain." },
-  { id: "check", label: "Condition", detail: "The contract checks rain under 10 mm." },
-  { id: "state", label: "State", detail: "Payout or no payout is written." },
+  { id: "data", label: "Farm weather", detail: "Off-chain rain gauge measures Emma’s tomato field." },
+  { id: "oracle", label: "Oracle reporter", detail: "Signs the off-chain reading to bring it onto the chain." },
+  { id: "tx", label: "Oracle transaction", detail: "Posts the signed rainfall report to the contract." },
+  { id: "check", label: "Rule check (rain < 10 mm)", detail: "Contract compares the reported number against 10 mm." },
+  { id: "state", label: "Insurance result", detail: "Records the 500 USDC payout or leaves the pool untouched." },
 ] as const;
 
 export function readingById(id: ReadingId) {

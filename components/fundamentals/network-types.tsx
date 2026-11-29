@@ -64,7 +64,7 @@ const TYPES = [
     id: "consortium",
     label: "Consortium",
     title: "Consortium blockchain",
-    note: "A known group of organizations shares the ledger. Partior is one: several banks settle payments together.",
+    note: "A known group of organizations shares the ledger. Partior is one: member banks settle cross-border payments together.",
     cells: {
       join: "member organizations",
       read: "members (and sometimes their customers)",
@@ -82,7 +82,7 @@ export function NetworkTypes() {
 
   return (
     <DiagramFrame label="Public, private, and consortium blockchains" className="@container/types">
-      <div className="flex flex-col gap-4 @[40rem]/types:hidden">
+      <div className="flex flex-col gap-4 @[60rem]/types:hidden">
         <div className="grid">
           {TYPES.map((type, index) => (
             <div
@@ -121,7 +121,7 @@ export function NetworkTypes() {
           </button>
         </div>
       </div>
-      <div className="hidden items-stretch gap-3 @[40rem]/types:grid @[40rem]/types:grid-cols-3">
+      <div className="hidden items-stretch gap-3 @[60rem]/types:grid @[60rem]/types:grid-cols-3">
         {TYPES.map((type) => (
           <TypeCard key={type.id} item={type} sceneClassName={SCENE_CLASS} />
         ))}

@@ -29,9 +29,9 @@ export type ConditionId = (typeof RULE_CONDITIONS)[number]["id"];
 export type ActionId = (typeof RULE_ACTIONS)[number]["id"];
 export type RuleTone = "success" | "fail";
 
-const PROMPT_INCOMPLETE =
-  "Select one condition and one action below, then press Run rule.";
-const PROMPT_READY = "Press Run rule to see whether that pair matches the swap.";
+export const PROMPT_INCOMPLETE =
+  "Select one condition and one action, then press Run rule below.";
+export const PROMPT_READY = "Press Run rule now to test whether this pair matches the swap.";
 
 /** Alice’s swap: enough ETH arrived, then send her USDC. */
 export function isSwapRule(

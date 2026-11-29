@@ -1,9 +1,9 @@
 import type { FaceMood, FaceVariant } from "@/components/ledger/face-types";
 
 export const ORGS = [
-  { id: "northline", person: "Alice", org: "Northline", variant: "short" },
-  { id: "harbor", person: "Bob", org: "Harbor", variant: "mustache" },
-  { id: "portside", person: "Emma", org: "Portside", variant: "spiky" },
+  { id: "northline", person: "Alice", org: "Häagen-Dazs", variant: "short" },
+  { id: "harbor", person: "Bob", org: "FedEx", variant: "mustache" },
+  { id: "portside", person: "Emma", org: "Marriott", variant: "spiky" },
 ] as const satisfies readonly {
   id: string;
   person: string;
@@ -16,78 +16,78 @@ export type OrgId = (typeof ORGS)[number]["id"];
 export const RECORD_STEPS = [
   {
     id: "shared",
-    label: "Shared copies",
-    short: "Copies",
-    detail: "The same line on every copy",
+    label: "Matching logs",
+    short: "Matched",
+    detail: "All three copies say Häagen-Dazs",
   },
   {
     id: "propose",
-    label: "Northline proposes",
-    short: "Propose",
-    detail: "One company asks for a change",
+    label: "Häagen-Dazs hands off",
+    short: "Hand off",
+    detail: "Asks to pass crate to FedEx",
   },
   {
     id: "verify",
-    label: "The others verify",
-    short: "Verify",
-    detail: "Harbor and Portside check it",
+    label: "Rivals check it",
+    short: "Check",
+    detail: "FedEx & Marriott inspect",
   },
   {
     id: "accept",
-    label: "Accepted history",
-    short: "Accept",
-    detail: "The line is on every copy",
+    label: "Sealed on all three",
+    short: "Sealed",
+    detail: "Official custody history",
   },
 ] as const;
 
 export type RecordStep = (typeof RECORD_STEPS)[number]["id"];
 
-export const HISTORY_LINE = "NL-418 loaded at Northline";
-export const PROPOSAL_LINE = "Custody of NL-418 moves to Harbor";
+export const HISTORY_LINE = "Pistachio gelato packed at Häagen-Dazs (-18°C)";
+export const PROPOSAL_LINE = "Custody moves to Bob’s van at FedEx";
 
 export type LineTone = "history" | "proposal" | "accepted";
 
 export function orgBeat(step: RecordStep, orgId: OrgId): string {
-  if (step === "shared") return "Same line";
+  if (step === "shared") return "Logs match";
   if (step === "propose" && orgId === "northline") return "Proposing";
-  if (step === "propose") return "Received";
+  if (step === "propose") return "Heard rumor";
   if (step === "verify" && orgId !== "northline") return "Checking";
   if (step === "verify") return "Waiting";
-  return "Accepted";
+  return "Sealed";
 }
 
 const NOTES: Record<RecordStep, Record<OrgId, string>> = {
   shared: {
-    northline: "Northline holds this line.",
-    harbor: "Harbor holds the same line.",
-    portside: "Portside holds the same line.",
+    northline: "Häagen-Dazs’s log shows the packed gelato crate.",
+    harbor: "FedEx’s log matches word for word.",
+    portside: "Marriott’s log matches word for word.",
   },
   propose: {
-    northline: "Northline proposed the transfer. It is waiting on the others.",
-    harbor: "Proposal received. Harbor has not accepted it.",
-    portside: "Proposal received. Portside has not accepted it.",
+    northline: "Häagen-Dazs proposed handing the crate to FedEx and waits.",
+    harbor: "Handoff request arrived—FedEx hasn’t approved it yet.",
+    portside: "Handoff request arrived—Marriott hasn’t approved it yet.",
   },
   verify: {
-    northline: "Northline is waiting. Harbor and Portside are checking the proposal.",
-    harbor: "Harbor checked it against this copy. The loaded line still matches.",
-    portside: "Portside checked it against this copy. The loaded line still matches.",
+    northline: "Häagen-Dazs waits while FedEx and Marriott inspect the handoff.",
+    harbor: "FedEx checked its copy: Häagen-Dazs really holds the crate right now.",
+    portside: "Marriott checked its copy: the custody chain lines up cleanly.",
   },
   accept: {
-    northline: "Accepted shared history.",
-    harbor: "Accepted shared history.",
-    portside: "Accepted shared history.",
+    northline: "Sealed into shared custody history.",
+    harbor: "Sealed into shared custody history.",
+    portside: "Sealed into shared custody history.",
   },
 };
 
 const ANNOUNCEMENTS: Record<RecordStep, string> = {
   shared:
-    "Northline, Harbor, and Portside each hold the same custody line for crate NL-418.",
+    "Häagen-Dazs, FedEx, and Marriott start with the exact same custody line for the pistachio gelato crate.",
   propose:
-    "Northline proposed moving custody to Harbor. The proposal is on the other copies, and it is not shared history yet.",
+    "Häagen-Dazs proposes handing the crate to Bob’s van at FedEx—right now it is only a pending request, not official history.",
   verify:
-    "Harbor and Portside verified the proposal against their own copies. They decide whether it is accepted.",
+    "FedEx and Marriott check that Häagen-Dazs actually holds the crate on their own copies before signing off.",
   accept:
-    "The transfer is accepted shared history on every copy. Northline could not make it official alone.",
+    "All three logs seal the handoff as official custody history. Häagen-Dazs could not make it official alone.",
 };
 
 export function copyLines(step: RecordStep): { text: string; tone: LineTone }[] {

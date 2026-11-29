@@ -34,10 +34,11 @@ import {
   LedgerPersonFace,
   type FaceVariant,
 } from "@/components/ledger/person-face";
+import { ActionControl } from "@/components/lab-controls";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
-import { DiagramFrame } from "./shell";
+import { DiagramFooter, DiagramFrame } from "./shell";
 
 const ICON_STROKE = 1.75;
 const PEER_GAP = 34;
@@ -141,87 +142,97 @@ const BEATS: readonly Beat[] = [
     step: 0,
     holders: ["alex"],
     travel: null,
-    status: "Alex holds the update and chooses one neighbor to tell.",
+    status: "Alex has the update and picks one neighbor to tell first.",
   },
   {
     ms: 820,
     step: 0,
     holders: ["alex"],
     travel: "alex-emma",
-    status: "A signal travels from Alex to Emma.",
+    status: "The message travels from Alex to Emma.",
   },
   {
     ms: 420,
     step: 1,
     holders: ["alex", "emma"],
     travel: null,
-    status: "Emma receives the update.",
+    status: "Emma receives the update from Alex.",
   },
   {
     ms: 820,
     step: 1,
     holders: ["alex", "emma"],
     travel: "alex-charlie",
-    status: "Alex also tells Chloe, another neighbor.",
+    status: "Alex also sends it to Chloe, another neighbor.",
   },
   {
     ms: 480,
     step: 1,
     holders: ["alex", "emma", "charlie"],
     travel: null,
-    status: "Emma and Chloe now have what Alex sent.",
+    status: "Emma and Chloe now both hold Alex's update.",
   },
   {
     ms: 760,
     step: 2,
     holders: ["alex", "emma", "charlie"],
     travel: "emma-liam",
-    status: "Emma relays the update to Liam.",
+    status: "Emma relays the update onward to Liam.",
   },
   {
     ms: 760,
     step: 2,
     holders: ["alex", "emma", "charlie", "liam"],
     travel: "emma-david",
-    status: "Emma relays it to Dana.",
+    status: "Emma relays the same update to Dana.",
   },
   {
     ms: 760,
     step: 2,
     holders: ["alex", "emma", "charlie", "liam", "david"],
     travel: "charlie-nina",
-    status: "Chloe relays it to Nina.",
+    status: "Chloe relays that update to Nina.",
   },
   {
     ms: 760,
     step: 2,
     holders: ["alex", "emma", "charlie", "liam", "david", "nina"],
     travel: "charlie-bob",
-    status: "Chloe relays it to Bob.",
+    status: "Chloe relays that update to Bob.",
   },
   {
     ms: 760,
     step: 2,
     holders: ["alex", "emma", "charlie", "liam", "david", "nina", "bob"],
     travel: "bob-alice",
-    status: "Bob relays it to Alice.",
+    status: "Bob relays the update to Alice.",
   },
   {
     ms: 760,
     step: 2,
     holders: ALL,
     travel: "nina-alice",
-    status: "Nina passes it to Alice too. A peer can hear the same update from more than one neighbor.",
+    status: "Nina also passes it to Alice; peers can hear the same update more than once.",
   },
   {
     ms: 0,
     step: 3,
     holders: ALL,
     travel: null,
-    status:
-      "Every peer has the update. Each one heard it from a neighbor. Receiving it is not the same as accepting it.",
+    status: "Every peer has received it from neighbors. Receiving it is not acceptance.",
   },
 ];
+
+/** Every status that can appear — DiagramFooter sizes to the tallest. */
+const STATUS_SAMPLES = [
+  "Alex has an update. Nothing has been sent.",
+  ...BEATS.map((beat) => beat.status),
+  `Animation is off, so this shows the finished result. ${BEATS[BEATS.length - 1]!.status}`,
+].map((text) => (
+  <p key={text} className="caption text-pretty text-center">
+    {text}
+  </p>
+));
 
 type PeerData = {
   label: string;
@@ -679,7 +690,7 @@ export function NetworkPropagation() {
   const finished = beatIndex >= BEATS.length - 1;
   const status =
     beat == null
-      ? "Alex has an update. Nothing has been sent."
+      ? "Alex has an update ready. Nothing has been sent yet."
       : reduced && finished
         ? `Animation is off, so this shows the finished result. ${beat.status}`
         : beat.status;
@@ -691,10 +702,15 @@ export function NetworkPropagation() {
       label="Peer-to-peer propagation"
       className="@container/np"
       controls={
-        <div className="flex min-w-0 flex-wrap items-center gap-1.5">
-          <Button type="button" size="sm" icon={PlayIcon} className="shrink-0" onClick={send}>
-            {beatIndex < 0 ? "Send Alex’s update" : "Send again"}
-          </Button>
+        <div className="flex min-w-0 items-center justify-between gap-2 border-b border-border/70 pb-2 sm:pb-2.5">
+          <p className="caption font-medium tracking-wide text-muted-foreground uppercase">
+            Peer-to-peer propagation
+          </p>
+          <ActionControl
+            label={beatIndex < 0 ? "Send update" : "Send again"}
+            icon={PlayIcon}
+            onClick={send}
+          />
         </div>
       }
     >
@@ -767,11 +783,11 @@ export function NetworkPropagation() {
           })}
         </ol>
       </div>
-      <footer className="border-t border-border pt-3">
-        <p className="caption min-h-[2.75em] text-pretty text-muted-foreground" role="status">
+      <DiagramFooter samples={STATUS_SAMPLES}>
+        <p className="caption w-full text-pretty text-center text-muted-foreground" role="status">
           {status}
         </p>
-      </footer>
+      </DiagramFooter>
     </DiagramFrame>
   );
 }

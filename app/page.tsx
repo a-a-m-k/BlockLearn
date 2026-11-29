@@ -14,6 +14,7 @@ import { LandingCourseProgress } from "@/components/landing-course-progress";
 import { LandingHeroIllustration } from "@/components/landing-hero-illustration";
 import { StartCourseCta } from "@/components/start-course-cta";
 import { ThemeToggle } from "@/components/theme-toggle";
+import { siteConfig } from "@/lib/site";
 
 import styles from "./landing.module.css";
 
@@ -21,10 +22,11 @@ export default function Home() {
   return (
     <div className={styles.courseHome}>
       <header className={styles.homeNav}>
-        <Link href="/" className={styles.homeLogo} aria-label="Home">
-          <span>
+        <Link href="/" className={styles.homeLogo}>
+          <span className={styles.homeLogoMark}>
             <Layers3Icon aria-hidden />
           </span>
+          <span className={styles.homeLogoText}>{siteConfig.shortName}</span>
         </Link>
         <div className={styles.homeNavEnd}>
           <Link href="#path" className={styles.curriculumLink}>
@@ -45,39 +47,9 @@ export default function Home() {
               Understanding <span>Distributed Systems</span>
             </h1>
             <p className={styles.courseLead}>
-              Six focused chapters on how a blockchain keeps one shared
-              record—clear, visual, and hands-on.
+              Six focused chapters on shared ledgers—using blockchain as the
+              working example—clear, visual, and hands-on.
             </p>
-
-            <div className={styles.courseBenefits}>
-              <div>
-                <span>
-                  <ClockIcon aria-hidden />
-                </span>
-                <p>
-                  <strong>{estimatedReadMinutes} minutes</strong>
-                  <small>Short, focused lessons</small>
-                </p>
-              </div>
-              <div>
-                <span>
-                  <TerminalIcon aria-hidden />
-                </span>
-                <p>
-                  <strong>Interactive</strong>
-                  <small>Diagrams you can change</small>
-                </p>
-              </div>
-              <div>
-                <span>
-                  <SparklesIcon aria-hidden />
-                </span>
-                <p>
-                  <strong>Learn by doing</strong>
-                  <small>Test the rules yourself</small>
-                </p>
-              </div>
-            </div>
 
             <div className={styles.courseStartRow}>
               <StartCourseCta className={styles.courseStart} />
@@ -88,12 +60,47 @@ export default function Home() {
           <LandingHeroIllustration />
         </section>
 
+        <section
+          className={styles.courseHighlights}
+          aria-label="Course highlights"
+        >
+          <div className={styles.courseBenefits}>
+            <div>
+              <span>
+                <ClockIcon aria-hidden />
+              </span>
+              <p>
+                <strong>{estimatedReadMinutes} minutes</strong>
+                <small>Short, focused lessons</small>
+              </p>
+            </div>
+            <div>
+              <span>
+                <TerminalIcon aria-hidden />
+              </span>
+              <p>
+                <strong>Interactive</strong>
+                <small>Diagrams you can change</small>
+              </p>
+            </div>
+            <div>
+              <span>
+                <SparklesIcon aria-hidden />
+              </span>
+              <p>
+                <strong>Learn by doing</strong>
+                <small>Test the rules yourself</small>
+              </p>
+            </div>
+          </div>
+        </section>
+
         <section className={styles.learningPath} id="path">
           <CourseSyllabus />
           <footer className={styles.homeFooter}>
             <p>Built for the curious. No crypto or coding experience required.</p>
             <div>
-              <span>© 2025 Chainlab</span>
+              <span>© 2026</span>
               <Link href="#path">Course outline</Link>
               <CourseMaterials appearance="link" />
             </div>

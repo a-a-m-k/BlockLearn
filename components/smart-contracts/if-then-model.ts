@@ -1,14 +1,14 @@
 export const SWAP_LINES = [
-  { code: "if (ethIn >= 0.1) {", kind: "cond" as const },
-  { code: "  sendUSDC();", kind: "action" as const },
+  { code: "if (paid >= 2) {", kind: "cond" as const },
+  { code: "  dropPretzel();", kind: "action" as const },
   { code: "}", kind: "end" as const },
 ];
 
 export const LINE_STEP_MS = 550;
 
 export const AMOUNTS = [
-  { id: "full", eth: "0.1", passes: true },
-  { id: "short", eth: "0.05", passes: false },
+  { id: "full", paid: "$2", actor: "Alice", hint: "full price", passes: true },
+  { id: "short", paid: "$1.95", actor: "Bob", hint: "almost", passes: false },
 ] as const;
 
 export type AmountId = (typeof AMOUNTS)[number]["id"];
@@ -55,18 +55,20 @@ export function evaluation(id: AmountId) {
   if (amount.passes) {
     return {
       passes: true,
-      condition: "0.1 meets ethIn >= 0.1",
-      action: "sendUSDC() ran",
-      state: "~220 USDC sent to Alice",
+      condition: "$2 meets paid >= 2",
+      action: "dropPretzel() ran",
+      state: "Pretzel dropped for Alice",
       headline: "Condition met",
+      detail: "Alice’s $2 cleared the rule—the pretzel dropped.",
     };
   }
   return {
     passes: false,
-    condition: "0.05 is below 0.1",
-    action: "sendUSDC() skipped",
-    state: "Alice keeps her ETH",
+    condition: "$1.95 is below $2",
+    action: "dropPretzel() skipped",
+    state: "Bob keeps his $1.95 — no pretzel",
     headline: "Condition failed",
     fee: "The fee can still be paid.",
+    detail: "Bob’s $1.95 came up short—gate stayed shut.",
   };
 }

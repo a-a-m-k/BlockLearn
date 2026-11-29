@@ -3,9 +3,8 @@
 import { useId, useState } from "react";
 import {
   Building2Icon,
-  FileKey2Icon,
+  CoinsIcon,
   IdCardIcon,
-  TruckIcon,
   type LucideIcon,
 } from "lucide-react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
@@ -25,51 +24,41 @@ const APPLICATIONS: {
 }[] = [
   {
     id: "supply",
-    title: "Supply chains",
-    detail: "Goods changing hands",
-    icon: TruckIcon,
-    parties: "A factory, a carrier, and a port.",
-    record:
-      "Who holds crate NL-418, and the moment custody moved from the factory to the carrier.",
+    title: "Who counted the spice?",
+    detail: "A harvest one house reports",
+    icon: CoinsIcon,
+    parties: "House Atreides, House Harkonnen, and the Emperor.",
+    record: "How much spice Arrakis produced before the handover.",
     problem:
-      "If the carrier keeps the only log, the port has to trust a handoff it cannot check. A late or rewritten line is the port’s problem to discover.",
+      "The Harkonnens wrote the only harvest book, so they can shrink the total and leave the Atreides holding the shortfall.",
   },
   {
     id: "identity",
-    title: "Digital identity",
-    detail: "Credentials other parties can check",
+    title: "Is Dr. Lecter licensed?",
+    detail: "A file one doctor keeps",
     icon: IdCardIcon,
-    parties: "A graduate, a university, and an employer.",
-    record: "The degree the university issued, and the fact that this university issued it.",
+    parties: "Hannibal Lecter, Dr. Chilton, and the medical board.",
+    record: "Proof the psychiatric license was issued—and whether it still stands.",
     problem:
-      "If the employer must phone one office for the only copy, that office can lose the file or alter it. The graduate needs a credential the employer can verify.",
-  },
-  {
-    id: "assets",
-    title: "Asset ownership",
-    detail: "Who holds a claim",
-    icon: FileKey2Icon,
-    parties: "A seller, a buyer, and a registry.",
-    record: "Who holds the warehouse receipt, and the transfer that changed the holder.",
-    problem:
-      "If one registrar can alter the title and the other parties have no copy to compare, ownership rests on that office alone.",
+      "After Lecter eats the board, Chilton holds the only case file, so the license says whatever he writes.",
   },
   {
     id: "records",
-    title: "Cross-organization records",
-    detail: "One case, several writers",
+    title: "Who moved the sample?",
+    detail: "A log one company owns",
     icon: Building2Icon,
-    parties: "A hospital, a lab, and an insurer.",
-    record: "The history of one test result, including who released it and who received it.",
+    parties: "Umbrella Labs, Raccoon City Hospital, and S.T.A.R.S.",
+    record:
+      "The transport log for the T-Virus sample—who held it, and the exact time custody changed hands.",
     problem:
-      "If the insurer maintains the only authoritative copy, the hospital and the lab cannot tell an update from an edit.",
+      "Umbrella’s log says the T-Virus sample stayed contained on Thursday. The hospital says it arrived Friday—and Umbrella, holding the only pen, can erase the gap.",
   },
 ];
 
 const FACTS = [
-  ["Who shares it", "parties"],
-  ["The shared record", "record"],
-  ["What a single keeper creates", "problem"],
+  ["Who’s in the room", "parties"],
+  ["What sits on the shared log", "record"],
+  ["If one party holds the only pen", "problem"],
 ] as const;
 const VISUALS: Record<
   string,
@@ -78,22 +67,22 @@ const VISUALS: Record<
   supply: {
     tone: "bg-cyan-500/10 border-cyan-500/30",
     node: "bg-cyan-500/20 text-cyan-900 dark:text-cyan-100",
-    chips: ["Factory", "Carrier", "Port"],
+    chips: ["Atreides", "Harkonnen", "Emperor"],
   },
   identity: {
     tone: "bg-violet-500/10 border-violet-500/30",
     node: "bg-violet-500/20 text-violet-900 dark:text-violet-100",
-    chips: ["Graduate", "University", "Employer"],
+    chips: ["Lecter", "Chilton", "Board"],
   },
   assets: {
     tone: "bg-amber-500/10 border-amber-500/30",
     node: "bg-amber-500/20 text-amber-900 dark:text-amber-100",
-    chips: ["Seller", "Buyer", "Registry"],
+    chips: ["Seller", "Buyer", "Title office"],
   },
   records: {
     tone: "bg-emerald-500/10 border-emerald-500/30",
     node: "bg-emerald-500/20 text-emerald-900 dark:text-emerald-100",
-    chips: ["Hospital", "Lab", "Insurer"],
+    chips: ["Umbrella", "Hospital", "S.T.A.R.S."],
   },
 };
 
@@ -103,26 +92,28 @@ export function ApplicationLandscape() {
   const reduced = useReducedMotion() === true;
   const [id, setId] = useState(APPLICATIONS[0].id);
   const [announcement, setAnnouncement] = useState("");
-  const selected = APPLICATIONS.find((item) => item.id === id) ?? APPLICATIONS[0];
+  const selected =
+    APPLICATIONS.find((item) => item.id === id) ?? APPLICATIONS[0];
   const SelectedIcon = selected.icon;
   const visual = VISUALS[selected.id];
 
   function select(nextId: string) {
-    const next = APPLICATIONS.find((item) => item.id === nextId) ?? APPLICATIONS[0];
+    const next =
+      APPLICATIONS.find((item) => item.id === nextId) ?? APPLICATIONS[0];
     setId(next.id);
     setAnnouncement(`${next.title}. ${next.problem}`);
   }
 
   return (
     <DiagramFrame
-      label="Four applications for a shared record"
+      label="Where a shared ledger earns its keep"
       className="@container/apps"
     >
       <fieldset className="m-0 min-w-0 border-0 p-0">
         <legend className="mb-2 text-chrome font-medium text-foreground sm:mb-3">
-          Examples
+          Pick a real-world standoff
         </legend>
-        <div className="grid gap-2 sm:gap-2.5 @[32rem]/apps:grid-cols-2 @[56rem]/apps:grid-cols-4">
+        <div className="grid gap-2 sm:gap-2.5 @[32rem]/apps:grid-cols-2 @[48rem]/apps:grid-cols-3">
           {APPLICATIONS.map((item) => (
             <RadioOption
               key={item.id}
@@ -182,7 +173,11 @@ export function ApplicationLandscape() {
               className="grid size-10 place-items-center rounded-md bg-accent text-brand-text"
               initial={reduced ? false : { scale: 0.7, rotate: -10 }}
               animate={{ scale: 1, rotate: 0 }}
-              transition={{ type: "spring", bounce: 0.45, visualDuration: 0.35 }}
+              transition={{
+                type: "spring",
+                bounce: 0.45,
+                visualDuration: 0.35,
+              }}
             >
               <SelectedIcon className="size-5" aria-hidden />
             </motion.span>
@@ -194,10 +189,17 @@ export function ApplicationLandscape() {
               className="min-w-0 text-pretty"
               initial={reduced ? false : { opacity: 0, y: 6 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: reduced ? 0 : 0.05 + index * 0.05, duration: 0.25 }}
+              transition={{
+                delay: reduced ? 0 : 0.05 + index * 0.05,
+                duration: 0.25,
+              }}
             >
-              <span className="block caption font-medium text-brand-text">{label}</span>
-              <span className="mt-1 block text-foreground">{selected[key]}</span>
+              <span className="block caption font-medium text-brand-text">
+                {label}
+              </span>
+              <span className="mt-1 block text-foreground">
+                {selected[key]}
+              </span>
             </motion.p>
           ))}
         </motion.article>

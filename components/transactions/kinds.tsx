@@ -8,9 +8,7 @@ import {
   FactoryIcon,
   FileTextIcon,
   PackageIcon,
-  PauseIcon,
   PenLineIcon,
-  PlayIcon,
   WarehouseIcon,
   type LucideIcon,
 } from "lucide-react";
@@ -25,6 +23,7 @@ import {
 } from "motion/react";
 
 import { faceIfKnown } from "@/components/ledger/characters";
+import { PlaybackControls } from "@/components/lab-controls";
 import {
   FACE_CHROME_CLASS,
   FACE_INSET_CLASS,
@@ -129,7 +128,7 @@ export function TransactionKinds({ block }: { block: KindsBlock }) {
       ? "Animation is off. The after column is the accepted result."
       : `${current.label}. ${current.text}`
     : phase === "idle"
-      ? "Press See the flow to walk the request from create to record."
+      ? "Press Play to walk the request from create to record."
       : `${playing ? "Playing" : phase === "done" ? "Finished" : "Paused"}. ${current.label}. ${current.text}`;
 
   const focus =
@@ -173,6 +172,33 @@ export function TransactionKinds({ block }: { block: KindsBlock }) {
         })}
       </div>
 
+      <div className="mb-4 rounded-lg border border-border bg-muted/20 p-2 sm:p-2.5">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <p className="caption font-medium tracking-wide text-muted-foreground uppercase">
+            {`${kind.label} flow`}
+          </p>
+          <PlaybackControls
+            phase={
+              phase === "done"
+                ? "done"
+                : playing
+                  ? "playing"
+                  : phase === "idle"
+                    ? "idle"
+                    : "paused"
+            }
+            reduced={reduced}
+            onToggle={play}
+            onReplay={() => {
+              setStep(0);
+              setPhase(reduced ? "done" : "playing");
+            }}
+            playLabel="Play"
+            mobileLabels
+          />
+        </div>
+      </div>
+
       {kind.id === "asset" ? (
         <AssetHandover step={step} phase={phase} reduced={reduced} />
       ) : null}
@@ -203,43 +229,14 @@ export function TransactionKinds({ block }: { block: KindsBlock }) {
         />
       </div>
 
-      <div className="mt-4 flex items-center gap-2 sm:mt-5 sm:gap-4">
-        <button
-          type="button"
-          aria-label={
-            playing
-              ? "Pause"
-              : phase === "paused" && step < last
-                ? "Resume"
-                : "See the flow"
-          }
-          className="inline-flex size-11 shrink-0 items-center justify-center rounded-full border border-border bg-card outline-none focus-visible:ring-3 focus-visible:ring-ring/50 disabled:opacity-45 sm:size-auto sm:min-h-10 sm:gap-2 sm:py-1 sm:pr-4 sm:pl-1"
-          onClick={play}
-          disabled={reduced}
-        >
-          <span className="flex size-8 items-center justify-center rounded-full bg-brand text-brand-foreground">
-            {playing ? (
-              <PauseIcon aria-hidden className="size-icon-sm" />
-            ) : (
-              <PlayIcon aria-hidden className="size-icon-sm" />
-            )}
-          </span>
-          <span className="hidden caption font-medium text-foreground sm:inline">
-            {playing
-              ? "Pause"
-              : phase === "paused" && step < last
-                ? "Resume"
-                : "See the flow"}
-          </span>
-        </button>
-
+      <div className="mt-2 flex items-center gap-2 sm:mt-3 sm:gap-4">
         <ol
           aria-label="Request stages"
           className="relative grid min-w-0 flex-1 grid-cols-5"
         >
           <span
             aria-hidden
-            className="absolute top-[0.4rem] right-[10%] left-[10%] h-px bg-border"
+            className="absolute top-[0.375rem] right-[10%] left-[10%] h-px bg-border"
           />
           {STEPS.map((item, itemIndex) => {
             const currentStep = phase !== "idle" && itemIndex === step;
@@ -257,12 +254,16 @@ export function TransactionKinds({ block }: { block: KindsBlock }) {
                 >
                   <span
                     aria-hidden
-                    className={cn(
-                      "z-10 size-2.5 rounded-full bg-muted-foreground/35",
-                      reached && "bg-brand",
-                      active && "size-3 bg-brand ring-4 ring-brand/20",
-                    )}
-                  />
+                    className="z-10 flex size-3 items-center justify-center rounded-full bg-background"
+                  >
+                    <span
+                      className={cn(
+                        "size-2.5 rounded-full bg-muted-foreground",
+                        reached && "bg-brand",
+                        active && "size-3 bg-brand ring-4 ring-brand/20",
+                      )}
+                    />
+                  </span>
                   <span
                     className={cn(
                       "caption text-center text-muted-foreground max-sm:sr-only",
@@ -356,8 +357,8 @@ function AssetHandover({
     <div className="diagram-stack mb-3 gap-0" aria-hidden>
       <div className="grid grid-cols-[minmax(4rem,5.5rem)_minmax(0,1fr)_minmax(4rem,5.5rem)] items-start gap-2 @[40rem]/chapter:grid-cols-[7rem_minmax(0,1fr)_7rem] @[40rem]/chapter:gap-4">
         <Party
-          icon={FactoryIcon}
-          name="Manufacturer"
+          icon={WarehouseIcon}
+          name="Warehouse"
           detail={atDistributor ? "Released" : "Holds"}
           active={atManufacturer}
         />
@@ -366,7 +367,7 @@ function AssetHandover({
             <FileTextIcon aria-hidden className="size-icon shrink-0 text-brand-text" />
             <span className="min-w-0">
               <span className="block caption font-medium">Transfer custody</span>
-              <span className="block caption text-muted-foreground">#SH-2048</span>
+              <span className="block caption text-muted-foreground">Millennium Falcon Lego</span>
             </span>
           </div>
           <div className="relative mt-1 h-20 w-full @[40rem]/chapter:h-28">
@@ -390,8 +391,8 @@ function AssetHandover({
           </div>
         </div>
         <Party
-          icon={WarehouseIcon}
-          name="Distributor"
+          icon={FactoryIcon}
+          name="Store"
           detail={atDistributor ? "Received" : "Waiting"}
           active={atDistributor && (reduced || phase !== "idle")}
         />
@@ -554,7 +555,7 @@ function StateRows({
             <span className="truncate font-medium text-foreground">{row.label}</span>
           </span>
           <span className="flex min-w-0 shrink items-center justify-end gap-1.5 sm:gap-2">
-            {row.value.includes("SH-2048") ? (
+            {/falcon/i.test(row.value) ? (
               <PackageIcon aria-hidden className="size-icon-sm shrink-0 text-brand-text" />
             ) : null}
             <span className="min-w-0 text-end font-medium text-balance text-foreground tabular-nums">
@@ -649,7 +650,7 @@ function TransactionCard({
             >
               <dt className="shrink-0 caption text-muted-foreground">{line.label}</dt>
               <dd className="flex min-w-0 items-center justify-end gap-1.5 text-end font-medium text-pretty text-foreground">
-                {line.value.includes("SH-2048") ? (
+                {/falcon/i.test(line.value) ? (
                   <PackageIcon aria-hidden className="size-icon-sm shrink-0 text-brand-text" />
                 ) : null}
                 <span className="min-w-0 text-balance">{line.value}</span>
@@ -704,9 +705,9 @@ function RowMark({ label }: { label: string }) {
     );
   }
 
-  const Icon = /manufacturer/i.test(label)
+  const Icon = /store|manufacturer/i.test(label)
     ? FactoryIcon
-    : /distributor/i.test(label)
+    : /warehouse|distributor/i.test(label)
       ? WarehouseIcon
       : /certification|record/i.test(label)
         ? FileTextIcon

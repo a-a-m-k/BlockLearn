@@ -85,7 +85,7 @@ export function MobileLab({
             className="h-auto min-h-11 w-full whitespace-normal px-2"
             onClick={() => setText(tweakOneCharacter)}
           >
-            Change one character
+            Edit 1 character
           </Button>
           <Button
             type="button"

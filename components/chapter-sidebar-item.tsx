@@ -14,6 +14,7 @@ type ChapterSidebarItemProps = {
   chapter: Chapter;
   href: Route<`/chapters/${string}`>;
   isActive: boolean;
+  isLast?: boolean;
   onNavigate?: () => void;
 };
 
@@ -21,6 +22,7 @@ function ChapterSidebarItem({
   chapter,
   href,
   isActive,
+  isLast = false,
   onNavigate,
 }: ChapterSidebarItemProps) {
   const { isComplete, hydrated } = useProgress();
@@ -32,19 +34,25 @@ function ChapterSidebarItem({
         isActive={isActive}
         aria-current={isActive ? "page" : undefined}
         className={cn(
-          "relative h-[62px] min-h-[62px] items-center justify-start gap-[10px] rounded-[7px] px-[10px] py-[9px] font-medium hover:bg-foreground/4",
+          "relative min-h-0 items-start justify-start gap-3 rounded-lg px-2.5 py-2 font-medium hover:bg-foreground/4 [&>span:last-child]:overflow-visible [&>span:last-child]:whitespace-normal [&>span:last-child]:text-clip",
           isActive && "bg-sidebar-accent text-foreground",
         )}
       >
         {isActive ? (
           <span
-            className="absolute top-[9px] left-0 h-11 w-0.5 bg-brand shadow-brand"
+            className="absolute inset-y-1.5 left-0 w-0.5 rounded-full bg-brand"
             aria-hidden
+          />
+        ) : null}
+        {!isLast ? (
+          <span
+            aria-hidden
+            className="pointer-events-none absolute top-8 bottom-[-6px] left-[21px] border-l border-dashed border-border"
           />
         ) : null}
         <span
           className={cn(
-            "flex size-6 shrink-0 items-center justify-center rounded-[6px] border border-border font-mono text-[8px] leading-none font-bold text-muted-foreground",
+            "relative z-10 mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-[6px] border border-border font-mono text-[8px] leading-none font-bold text-muted-foreground",
             isActive && "border-brand/50 bg-accent text-brand-text",
           )}
         >
@@ -54,18 +62,17 @@ function ChapterSidebarItem({
             chapter.number
           )}
         </span>
-        <span className="flex min-w-0 flex-col gap-[5px]">
+        <span className="flex min-w-0 flex-1 flex-col gap-0.5">
           <span
             className={cn(
-              "truncate text-[10px] leading-[15px] text-muted-foreground",
-              isActive && "text-foreground",
+              "text-chrome text-pretty font-medium text-foreground",
+              !isActive && "font-normal",
             )}
-            title={chapter.title}
           >
             {completed ? <span className="sr-only">Completed. </span> : null}
             {chapter.title}
           </span>
-          <span className="inline-flex items-center gap-1 caption leading-3 text-muted-foreground">
+          <span className="inline-flex items-center gap-1 caption text-muted-foreground">
             <Image
               src="/assets/design-7-5/clock.svg"
               alt=""

@@ -1,18 +1,20 @@
 "use client";
 
 import {
+  ArrowLeftRightIcon,
   BlocksIcon,
-  BoxIcon,
   CpuIcon,
   FileCodeIcon,
-  GitBranchIcon,
-  PenLineIcon,
+  PackageCheckIcon,
+  ScaleIcon,
   SendIcon,
+  WalletIcon,
   type LucideIcon,
 } from "lucide-react";
 import { useState } from "react";
 import { useReducedMotion } from "motion/react";
 
+import { StableHeight } from "@/components/fundamentals/shell";
 import { cn } from "@/lib/utils";
 
 import {
@@ -27,16 +29,31 @@ import {
 } from "./flow-model";
 import { ScPanel } from "./shell";
 
+const FLOW_DETAIL_CLASS =
+  "text-sm leading-snug text-pretty text-muted-foreground sm:text-body sm:leading-[inherit]";
+
+const FLOW_DETAIL_SAMPLES = FLOW_STEPS.map((item) => {
+  const band = FLOW_BANDS.find((entry) => entry.id === item.band)?.label;
+  return (
+    <p key={item.id} className={FLOW_DETAIL_CLASS}>
+      <span className="caption font-medium tracking-wide uppercase @[42rem]/flow:hidden">
+        {band}.{" "}
+      </span>
+      {item.detail}
+    </p>
+  );
+});
+
 const ICONS: Record<FlowStepId, LucideIcon> = {
-  create: PenLineIcon,
+  create: ArrowLeftRightIcon,
   submit: SendIcon,
   invoke: FileCodeIcon,
-  evaluate: GitBranchIcon,
-  record: BoxIcon,
+  evaluate: ScaleIcon,
+  record: PackageCheckIcon,
 };
 
 const BAND_ICONS: Record<FlowBand, LucideIcon> = {
-  submission: SendIcon,
+  submission: WalletIcon,
   execution: CpuIcon,
   inclusion: BlocksIcon,
 };
@@ -149,12 +166,14 @@ export function SmartContractFlow() {
         </div>
 
         {reduced ? null : (
-          <p className="text-sm leading-snug text-pretty text-muted-foreground sm:text-body sm:leading-[inherit]">
-            <span className="caption font-medium tracking-wide text-brand-text uppercase @[42rem]/flow:hidden">
-              {FLOW_BANDS.find((entry) => entry.id === active.band)?.label}.{" "}
-            </span>
-            {detail}
-          </p>
+          <StableHeight samples={FLOW_DETAIL_SAMPLES}>
+            <p className={FLOW_DETAIL_CLASS}>
+              <span className="caption font-medium tracking-wide text-brand-text uppercase @[42rem]/flow:hidden">
+                {FLOW_BANDS.find((entry) => entry.id === active.band)?.label}.{" "}
+              </span>
+              {detail}
+            </p>
+          </StableHeight>
         )}
       </ScPanel>
       <p role="status" aria-live="polite" className="sr-only">

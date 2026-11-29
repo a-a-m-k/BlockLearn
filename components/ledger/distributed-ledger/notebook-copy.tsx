@@ -88,6 +88,7 @@ function CopyEntries({
             editable={editable}
             compact={compact}
             compactBelowLg={compactBelowLg}
+            animateIn={isNew}
             onAmountChange={
               onAmountChange
                 ? (amount) => onAmountChange(index, amount)
@@ -136,7 +137,7 @@ export function NotebookCopy({
       data-notebook-copy
       data-network-node={position}
       className={cn(
-        "flex h-full min-w-0 flex-col overflow-hidden rounded-xl border bg-surface",
+        "flex min-h-0 min-w-0 flex-col overflow-hidden rounded-xl border bg-surface sm:h-full",
         TONE_BORDER[tone],
         className,
       )}
@@ -174,11 +175,11 @@ export function NotebookCopy({
           newRowIndex={newRowIndex}
           onAmountChange={onAmountChange}
           compact
-          className="border-t border-border"
+          className="max-h-44 overflow-y-auto border-t border-border"
         />
       </details>
 
-      <div data-notebook-body className="hidden h-full min-h-0 flex-1 flex-col sm:flex">
+      <div data-notebook-body className="hidden min-h-0 flex-col sm:flex lg:h-full lg:flex-1">
         <NotebookHeading
           className="gap-2 px-2.5 py-2 lg:gap-3 lg:px-4 lg:py-3"
           detailClassName="hidden lg:block"
@@ -193,15 +194,17 @@ export function NotebookCopy({
           }
         />
         <NotebookColumns className="hidden lg:flex" />
-        <CopyEntries
-          entries={entries}
-          editable={editable}
-          amountTone={amountTone}
-          newRowIndex={newRowIndex}
-          onAmountChange={onAmountChange}
-          compactBelowLg
-        />
-        <div className="mt-auto">
+        <div className="min-h-0 overflow-y-auto lg:flex-1">
+          <CopyEntries
+            entries={entries}
+            editable={editable}
+            amountTone={amountTone}
+            newRowIndex={newRowIndex}
+            onAmountChange={onAmountChange}
+            compactBelowLg
+          />
+        </div>
+        <div className="lg:mt-auto">
           <NotebookTotal
             total={total}
             tone={mismatch ? "destructive" : "brand"}

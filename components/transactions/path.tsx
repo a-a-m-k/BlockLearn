@@ -213,7 +213,7 @@ function ProposedArt() {
   return (
     <svg
       viewBox="0 0 132 150"
-      className="mx-auto block h-auto w-full max-w-11 md:max-w-[5.5rem] lg:max-w-full xl:max-w-[7.25rem]"
+      className="mx-auto block h-auto w-full max-w-11 md:max-w-[4.25rem] lg:max-w-[5rem] xl:max-w-[6.5rem]"
       aria-hidden
     >
       <Spark x={18} y={28} size={11} />
@@ -274,8 +274,8 @@ function StageCard({
             {title}
           </h3>
           <p className="caption text-pretty text-muted-foreground">
-            <span className="md:hidden">{compact}</span>
-            <span className="hidden md:inline">{text}</span>
+            <span className="@[68rem]/path:hidden">{compact}</span>
+            <span className="hidden @[68rem]/path:inline">{text}</span>
           </p>
         </div>
       </header>
@@ -290,14 +290,14 @@ function PeerCard({ name, checked, reduced }: { name: string; checked: boolean; 
       data-peer={name}
       className="flex min-w-0 max-w-full flex-col items-center gap-0.5 rounded-lg border border-border bg-card px-1 py-1 text-center md:gap-1.5 md:rounded-xl md:px-1.5 md:py-2 lg:px-1 lg:py-2 xl:gap-1.5 xl:px-1.5 xl:py-2.5"
     >
-      <span className={cn(FACE_CHROME_CLASS, "size-6 max-w-full md:size-9 lg:size-8 xl:size-10")}>
+      <span className={cn(FACE_CHROME_CLASS, "size-6 max-w-full md:size-8 xl:size-9")}>
         <LedgerPersonFace
           variant={faceFor(name)}
           mood={checked ? "happy" : "neutral"}
           className={FACE_INSET_CLASS}
         />
       </span>
-      <span className="max-w-full caption font-medium text-balance text-foreground md:text-body">
+      <span className="max-w-full caption font-medium leading-tight text-balance text-foreground">
         {name}
       </span>
       <span className="grid min-h-4 w-full min-w-0 place-items-center md:min-h-6">
@@ -374,13 +374,13 @@ function ValidationStage({
       </ul>
       <article
         data-hub
-        className="relative z-10 min-w-0 max-w-full rounded-lg border border-border bg-card px-2 py-1.5 md:rounded-xl md:px-3 md:py-2.5 xl:py-3"
+        className="relative z-10 min-w-0 max-w-full rounded-lg border border-border bg-card px-3 py-2.5 md:rounded-xl md:px-4 md:py-3.5 xl:px-5 xl:py-4"
       >
-        <div className="flex min-w-0 items-center gap-1.5 md:gap-2">
+        <div className="flex min-w-0 items-center gap-2 md:gap-2.5">
           <FileTextIcon aria-hidden className="size-icon shrink-0 text-brand" />
           <TxSlot name="validate" shown={showValidate} reduced={reduced} className="min-w-0 flex-1" />
         </div>
-        <ul role="list" className="mt-1 grid min-w-0 gap-0.5 md:mt-2 md:gap-1 xl:mt-3 xl:gap-1.5">
+        <ul role="list" className="mt-2 grid min-w-0 gap-1 md:mt-2.5 md:gap-1.5 xl:mt-3 xl:gap-2">
           {RULES.map((rule, index) => {
             const shown = index < shownRules;
             return (
@@ -389,10 +389,10 @@ function ValidationStage({
                 initial={false}
                 animate={{ opacity: shown ? 1 : 0 }}
                 transition={{ duration: reduced || !shown ? 0 : 0.28, ease: EASE }}
-                className="caption flex min-w-0 items-start gap-1 text-pretty text-foreground md:gap-1.5"
+                className="caption flex min-w-0 items-center gap-1.5 text-pretty text-foreground"
               >
-                <CircleCheckIcon aria-hidden className="mt-0.5 size-icon-sm shrink-0 text-success" />
-                <span className="min-w-0">{rule}</span>
+                <CircleCheckIcon aria-hidden className="size-icon-sm shrink-0 text-success" />
+                <span className="min-w-0 leading-none">{rule}</span>
               </motion.li>
             );
           })}
@@ -488,8 +488,8 @@ export function TransactionPath() {
     if (index === 0) {
       return (
         <StageCard {...STAGES[0]}>
-          <div className="flex min-w-0 max-w-full flex-row items-center justify-center gap-2 md:flex-col md:gap-2.5 xl:gap-3">
-            <div className="w-fit max-w-[30%] shrink-0 rounded-lg border border-border px-1.5 py-1 md:max-w-full md:rounded-xl md:px-3 md:py-2 lg:w-full lg:px-2 lg:py-1.5 xl:px-3 xl:py-2">
+          <div className="flex min-w-0 max-w-full flex-col items-center gap-2.5 px-1 py-1 md:gap-3 md:px-2 md:py-2 xl:gap-3.5 xl:px-3 xl:py-2.5">
+            <div className="w-fit shrink-0 rounded-lg border border-border px-2 py-1.5 md:rounded-xl md:px-3 md:py-2.5 xl:px-3.5 xl:py-3">
               <ProposedArt />
             </div>
             <TxSlot name="propose" shown reduced={reduced} />
@@ -517,14 +517,34 @@ export function TransactionPath() {
       aria-labelledby="transaction-path-title"
       className="@container/path diagram-shell flex w-full min-w-0 max-w-full flex-col gap-2 border border-border px-2.5 py-2.5 md:gap-3.5 md:px-4 md:py-4 lg:gap-4 lg:px-4 lg:py-4 xl:px-7 xl:py-5"
     >
-      <p
-        id="transaction-path-title"
-        className="caption font-medium tracking-[0.14em] text-brand uppercase text-balance md:tracking-[0.16em]"
-      >
-        One request, three stages
-      </p>
+      <div className="flex items-center justify-between gap-2 border-b border-border/70 pb-2 sm:pb-2.5">
+        <p
+          id="transaction-path-title"
+          className="caption font-medium tracking-[0.14em] text-brand uppercase text-balance md:tracking-[0.16em]"
+        >
+          One request, three stages
+        </p>
 
-      <div className="grid w-full min-w-0 max-w-full grid-cols-1 items-stretch gap-1 md:gap-2.5 lg:grid-cols-[minmax(0,0.86fr)_auto_minmax(0,1.85fr)_auto_minmax(0,0.9fr)] lg:gap-x-1 lg:gap-y-0 xl:gap-x-2">
+        {reduced ? null : (
+          <Button
+            type="button"
+            variant="ghost"
+            size="sm"
+            icon={RefreshCwIcon}
+            className="min-h-10 shrink-0 px-3.5"
+            disabled={!finished}
+            aria-label="Replay"
+            onClick={() => {
+              setStarted(false);
+              setRun((value) => value + 1);
+            }}
+          >
+            Replay
+          </Button>
+        )}
+      </div>
+
+      <div className="grid w-full min-w-0 max-w-full grid-cols-1 items-stretch gap-1 md:gap-2.5 @[68rem]/path:grid-cols-[minmax(0,0.86fr)_auto_minmax(0,1.85fr)_auto_minmax(0,0.9fr)] @[68rem]/path:gap-x-1 @[68rem]/path:gap-y-0 xl:gap-x-2">
         {renderStage(0, beat)}
         <StageArrow />
         {renderStage(1, beat)}
@@ -532,26 +552,9 @@ export function TransactionPath() {
         {renderStage(2, beat)}
       </div>
 
-      {reduced ? null : (
-        <Button
-          type="button"
-          variant="outline"
-          size="sm"
-          icon={RefreshCwIcon}
-          className="self-start"
-          disabled={!finished}
-          onClick={() => {
-            setStarted(false);
-            setRun((value) => value + 1);
-          }}
-        >
-          Replay
-        </Button>
-      )}
-
       <figcaption className="caption border-t border-border pt-2 text-pretty text-muted-foreground md:pt-3">
         Each participant checks its own copy against the network rules. Passing these checks is not
-        the agreement that records the shipment.
+        the agreement that records the payment.
       </figcaption>
     </figure>
   );

@@ -148,7 +148,7 @@ export const BEATS: Record<ArchitectureId, readonly Beat[]> = {
     {
       ms: 900,
       step: 0,
-      status: "Alice has a transaction for the central authority.",
+      status: "Alice has a transaction ready for the central authority.",
       travel: [],
       hotEdges: [],
       updated: [],
@@ -159,7 +159,7 @@ export const BEATS: Record<ArchitectureId, readonly Beat[]> = {
     {
       ms: 1200,
       step: 1,
-      status: "The transaction travels from Alice to the authority.",
+      status: "The transaction travels from Alice to that authority.",
       travel: ["alice>authority"],
       hotEdges: ["alice--authority"],
       updated: [],
@@ -170,7 +170,7 @@ export const BEATS: Record<ArchitectureId, readonly Beat[]> = {
     {
       ms: 900,
       step: 2,
-      status: "The authority processes the request.",
+      status: "The authority processes the incoming request.",
       travel: [],
       hotEdges: ["alice--authority"],
       updated: [],
@@ -181,7 +181,7 @@ export const BEATS: Record<ArchitectureId, readonly Beat[]> = {
     {
       ms: 1600,
       step: 3,
-      status: "The official ledger records the update.",
+      status: "The official ledger records that accepted update.",
       travel: [],
       hotEdges: ["alice--authority"],
       updated: ["authority"],
@@ -194,7 +194,7 @@ export const BEATS: Record<ArchitectureId, readonly Beat[]> = {
     {
       ms: 1400,
       step: 0,
-      status: "One server receives the update.",
+      status: "One server receives the incoming update first.",
       travel: ["alice>server-1"],
       hotEdges: ["alice--server-1"],
       updated: [],
@@ -205,7 +205,7 @@ export const BEATS: Record<ArchitectureId, readonly Beat[]> = {
     {
       ms: 800,
       step: 0,
-      status: "Server 1 stores the update on its database.",
+      status: "Server 1 stores that update on its local database.",
       travel: [],
       hotEdges: ["alice--server-1"],
       updated: ["server-1"],
@@ -216,7 +216,7 @@ export const BEATS: Record<ArchitectureId, readonly Beat[]> = {
     {
       ms: 1500,
       step: 1,
-      status: "The update propagates across the other servers.",
+      status: "That update then propagates across the other servers.",
       travel: ["server-1>server-2", "server-2>server-3"],
       hotEdges: ["alice--server-1", "server-1--server-2", "server-2--server-3"],
       updated: ["server-1"],
@@ -228,7 +228,7 @@ export const BEATS: Record<ArchitectureId, readonly Beat[]> = {
       ms: 1400,
       step: 2,
       status:
-        "All three machines show Alice → Bob. Copying the record does not make these servers independent authorities.",
+        "All three machines show Alice → Bob. Replication alone does not make them independent authorities.",
       travel: [],
       hotEdges: ["server-1--server-2", "server-2--server-3"],
       updated: ["server-1", "server-2", "server-3"],
@@ -241,7 +241,7 @@ export const BEATS: Record<ArchitectureId, readonly Beat[]> = {
     {
       ms: 1000,
       step: 0,
-      status: "Alex broadcasts the update. No ledger copy has accepted it yet.",
+      status: "Alex broadcasts the update, but no ledger copy has accepted it yet.",
       travel: [],
       hotEdges: [],
       updated: [],
@@ -253,7 +253,7 @@ export const BEATS: Record<ArchitectureId, readonly Beat[]> = {
     {
       ms: 1400,
       step: 1,
-      status: "The update reaches neighboring peers. The other links stay quiet.",
+      status: "The update reaches nearby peers while the other links stay quiet.",
       travel: ["alex>bob", "alex>emma"],
       hotEdges: [],
       updated: [],
@@ -265,7 +265,7 @@ export const BEATS: Record<ArchitectureId, readonly Beat[]> = {
     {
       ms: 800,
       step: 1,
-      status: "Bob and Emma receive it. Their own ledger copies are still unchanged.",
+      status: "Bob and Emma receive it, but their own ledger copies stay unchanged.",
       travel: [],
       hotEdges: [],
       updated: [],
@@ -277,7 +277,7 @@ export const BEATS: Record<ArchitectureId, readonly Beat[]> = {
     {
       ms: 1400,
       step: 2,
-      status: "Those peers relay it onward. This is one possible route, not a required path.",
+      status: "Those peers relay it onward. This is one possible route, not the only one.",
       travel: ["bob>alice", "emma>alice"],
       hotEdges: [],
       updated: [],
@@ -289,7 +289,7 @@ export const BEATS: Record<ArchitectureId, readonly Beat[]> = {
     {
       ms: 900,
       step: 3,
-      status: "Everyone has received the update. Receiving it is not the same as accepting it.",
+      status: "Everyone has received the update. Receiving it is not acceptance.",
       travel: [],
       hotEdges: [],
       updated: [],
@@ -302,7 +302,7 @@ export const BEATS: Record<ArchitectureId, readonly Beat[]> = {
       ms: 2000,
       step: 3,
       status:
-        "Each peer’s ledger copy shows the update. Receiving it is not the same as accepting it into the ledger.",
+        "Each peer's ledger copy now shows the update. That still depends on acceptance rules.",
       travel: [],
       hotEdges: [],
       updated: ["alice", "bob", "emma", "alex"],

@@ -44,16 +44,16 @@ describe("if-then swap", () => {
     });
   });
 
-  it("sends USDC at 0.1 ETH and skips the action at 0.05 ETH", () => {
+  it("drops a pretzel at $2 and skips the action at $1.95", () => {
     expect(evaluation("full")).toMatchObject({
       passes: true,
       headline: "Condition met",
-      state: "~220 USDC sent to Alice",
+      state: "Pretzel dropped for Alice",
     });
     expect(evaluation("short")).toMatchObject({
       passes: false,
       headline: "Condition failed",
-      action: "sendUSDC() skipped",
+      action: "dropPretzel() skipped",
       fee: "The fee can still be paid.",
     });
   });

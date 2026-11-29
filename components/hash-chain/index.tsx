@@ -1,15 +1,14 @@
 "use client";
 
-import { useEffect, useId, useState } from "react";
+import { useEffect, useState } from "react";
 import { ArrowRightIcon, RefreshCwIcon } from "lucide-react";
 import {
   AnimatePresence,
-  LayoutGroup,
-  arc,
   motion,
   useReducedMotion,
 } from "motion/react";
 
+import { StableHeight } from "@/components/fundamentals/shell";
 import { formatAmount } from "@/components/ledger/amounts";
 import { FACE_BY_NAME } from "@/components/ledger/characters";
 import { Button } from "@/components/ui/button";
@@ -18,26 +17,33 @@ import { cn } from "@/lib/utils";
 import { MiniFace } from "./visuals";
 
 const RECORDS = [
-  { from: "Alice", to: "Bob", amount: 22, tilt: -2.4 },
-  { from: "Bob", to: "Emma", amount: 2, tilt: 1.8 },
-  { from: "Emma", to: "Alice", amount: 5, tilt: -1.2 },
-  { from: "Alex", to: "Bob", amount: 8, tilt: 2.2 },
+  { from: "Alice", to: "Bob", amount: 22 },
+  { from: "Bob", to: "Emma", amount: 2 },
+  { from: "Emma", to: "Alice", amount: 5 },
+  { from: "Alex", to: "Bob", amount: 8 },
 ] as const;
 
 const FINAL = RECORDS.length;
 const FIRST_MS = 280;
 const ARRIVE_MS = 680;
 const PACK_MS = 1000;
-const SPRING = { type: "spring" as const, bounce: 0.28, visualDuration: 0.45 };
-const PACK_SPRING = {
-  type: "spring" as const,
-  bounce: 0.18,
-  visualDuration: 0.55,
-};
+
+const BATCH_STATUS_SAMPLES = [
+  "Waiting for the first payment.",
+  ...Array.from({ length: FINAL - 1 }, (_, index) =>
+    `${index + 1} of ${FINAL} loose notes — still separate scraps.`,
+  ),
+  "Four notes ready. Closing the batch…",
+  "These four payments are now one block.",
+].map((text) => (
+  <p key={text} className="caption">
+    {text}
+  </p>
+));
+const SPRING = { type: "spring" as const, bounce: 0.12, visualDuration: 0.35 };
 
 export function HashChainBlock() {
   const reduced = useReducedMotion() === true;
-  const layoutKey = useId();
   const [shown, setShown] = useState(reduced ? FINAL : 0);
   const [sealed, setSealed] = useState(reduced);
   const [playing, setPlaying] = useState(!reduced);
@@ -71,48 +77,72 @@ export function HashChainBlock() {
           </p>
         </div>
 
-        <LayoutGroup id={layoutKey}>
-          {!packed ? (
-            <div className="grid gap-2 sm:grid-cols-2">
-              {RECORDS.map((entry, index) => {
-                const visible = index < count;
-                return (
-                  <div key={`${entry.from}-${entry.to}`} className="min-h-11">
-                    {visible ? (
-                      <PaymentCard
-                        entry={entry}
-                        layoutId={`${layoutKey}-${index}`}
-                        reduced={reduced}
-                        mode="loose"
-                        delay={0}
-                      />
-                    ) : (
-                      <div
-                        aria-hidden
-                        className="h-full rounded-xl border border-dashed border-muted-foreground/25"
-                      />
-                    )}
-                  </div>
-                );
-              })}
-            </div>
-          ) : null}
+        <Button
+          type="button"
+          variant="cta"
+          size="sm"
+          className="h-10 w-full"
+          icon={packed ? RefreshCwIcon : undefined}
+          disabled={!packed && playing}
+          onClick={() => {
+            if (!packed && playing) return;
+            if (packed) {
+              if (reduced) return;
+              setShown(0);
+              setSealed(false);
+              setPlaying(true);
+              return;
+            }
+            setPlaying(true);
+            if (shown < FINAL) {
+              setShown((value) => Math.min(FINAL, value + 1));
+              return;
+            }
+            setSealed(true);
+            setPlaying(false);
+          }}
+        >
+          {packed
+            ? "Replay"
+            : playing
+              ? "Building block…"
+              : shown >= FINAL
+                ? "Seal block"
+                : "Next step"}
+          {packed ? null : <ArrowRightIcon data-icon="inline-end" />}
+        </Button>
+
+        {!packed ? (
+          <div className="grid gap-2 sm:grid-cols-2">
+            {RECORDS.map((entry, index) => {
+              const visible = index < count;
+              return (
+                <div key={`${entry.from}-${entry.to}`} className="min-h-11">
+                  {visible ? (
+                    <PaymentCard entry={entry} reduced={reduced} mode="loose" delay={0} />
+                  ) : (
+                    <div
+                      aria-hidden
+                      className="h-full rounded-xl border border-dashed border-muted-foreground/25"
+                    />
+                  )}
+                </div>
+              );
+            })}
+          </div>
+        ) : null}
 
           <motion.div
-            layout
             className={cn(
               "relative overflow-hidden rounded-xl border px-4 py-3",
               packed
                 ? "border-brand bg-background"
                 : "border-dashed border-muted-foreground/40 bg-muted/20",
             )}
-            transition={{ layout: PACK_SPRING }}
             animate={
               reduced
                 ? undefined
-                : packed
-                  ? { scale: [1, 1.015, 1] }
-                  : { scale: 1 }
+                : { scale: 1 }
             }
           >
             <div className="flex items-baseline justify-between gap-3">
@@ -142,15 +172,17 @@ export function HashChainBlock() {
               </AnimatePresence>
             </div>
 
-            <p className="caption text-muted-foreground" role="status">
-              {packed
-                ? "These four payments are now one block."
-                : count === 0
-                  ? "Waiting for the first payment."
-                  : count < FINAL
-                    ? `${count} of ${FINAL} loose notes — still separate scraps.`
-                    : "Four notes ready. Closing the batch…"}
-            </p>
+            <StableHeight samples={BATCH_STATUS_SAMPLES}>
+              <p className="caption text-muted-foreground" role="status">
+                {packed
+                  ? "These four payments are now one block."
+                  : count === 0
+                    ? "Waiting for the first payment."
+                    : count < FINAL
+                      ? `${count} of ${FINAL} loose notes — still separate scraps.`
+                      : "Four notes ready. Closing the batch…"}
+              </p>
+            </StableHeight>
 
             <div className="mt-3 flex flex-col gap-1.5">
               {packed ? (
@@ -158,7 +190,6 @@ export function HashChainBlock() {
                   <PaymentCard
                     key={`${entry.from}-${entry.to}`}
                     entry={entry}
-                    layoutId={`${layoutKey}-${index}`}
                     reduced={reduced}
                     mode="packed"
                     delay={index * 0.04}
@@ -187,7 +218,7 @@ export function HashChainBlock() {
                         transition={
                           reduced
                             ? { duration: 0 }
-                            : { type: "spring", bounce: 0.35, visualDuration: 0.35 }
+                            : { type: "spring", bounce: 0.15, visualDuration: 0.25 }
                         }
                       />
                     );
@@ -196,34 +227,7 @@ export function HashChainBlock() {
               )}
             </div>
           </motion.div>
-        </LayoutGroup>
 
-        <Button
-          type="button"
-          variant="cta"
-          size="sm"
-          className="h-10 w-full"
-          icon={packed ? RefreshCwIcon : undefined}
-          onClick={() => {
-            if (packed) {
-              if (reduced) return;
-              setShown(0);
-              setSealed(false);
-              setPlaying(true);
-              return;
-            }
-            setPlaying(true);
-            if (shown < FINAL) {
-              setShown((value) => Math.min(FINAL, value + 1));
-              return;
-            }
-            setSealed(true);
-            setPlaying(false);
-          }}
-        >
-          {packed ? "Replay" : shown >= FINAL ? "Seal block" : "Next step"}
-          {packed ? null : <ArrowRightIcon data-icon="inline-end" />}
-        </Button>
       </div>
     </figure>
   );
@@ -231,13 +235,11 @@ export function HashChainBlock() {
 
 function PaymentCard({
   entry,
-  layoutId,
   reduced,
   mode,
   delay,
 }: {
   entry: (typeof RECORDS)[number];
-  layoutId: string;
   reduced: boolean;
   mode: "loose" | "packed";
   delay: number;
@@ -246,7 +248,6 @@ function PaymentCard({
 
   return (
     <motion.div
-      layoutId={layoutId}
       className={cn(
         "flex items-center gap-2 rounded-xl border px-3 py-2 text-left caption",
         loose
@@ -257,13 +258,12 @@ function PaymentCard({
       initial={
         reduced || !loose
           ? false
-          : { opacity: 0, scale: 0.82, y: 16, rotate: entry.tilt * 2.4 }
+          : { opacity: 0, scale: 0.96, y: 8 }
       }
       animate={{
         opacity: 1,
         scale: 1,
         y: 0,
-        rotate: loose ? entry.tilt : 0,
       }}
       transition={
         reduced
@@ -271,10 +271,6 @@ function PaymentCard({
           : {
               ...SPRING,
               delay,
-              layout: {
-                ...PACK_SPRING,
-                path: arc({ strength: loose ? 0.35 : 0.65, rotate: !loose }),
-              },
             }
       }
     >

@@ -20,7 +20,7 @@ export function LandingCourseProgress() {
       <div>
         <span>
           <CheckIcon aria-hidden />
-          {completed} of {totalQuestions} questions
+          {completed} of {totalQuestions} quiz questions
         </span>
         <strong>{Math.round(percent)}%</strong>
       </div>

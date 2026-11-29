@@ -46,8 +46,8 @@ const SLOT: Record<
   "bottom-right": { col: 2, row: 2, className: "sm:col-start-2 sm:row-start-2" },
 };
 
-/** Fill the cell so every copy shares the row height. */
-const CELL = "h-full w-full self-stretch";
+/** Phone list hugs content; from sm the 2×2 cells share equal height. */
+const CELL = "w-full sm:h-full sm:self-stretch";
 
 export const POSITION_CLASS: Record<PersonPosition, string> = {
   "top-left": `${CELL} ${SLOT["top-left"].className}`,

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
-import { CodeIcon, LandmarkIcon, UserIcon } from "lucide-react";
+import { BotIcon, FileCodeIcon, VaultIcon, WalletIcon } from "lucide-react";
 import {
   AnimatePresence,
   animate,
@@ -14,7 +14,7 @@ import {
 import { PersonAvatar } from "@/components/ledger/person-avatar";
 import { cn } from "@/lib/utils";
 
-import { PlaybackControls, useStepPlayback } from "./playback";
+import { PlaybackControls, useStepPlayback } from "@/components/lab-controls";
 import { SC_MONO, ScPanel } from "./shell";
 import {
   STATE_CODE,
@@ -36,46 +36,59 @@ export function SmartContractState() {
 
   return (
     <figure
-      aria-label="Pool and Alice balances before and after a valid swap"
+      aria-label="Stall and Alice balances before and after a honey trade"
       className="@container/state"
     >
       <ScPanel>
+        <div className="mt-1 grid gap-2.5 sm:gap-2">
+          <div className="flex min-w-0 items-center justify-between gap-2 border-b border-border/70 pb-2 sm:pb-2.5">
+            <div className="min-w-0">
+              <p className="caption font-medium tracking-wide text-muted-foreground uppercase">
+                Fixed code · Live state
+              </p>
+              <p className="caption text-muted-foreground">
+                The deployed wiring stays identical while stall and Alice balances update.
+              </p>
+            </div>
+            <PlaybackControls
+              phase={playback.phase}
+              reduced={reduced}
+              onToggle={playback.toggle}
+              onReplay={playback.replay}
+              mobileLabels
+            />
+          </div>
+
+          <p className="text-body text-muted-foreground">
+            {reduced
+              ? "The rule is the same. The stored balances moved."
+              : playback.phase === "idle"
+                ? "Stall and Alice balances before the trade. Press Play to run Alice’s honey trade."
+                : step.detail}
+          </p>
+        </div>
+
         <div className="grid gap-2.5 sm:gap-4 @[48rem]/state:grid-cols-[auto_minmax(0,1fr)]">
           <div>
             <p className="flex items-center gap-1.5 caption font-medium tracking-wide text-muted-foreground uppercase">
-              <CodeIcon className="size-3.5" aria-hidden />
-              Code
+              <FileCodeIcon className="size-3.5" aria-hidden />
+              Deployed code (wiring)
             </p>
             <pre className={cn(SC_MONO, "mt-1.5 sm:mt-2")}>
               <code>{STATE_CODE.join("\n")}</code>
             </pre>
             <p className="mt-1.5 caption text-muted-foreground sm:mt-2">
-              Unchanged by the call
+              Never rewritten by a trade
             </p>
           </div>
 
           <div className="grid gap-2 sm:gap-3 @[28rem]/state:grid-cols-2">
-            <BalanceSheet title="Before" live reduced={reduced} />
-            <BalanceSheet title="After" revealed={revealed} live={revealed} reduced={reduced} />
+            <BalanceSheet title="State before" live reduced={reduced} />
+            <BalanceSheet title="State after" revealed={revealed} live={revealed} reduced={reduced} />
           </div>
         </div>
 
         <Exchange active={exchanging} done={revealed} />
-
-        <p className="min-h-6 text-body text-muted-foreground">
-          {reduced
-            ? "The rule is the same. The stored balances moved."
-            : playback.phase === "idle"
-              ? "The pool and Alice start here. Play runs a valid swap."
-              : step.detail}
-        </p>
-
-        <PlaybackControls
-          phase={playback.phase}
-          reduced={reduced}
-          onToggle={playback.toggle}
-          onReplay={playback.replay}
-        />
       </ScPanel>
       <p role="status" aria-live="polite" className="sr-only">
         {stateStatus(playback.phase, playback.step, reduced)}
@@ -109,8 +122,8 @@ function Exchange({ active, done }: { active: boolean; done: boolean }) {
         <AnimatePresence>
           {active ? (
             <>
-              <Chip key="eth" label="0.1 ETH" row="top" from="left" />
-              <Chip key="usdc" label="220 USDC" row="bottom" from="right" />
+              <Chip key="jars" label="2 jars" row="top" from="left" />
+              <Chip key="cash" label="$12" row="bottom" from="right" />
             </>
           ) : null}
         </AnimatePresence>
@@ -118,10 +131,10 @@ function Exchange({ active, done }: { active: boolean; done: boolean }) {
 
       <div className="flex items-center gap-2">
         <span className="hidden caption font-medium text-foreground @[28rem]/state:inline">
-          Pool
+          Honey stall
         </span>
         <span className="flex size-9 items-center justify-center rounded-full bg-accent text-brand-text">
-          <LandmarkIcon className="size-icon" />
+          <BotIcon className="size-icon" aria-hidden />
         </span>
       </div>
     </div>
@@ -172,7 +185,7 @@ function BalanceSheet({
   live: boolean;
   reduced: boolean;
 }) {
-  const after = title === "After";
+  const after = title.toLowerCase().includes("after");
   return (
     <div
       className={cn(
@@ -187,10 +200,10 @@ function BalanceSheet({
         {STATE_ROWS.map((row, index) => (
           <div key={row.id} className="flex items-baseline justify-between gap-3">
             <dt className="flex items-center gap-1.5 caption text-muted-foreground">
-              {row.id.startsWith("pool") ? (
-                <LandmarkIcon className="size-3.5 shrink-0" aria-hidden />
+              {row.id.startsWith("stall") ? (
+                <VaultIcon className="size-3.5 shrink-0" aria-hidden />
               ) : (
-                <UserIcon className="size-3.5 shrink-0" aria-hidden />
+                <WalletIcon className="size-3.5 shrink-0" aria-hidden />
               )}
               {row.label}
             </dt>

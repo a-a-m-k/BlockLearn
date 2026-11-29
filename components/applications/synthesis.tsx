@@ -26,46 +26,46 @@ const STAGES: {
   {
     id: "ledger",
     chapter: "Chapter 1",
-    title: "Participants and a shared ledger",
+    title: "Shared copies, no lone pen",
     detail:
-      "Each participant keeps a copy. The history is shared because those copies can be compared.",
-    connects: "Every later piece writes into these copies.",
+      "Instead of trusting Bob’s solo notebook, every participant keeps a copy so nobody can quietly pad old numbers alone.",
+    connects: "Gives everyone a copy to compare—where every later piece writes.",
     icon: BookOpenIcon,
   },
   {
     id: "blocks",
     chapter: "Chapter 2",
-    title: "Blocks and cryptography",
+    title: "Hash-linked pages",
     detail:
-      "Accepted records are grouped into a block. A hash links that block to the earlier one, so an edit changes the fingerprint.",
-    connects: "The link is how a copy shows that its history still matches.",
+      "Records are sealed onto numbered blocks, and each header stores the previous block’s hash so a single altered digit scrambles the fingerprint.",
+    connects: "Makes tampering jump right out—without yet picking the winner.",
     icon: BlocksIcon,
   },
   {
     id: "agreement",
     chapter: "Chapter 3",
-    title: "Trust, agreement, and governance",
+    title: "Consensus & the rulebook",
     detail:
-      "A proposal becomes shared history when the participants’ rule accepts it. Governance decides who may take part.",
-    connects: "The hash shows a difference. Agreement decides which history the copies keep.",
+      "Validators check proposals and settle on one history under a shared protocol, while governance decides who may join or change the rules.",
+    connects: "Turns separate copies into one agreed chain, even during forks.",
     icon: UsersIcon,
   },
   {
     id: "transactions",
     chapter: "Chapter 4",
-    title: "Transactions",
+    title: "Signed requests",
     detail:
-      "A transaction is a signed request to change the ledger. The copies check the signature and the rules before a block can hold it.",
-    connects: "This is how a participant asks for a new line.",
+      "Wallets hold private keys that stamp a digital signature onto each request, proving who asked before nodes pack it into a block.",
+    connects: "Stops forged napkins and duplicate spend attempts at the door.",
     icon: ArrowLeftRightIcon,
   },
   {
     id: "contracts",
     chapter: "Chapter 5",
-    title: "Smart contracts",
+    title: "Code on the ledger",
     detail:
-      "A smart contract is code stored on the ledger. A transaction can ask that code to run, and every honest copy runs the same rule.",
-    connects: "The request can name a program. The program updates state when its conditions pass.",
+      "A transaction can call a program deployed on the chain, and every honest node runs the exact same if-then rules—bugs, oracles, and all.",
+    connects: "Lets strangers or rivals automate rules without a middleman.",
     icon: FileCodeIcon,
   },
 ];
@@ -88,9 +88,9 @@ export function CourseSynthesis() {
   }
 
   return (
-    <DiagramFrame label="How the earlier chapters form one system" className="@container/synth">
+    <DiagramFrame label="Five chapters, one connected machine" className="@container/synth">
       <p className="text-pretty text-foreground">
-        A change moves through a request, a possible rule, an agreement, and a linked block. Then every copy holds it.
+        Follow one update from a signed request, through optional contract code and consensus, into a hash-linked block on every copy.
       </p>
       <fieldset className="m-0 min-w-0 border-0 p-0">
         <legend className="sr-only">Parts of the system</legend>

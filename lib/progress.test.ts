@@ -50,7 +50,9 @@ describe("progress helpers", () => {
     expect(getProgressPercent(-3)).toBe(0);
     expect(getProgressPercent(1)).toBeCloseTo((1 / total) * 100);
 
-    expect(formatCompletedQuestions(3, 10)).toBe("3 of 10 questions complete");
+    expect(formatCompletedQuestions(3, 10)).toBe(
+      "3 of 10 quiz questions complete",
+    );
   });
 });
 
@@ -118,6 +120,7 @@ describe("progress storage", () => {
       "what-is-blockchain:0",
       "what-is-blockchain:1",
       "what-is-blockchain:2",
+      "what-is-blockchain:3",
     ]);
   });
 

@@ -81,6 +81,27 @@ const quizzesByChapterSlug: Record<ChapterSlug, ChapterQuiz> = {
         explanation:
           "The difference is who may participate. Bitcoin is public: anyone may join and read. The friends’ shared notebooks are private: only they were invited. That is different from Bob keeping the only notebook.",
       },
+      {
+        question:
+          "The four friends keep private copies and accept new lines together. Is their ledger a blockchain?",
+        options: [
+          {
+            id: "a",
+            text: "No. Only public networks like Bitcoin count as blockchains.",
+          },
+          {
+            id: "b",
+            text: "Yes. Shared copies with a shared acceptance rule can be a blockchain even when membership is private.",
+          },
+          {
+            id: "c",
+            text: "No. A blockchain requires one company to approve every new line.",
+          },
+        ],
+        correctOptionId: "b",
+        explanation:
+          "A blockchain here is a shared ledger with a rule for which update counts. Private membership answers who may join. It is not the same as Bob keeping the only notebook, and it is not limited to public networks.",
+      },
     ],
   },
   "blocks-and-hashes": {
@@ -208,6 +229,69 @@ const quizzesByChapterSlug: Record<ChapterSlug, ChapterQuiz> = {
         explanation:
           "Consensus runs inside the rules the network already has: who may propose, how a proposal is checked, and which history is kept. Governance is the process for membership and for changing those rules. Proof of Work is one consensus design, not a name for governance. Checking one block is a consensus step, not the whole of governance.",
       },
+      {
+        question:
+          "In Proof of Work, a miner finds a valid answer first. What has that answer earned them?",
+        options: [
+          {
+            id: "a",
+            text: "The right to propose a block. Other nodes still check it, and it is not yet shared history.",
+          },
+          {
+            id: "b",
+            text: "Automatic acceptance of their block on every honest node, with no further check.",
+          },
+          {
+            id: "c",
+            text: "A vote from every participant, counted one ballot each.",
+          },
+        ],
+        correctOptionId: "a",
+        explanation:
+          "Finding the answer is a right to propose. Other nodes still recompute and check the block. Acceptance into shared history is a later step under the protocol’s fork-choice and validation rules.",
+      },
+      {
+        question:
+          "Two valid next blocks appear: History A pays Emma, History B pays Alice, both from the same $15. What does the protocol do?",
+        options: [
+          {
+            id: "a",
+            text: "Keep both payments, because each block was proposed under the rules.",
+          },
+          {
+            id: "b",
+            text: "Apply a fork-choice rule fixed in advance, extend one branch, and leave the other behind.",
+          },
+          {
+            id: "c",
+            text: "Ask Bob which payment he meant, then rewrite both histories to match.",
+          },
+        ],
+        correctOptionId: "b",
+        explanation:
+          "Both payments cannot stay: that would spend the same money twice. A fork-choice rule names one branch to extend. The other stops. Who saw which history first is not the comparison.",
+      },
+      {
+        question:
+          "How do confirmations differ from finality?",
+        options: [
+          {
+            id: "a",
+            text: "Confirmations are later blocks on the chosen branch; they make a rewrite harder but not absolutely proven. Finality is a stronger claim some protocols make after enough commitment.",
+          },
+          {
+            id: "b",
+            text: "Confirmations and finality are the same word for the moment a miner finds a nonce.",
+          },
+          {
+            id: "c",
+            text: "Finality means the sender signed. Confirmations mean the wallet showed a balance.",
+          },
+        ],
+        correctOptionId: "a",
+        explanation:
+          "Each confirmation is another block built on the branch the fork-choice rule already chose. On networks like Bitcoin that safety stays probabilistic. Finality is a separate, stronger claim—only some protocols offer it—after enough stake or quorum has committed.",
+      },
     ],
   },
   transactions: {
@@ -230,7 +314,7 @@ const quizzesByChapterSlug: Record<ChapterSlug, ChapterQuiz> = {
         ],
         correctOptionId: "b",
         explanation:
-          "Alice’s $22 is one kind of transaction. The same request can move a shipment, update a record, or ask a program to run. The copies check it, and an accepted block is what records the change.",
+          "Alice’s $22 is one kind of transaction. The same request can move a Millennium Falcon Lego, update a record, or ask a program to run. The copies check it, and an accepted block is what records the change.",
       },
       {
         question: "What does a wallet in this chapter actually manage?",
@@ -274,7 +358,7 @@ const quizzesByChapterSlug: Record<ChapterSlug, ChapterQuiz> = {
       },
       {
         question:
-          "A manufacturer signs a custody transfer and broadcasts it. Is the shipment’s custody updated for the network?",
+          "A warehouse signs a request to hand a Millennium Falcon Lego to a store and broadcasts it. Is its holder updated for the network?",
         options: [
           {
             id: "a",
@@ -286,7 +370,7 @@ const quizzesByChapterSlug: Record<ChapterSlug, ChapterQuiz> = {
           },
           {
             id: "c",
-            text: "Yes, but only on the manufacturer’s own node.",
+            text: "Yes, but only on the warehouse’s own node.",
           },
         ],
         correctOptionId: "b",
@@ -315,11 +399,11 @@ const quizzesByChapterSlug: Record<ChapterSlug, ChapterQuiz> = {
       },
       {
         question:
-          "Alice has $42 and signs two $22 payments that would spend the same funds. A second pair of requests both try to take custody of shipment #SH-2048. What can the network accept?",
+          "Alice has $42 and signs two $22 payments that would spend the same funds. A second pair of requests both try to claim the same Millennium Falcon Lego. What can the network accept?",
         options: [
           {
             id: "a",
-            text: "Both payments, and both custody transfers, because each signature verifies.",
+            text: "Both payments, and both Millennium Falcon Lego transfers, because each signature verifies.",
           },
           {
             id: "b",
@@ -332,7 +416,7 @@ const quizzesByChapterSlug: Record<ChapterSlug, ChapterQuiz> = {
         ],
         correctOptionId: "b",
         explanation:
-          "A valid signature does not make a conflicting update acceptable. Two spends can overlap the same balance, and two transfers can claim the same asset. The state rules keep one consistent result.",
+          "A valid signature does not make a conflicting update acceptable. Two spends can overlap the same balance, and two transfers can claim the same Millennium Falcon Lego. The state rules keep one consistent result.",
       },
     ],
   },
@@ -532,7 +616,7 @@ const quizzesByChapterSlug: Record<ChapterSlug, ChapterQuiz> = {
       },
       {
         question:
-          "Northline tracks stock inside its own warehouse. Only Northline’s staff update the counts. Which choice fits?",
+          "Häagen-Dazs tracks stock inside its own warehouse. Only Häagen-Dazs’s staff update the counts. Which choice fits?",
         options: [
           {
             id: "a",
@@ -540,11 +624,11 @@ const quizzesByChapterSlug: Record<ChapterSlug, ChapterQuiz> = {
           },
           {
             id: "b",
-            text: "A conventional database Northline controls, because one trusted operator already exists and the updates need to stay simple.",
+            text: "A conventional database Häagen-Dazs controls, because one trusted operator already exists and the updates need to stay simple.",
           },
           {
             id: "c",
-            text: "Copies run by Northline’s competitors, so the warehouse count cannot be changed.",
+            text: "Copies run by Häagen-Dazs’s competitors, so the warehouse count cannot be changed.",
           },
         ],
         correctOptionId: "b",

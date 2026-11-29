@@ -98,7 +98,7 @@ export function PowRaceVisual({
         <CompareResultCard
           result={result}
           accent={accent}
-          pending={!done && !solved}
+          pending={playing && !done && !solved}
           winnerName={winnerName}
         />
       }
@@ -295,7 +295,7 @@ function IdleOutcomeMark() {
   return (
     <span
       aria-hidden
-      className="inline-flex max-w-full min-w-0 items-center justify-center gap-1.5 text-pow/45 @max-[20rem]/stage:gap-1"
+      className="inline-flex max-w-full min-w-0 items-center justify-center gap-1.5 text-muted-foreground @max-[20rem]/stage:gap-1"
     >
       <FingerprintIcon className="size-3.5 shrink-0 @max-[20rem]/stage:size-3" strokeWidth={1.5} aria-hidden />
       <span className={cn(ICON_LABEL, "font-mono tracking-[0.3em]")} aria-hidden>
@@ -419,7 +419,7 @@ function MinerColumn({
           className="h-6 font-mono tabular-nums @max-[20rem]/stage:h-4 @max-[20rem]/stage:text-[0.6875rem]"
           showFirst={!solved && nonce == null}
           first={
-            <span className="tracking-[0.2em] whitespace-nowrap text-muted-foreground/70 @max-[20rem]/stage:tracking-normal">
+            <span className="tracking-[0.2em] whitespace-nowrap text-muted-foreground @max-[20rem]/stage:tracking-normal">
               {MINER_NONCE_PLACEHOLDER}
             </span>
           }
@@ -482,7 +482,7 @@ function MinerHashBadge({
         <FingerprintIcon
           className={cn(
             "size-3 shrink-0 transition-colors duration-200 @max-[20rem]/stage:size-2.5",
-            idle ? "text-pow/70" : "text-current",
+            idle ? "text-muted-foreground" : "text-current",
           )}
           strokeWidth={1.75}
           aria-hidden

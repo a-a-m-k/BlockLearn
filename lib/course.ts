@@ -26,8 +26,8 @@ const chapterDefinitions = [
     title: "What is Blockchain?",
     slug: "what-is-blockchain",
     description:
-      "Four friends need one list of debts. One notebook puts that list in one person’s hands. Shared copies are the start of a blockchain.",
-    readMinutes: 7,
+      "Four friends split trip expenses, and Bob volunteers to keep the only notebook. What happens when the person holding the pen quietly pads the numbers?",
+    readMinutes: 10,
     icon: BookOpenIcon,
     image: {
       src: "/images/chapter-blockchain.svg",
@@ -40,8 +40,8 @@ const chapterDefinitions = [
     title: "Blocks & Cryptography",
     slug: "blocks-and-hashes",
     description:
-      "Four payments become one block. A hash turns that block into a fingerprint, and linking fingerprints makes an edit show up.",
-    readMinutes: 11,
+      "Months after the trip, the friends’ notebooks fill with dozens of pages of payments. How do they lock old pages together so a single altered digit jumps right out?",
+    readMinutes: 13,
     icon: BlocksIcon,
     image: {
       src: "/images/chapter-hashes.svg",
@@ -54,8 +54,8 @@ const chapterDefinitions = [
     title: "Trust, Agreement & Governance",
     slug: "consensus",
     description:
-      "Four copies can still disagree about the next block. This chapter is the rule they follow to keep one history, and who gets to change that rule.",
-    readMinutes: 16,
+      "Bob’s doctored chain got caught—now what happens when two versions of the next page show up at once, or Alex falls asleep with his phone on silent?",
+    readMinutes: 20,
     icon: UsersIcon,
     image: {
       src: "/images/chapter-consensus.svg",
@@ -68,8 +68,8 @@ const chapterDefinitions = [
     title: "Transactions",
     slug: "transactions",
     description:
-      "Alice pays Bob $22 has to be asked for. This chapter is how she signs that request, and how the copies check it before a block can hold it.",
-    readMinutes: 13,
+      "Anyone can scribble “Alice pays Bob $22” on a napkin—especially Bob. How does Alice prove she actually asked for a change, and what happens between tapping Confirm and landing in a block?",
+    readMinutes: 16,
     icon: ArrowLeftRightIcon,
     image: {
       src: "/images/chapter-transactions.svg",
@@ -83,8 +83,8 @@ const chapterDefinitions = [
     title: "Smart Contracts",
     slug: "smart-contracts",
     description:
-      "Alice won’t trust a stranger to pay her back. What if a program on the chain does the swap?",
-    readMinutes: 12,
+      "Alice wants to trade with a stranger, and Bob eagerly volunteers to hold both halves as the “trusted” middleman. What if a vending-machine program on the chain runs the swap instead?",
+    readMinutes: 17,
     icon: FileCodeIcon,
     image: {
       src: "/images/chapter-smart-contracts.svg",
@@ -97,8 +97,8 @@ const chapterDefinitions = [
     title: "Beyond Blockchain: Applications & Trade-offs",
     slug: "beyond-blockchain",
     description:
-      "Three shipping companies need one history of a crate. One warehouse does not. This chapter is how to tell when a shared ledger is worth its cost.",
-    readMinutes: 8,
+      "Fresh off learning smart contracts, Bob pitches putting the apartment’s leftover pizza count on a global blockchain. When does a shared ledger actually beat a plain database—and when is it absurd overkill?",
+    readMinutes: 11,
     icon: ScaleIcon,
     image: {
       src: "/images/chapter-beyond.svg",

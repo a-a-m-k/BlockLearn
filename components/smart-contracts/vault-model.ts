@@ -2,22 +2,22 @@ export type VaultState = "locked" | "denied" | "ready" | "unlocked";
 
 type VaultTone = "muted" | "danger" | "brand" | "plain";
 
-const MESSAGES: Record<VaultState, { tone: VaultTone; text: string }> = {
+export const VAULT_MESSAGES: Record<VaultState, { tone: VaultTone; text: string }> = {
   locked: {
     tone: "muted",
-    text: "10 ETH are locked. The unlock timer has not finished.",
+    text: "10 ETH sit inside the time-lock vault—9 days left on the timer.",
   },
   denied: {
     tone: "danger",
-    text: "Condition not met. Withdrawal rejected—the coins stay locked.",
+    text: "Day 1 of 10: Withdrawal rejected—even Bob can’t pry the vault open early.",
   },
   ready: {
     tone: "brand",
-    text: "10 days have passed. Nothing moved — the contract is waiting for a withdraw transaction.",
+    text: "10 days have passed. Still 10 ETH inside—contracts stay asleep until someone calls withdraw.",
   },
   unlocked: {
     tone: "plain",
-    text: "Condition met. ETH returned to Alice—the contract updated the shared balances.",
+    text: "Timer cleared! 10 ETH returned to Alice and recorded across every node.",
   },
 };
 
@@ -45,6 +45,6 @@ export function vaultView(state: VaultState) {
     unlocked,
     ready,
     eth: unlocked ? "0" : "10",
-    message: MESSAGES[state],
+    message: VAULT_MESSAGES[state],
   };
 }

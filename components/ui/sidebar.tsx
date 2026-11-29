@@ -181,7 +181,7 @@ function Sidebar({
           className="inset-y-0 h-full w-(--sidebar-width) bg-sidebar p-0 text-sidebar-foreground"
           style={
             {
-              "--sidebar-width": SIDEBAR_WIDTH_MOBILE,
+              "--sidebar-width": "var(--sidebar-width-mobile, 20rem)",
             } as React.CSSProperties
           }
           side={side}

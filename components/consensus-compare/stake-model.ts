@@ -85,6 +85,11 @@ export function coinCount(stake: number, maxStake: number) {
   return Math.round((stake / maxStake) * 5);
 }
 
-export function stakeLabel(idle: boolean) {
-  return idle ? "Ready" : "Stake";
+export function stakeAmountLabel(stake: number) {
+  return `${stake} ETH`;
+}
+
+/** Idle wait copy under each validator; locked demos keep a short Ready mark. */
+export function stakeStatusLabel(idle: boolean) {
+  return idle ? "Waiting for draw…" : "Ready";
 }

@@ -3,6 +3,9 @@ import { expect, test } from "@playwright/test";
 
 import { chapters } from "../lib/course";
 
+/* Skip enter/exit opacity so axe does not score mid-animation composites. */
+test.use({ reducedMotion: "reduce" });
+
 const routes = ["/", ...chapters.map((c) => `/chapters/${c.slug}`)];
 
 for (const route of routes) {

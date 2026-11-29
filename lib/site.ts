@@ -5,10 +5,12 @@ import type { ChapterSlug } from "@/lib/course";
 const fallbackUrl = "http://localhost:3000";
 
 export const siteConfig = {
-  name: "Chainlab",
-  title: "Chainlab",
+  name: "Understanding Distributed Systems",
+  /** Compact label for chrome such as the sidebar brand. */
+  shortName: "Distributed Systems",
+  title: "Understanding Distributed Systems",
   description:
-    "Change the diagrams in a short course on shared ledgers, hashes, consensus, transactions, and smart contracts.",
+    "A short interactive course on shared ledgers, hashes, consensus, transactions, and smart contracts — change the diagrams, take the quizzes.",
   url: (process.env.NEXT_PUBLIC_SITE_URL ?? fallbackUrl).replace(/\/$/, ""),
   locale: "en_US",
 } as const;
@@ -26,5 +28,5 @@ export const siteOgImage = {
   url: "/images/readme-hash-chain.png",
   width: 1280,
   height: 720,
-  alt: "Chainlab",
+  alt: "Interactive course diagram: transactions linked into a hash chain",
 } as const;

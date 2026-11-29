@@ -2,16 +2,23 @@
 
 import { useEffect, useId, useState } from "react";
 import {
+  ArrowLeftRightIcon,
   CheckIcon,
-  DatabaseIcon,
-  GitBranchIcon,
+  CoinsIcon,
   MinusIcon,
+  ScaleIcon,
   XIcon,
-  ZapIcon,
   type LucideIcon,
 } from "lucide-react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 
+import { faceFor } from "@/components/ledger/characters";
+import { PersonAvatar } from "@/components/ledger/person-avatar";
+import {
+  FACE_CHROME_CLASS,
+  FACE_INSET_CLASS,
+  LedgerPersonFace,
+} from "@/components/ledger/person-face";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
@@ -32,9 +39,9 @@ import {
 import { SC_MONO, ScPanel } from "./shell";
 
 const ROWS = [
-  { id: "condition", label: "Condition", icon: GitBranchIcon },
-  { id: "action", label: "Action", icon: ZapIcon },
-  { id: "state", label: "State", icon: DatabaseIcon },
+  { id: "condition", label: "Condition check", icon: ScaleIcon },
+  { id: "action", label: "Contract action", icon: ArrowLeftRightIcon },
+  { id: "state", label: "Ledger balances", icon: CoinsIcon },
 ] as const;
 
 export function SmartContractIfThen() {
@@ -87,8 +94,28 @@ export function SmartContractIfThen() {
   }
 
   return (
-    <figure aria-label="If-this-then-that swap contract demo">
+    <figure aria-label="If-this-then-that pretzel machine demo">
       <ScPanel>
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border/70 pb-2 sm:pb-2.5">
+          <p className="caption font-medium tracking-wide text-muted-foreground uppercase">
+            Pretzel machine check
+          </p>
+          <div className="flex flex-wrap items-center gap-2">
+            <p className="caption text-muted-foreground">
+              {incoming.actor} inserts {incoming.paid}
+            </p>
+            <Button
+              type="button"
+              variant="cta"
+              size="sm"
+              disabled={phase === "running"}
+              onClick={handleSend}
+            >
+              {phase === "done" ? "Replay" : "Buy pretzel"}
+            </Button>
+          </div>
+        </div>
+
         <div className="grid gap-2.5 sm:gap-4 md:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] md:items-start">
           <div>
             <p className="caption font-medium tracking-wide text-muted-foreground uppercase">
@@ -136,29 +163,23 @@ export function SmartContractIfThen() {
           </ol>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2">
-          <Button
-            type="button"
-            variant="cta"
-            size="sm"
-            disabled={phase === "running"}
-            onClick={handleSend}
-          >
-            {phase === "done" ? "Replay" : "Confirm swap"}
-          </Button>
-          <p className="caption text-muted-foreground">ethIn = {incoming.eth} ETH</p>
-        </div>
-
         <AnimatePresence>
           {phase === "done" ? (
             <motion.div
               key={amount}
-              className="flex items-start gap-3 border-t border-muted-foreground/40 pt-4"
+              className="flex items-center gap-3 border-t border-muted-foreground/40 pt-4"
               initial={reduced ? false : { opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0 }}
               transition={{ duration: reduced ? 0 : 0.3, ease: [0.22, 1, 0.36, 1] }}
             >
+              <PersonAvatar
+                name={incoming.actor}
+                variant={faceFor(incoming.actor)}
+                mood={result.passes ? "happy" : "disappointed"}
+                showName={false}
+                className="size-9 shrink-0"
+              />
               <motion.span
                 className={cn(
                   "flex size-8 shrink-0 items-center justify-center rounded-full",
@@ -176,11 +197,12 @@ export function SmartContractIfThen() {
                   <XIcon className="size-icon" strokeWidth={2.5} aria-hidden />
                 )}
               </motion.span>
-              <div className="flex flex-col gap-1">
+              <div className="flex min-w-0 flex-col gap-0.5">
                 <p className="text-body font-medium text-foreground">{result.headline}</p>
-                {result.passes ? null : (
-                  <p className="caption text-muted-foreground">{result.fee}</p>
-                )}
+                <p className="caption text-muted-foreground">
+                  {result.detail}
+                  {result.passes ? "" : ` ${result.fee}`}
+                </p>
               </div>
             </motion.div>
           ) : null}
@@ -306,7 +328,7 @@ function AmountPicker({
   return (
     <div className="mt-2 sm:mt-3">
       <p id={labelId} className="caption font-medium text-foreground">
-        Incoming amount
+        Who steps up to the machine?
       </p>
       <div
         role="radiogroup"
@@ -324,13 +346,22 @@ function AmountPicker({
               disabled={disabled}
               onClick={() => onChange(item.id)}
               className={cn(
-                "min-h-10 rounded-full border px-3 caption font-medium outline-none focus-visible:ring-3 focus-visible:ring-ring/50 disabled:opacity-45 sm:px-3.5",
+                "inline-flex min-h-10 items-center gap-2 rounded-full border px-2.5 py-1 caption font-medium outline-none focus-visible:ring-3 focus-visible:ring-ring/50 disabled:opacity-45 sm:px-3",
                 selected
                   ? "border-transparent bg-accent text-brand-text"
                   : "border-border bg-card text-foreground hover:border-brand/40",
               )}
             >
-              {item.eth} ETH
+              <span className={cn(FACE_CHROME_CLASS, "size-6")} aria-hidden>
+                <LedgerPersonFace
+                  variant={faceFor(item.actor)}
+                  mood={item.passes ? "neutral" : "happy"}
+                  className={FACE_INSET_CLASS}
+                />
+              </span>
+              <span>
+                {item.actor} · {item.paid}
+              </span>
             </button>
           );
         })}

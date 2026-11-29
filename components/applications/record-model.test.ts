@@ -27,8 +27,8 @@ describe("shared shipment record", () => {
   });
 
   it("names who verifies and who cannot accept the line alone", () => {
-    expect(copyNote("verify", "harbor")).toMatch(/Harbor/);
-    expect(copyNote("verify", "portside")).toMatch(/Portside/);
+    expect(copyNote("verify", "harbor")).toMatch(/FedEx/);
+    expect(copyNote("verify", "portside")).toMatch(/Marriott/);
     expect(stepAnnouncement("accept")).toMatch(/could not make it official alone/);
     expect(RECORD_STEPS.map((step) => step.id)).toEqual([
       "shared",
