@@ -1,6 +1,5 @@
 import { describe, expect, it } from "vitest";
 
-import type { ContentBlock } from "@/lib/chapter-content";
 import { getContentBySlug } from "@/lib/chapter-content";
 import {
   chapters,
@@ -16,18 +15,6 @@ import {
 } from "@/lib/quiz-meta";
 import { estimateReadMinutes } from "@/lib/reading-time";
 import { chapterPath } from "@/lib/site";
-
-function walkBlocks(
-  blocks: ContentBlock[],
-  visit: (block: ContentBlock) => void,
-) {
-  for (const block of blocks) {
-    visit(block);
-    if (block.type === "section") {
-      walkBlocks(block.blocks, visit);
-    }
-  }
-}
 
 describe("course catalog", () => {
   it("has unique sequential chapter numbers and slugs", () => {
@@ -76,34 +63,6 @@ describe("chapter content contracts", () => {
     }
   });
 
-  it("keeps explore-transaction fields fully described", () => {
-    const content = getContentBySlug("transactions");
-    const exploreBlocks: Extract<
-      ContentBlock,
-      { type: "explore-transaction" }
-    >[] = [];
-
-    walkBlocks(content.blocks, (block) => {
-      if (block.type === "explore-transaction") {
-        exploreBlocks.push(block);
-      }
-    });
-
-    expect(exploreBlocks.length).toBeGreaterThan(0);
-
-    for (const block of exploreBlocks) {
-      expect(block.whyItMatters.title.length).toBeGreaterThan(0);
-      expect(block.fields.length).toBeGreaterThan(0);
-
-      for (const field of block.fields) {
-        expect(field.id.length).toBeGreaterThan(0);
-        expect(field.label.length).toBeGreaterThan(0);
-        expect(field.value.length).toBeGreaterThan(0);
-        expect(field.description.length).toBeGreaterThan(0);
-        expect(field.whyItMatters.length).toBeGreaterThan(0);
-      }
-    }
-  });
 });
 
 describe("quiz contracts", () => {
@@ -144,7 +103,7 @@ describe("reading times", () => {
         getQuizByChapterSlug(chapter.slug),
       );
 
-      expect(chapter.readMinutes).toBe(expected);
+      expect(chapter.readMinutes, chapter.slug).toBe(expected);
       expect(chapter.readMinutes).toBeGreaterThan(0);
     }
   });

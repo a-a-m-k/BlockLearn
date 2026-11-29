@@ -2,15 +2,15 @@
 
 import { useState } from "react";
 import {
+  BookOpenIcon,
   BoxIcon,
-  Building2Icon,
   ChevronLeftIcon,
   ChevronRightIcon,
   EyeIcon,
-  FactoryIcon,
   LandmarkIcon,
   LockIcon,
   ShieldIcon,
+  UserRoundXIcon,
   UsersIcon,
   type LucideIcon,
 } from "lucide-react";
@@ -74,18 +74,26 @@ const TYPES = [
   },
 ] as const;
 
+const SCENE_CLASS = "relative h-48 w-full overflow-clip";
+
 export function NetworkTypes() {
   const [active, setActive] = useState(0);
-  const item = TYPES[active] ?? TYPES[0];
   const last = TYPES.length - 1;
 
   return (
-    <DiagramFrame label="Public, private, and consortium blockchains">
-      <div className="flex flex-col gap-4 lg:hidden">
-        <TypeCard
-          item={item}
-          sceneClassName="relative mx-auto aspect-square w-full max-w-md overflow-hidden"
-        />
+    <DiagramFrame label="Public, private, and consortium blockchains" className="@container/types">
+      <div className="flex flex-col gap-4 @[40rem]/types:hidden">
+        <div className="grid">
+          {TYPES.map((type, index) => (
+            <div
+              key={type.id}
+              className={cn("col-start-1 row-start-1", index !== active && "invisible")}
+              aria-hidden={index !== active}
+            >
+              <TypeCard item={type} sceneClassName={SCENE_CLASS} />
+            </div>
+          ))}
+        </div>
         <div className="flex items-center justify-around">
           <button
             type="button"
@@ -113,13 +121,9 @@ export function NetworkTypes() {
           </button>
         </div>
       </div>
-      <div className="hidden items-stretch gap-3 lg:grid lg:grid-cols-3">
+      <div className="hidden items-stretch gap-3 @[40rem]/types:grid @[40rem]/types:grid-cols-3">
         {TYPES.map((type) => (
-          <TypeCard
-            key={type.id}
-            item={type}
-            sceneClassName="relative h-44 overflow-hidden"
-          />
+          <TypeCard key={type.id} item={type} sceneClassName={SCENE_CLASS} />
         ))}
       </div>
     </DiagramFrame>
@@ -189,7 +193,11 @@ function Face({ name, size = "size-10" }: { name: string; size?: string }) {
 function PublicScene() {
   return (
     <>
-      <svg className="pointer-events-none absolute inset-6 text-brand/40" viewBox="0 0 100 100">
+      <svg
+        className="pointer-events-none absolute top-6 left-1/2 h-[calc(100%-3rem)] w-[calc(100%-3rem)] -translate-x-1/2 text-brand/40"
+        viewBox="0 0 100 100"
+        preserveAspectRatio="xMidYMid meet"
+      >
         <circle cx="50" cy="50" r="34" fill="none" stroke="currentColor" strokeDasharray="3 3" />
       </svg>
       <div className="relative grid h-full grid-cols-3 grid-rows-3 place-items-center">
@@ -209,21 +217,23 @@ function PublicScene() {
 
 function PrivateScene() {
   return (
-    <div className="flex h-full flex-col items-center justify-between py-1">
-      <div className="relative flex h-14 w-full items-end justify-center">
-        <svg className="h-14 text-brand/30" viewBox="0 0 140 56" aria-hidden>
-          <path d="M8 56V24h22v32M38 56V12h36v44M82 56V28h28v28" fill="currentColor" />
-          <path d="M50 12V2h12v10" className="text-brand" fill="currentColor" />
-        </svg>
-        <span className="absolute top-0 right-6 flex size-6 items-center justify-center rounded-md bg-brand text-brand-foreground">
-          <LockIcon className="size-3" />
-        </span>
+    <div className="flex h-full flex-col items-center justify-between gap-2 py-1">
+      <div className="grid w-full grid-cols-2 gap-1.5 rounded-xl border border-brand/35 bg-surface p-2">
+        {(["Alice", "Bob", "Emma", "Alex"] as const).map((name) => (
+          <MemberWithNotebook key={name} name={name} />
+        ))}
       </div>
-      <Face name="Bob" size="size-11" />
-      <div className="flex w-full justify-around rounded-lg border border-brand/30 bg-surface px-2 py-1.5">
-        <Face name="Alice" size="size-8" />
-        <Face name="Emma" size="size-8" />
-        <Face name="Alex" size="size-8" />
+      <div className="flex w-full items-center gap-2 rounded-lg border border-dashed border-border bg-background px-2 py-1.5">
+        <span className="relative flex size-8 shrink-0 items-center justify-center rounded-full bg-muted text-muted-foreground">
+          <UserRoundXIcon className="size-4" aria-hidden />
+          <span className="absolute -top-0.5 -right-0.5 flex size-3.5 items-center justify-center rounded-full bg-brand text-brand-foreground">
+            <LockIcon className="size-2" aria-hidden />
+          </span>
+        </span>
+        <p className="min-w-0 caption leading-snug text-muted-foreground">
+          <span className="font-semibold text-foreground">Outsider</span>
+          <span className="block">No invite — cannot join</span>
+        </p>
       </div>
     </div>
   );
@@ -231,16 +241,61 @@ function PrivateScene() {
 
 function ConsortiumScene() {
   return (
-    <div className="relative flex h-full flex-col items-center justify-between py-1">
-      <svg className="pointer-events-none absolute inset-4 text-brand/40" viewBox="0 0 100 100">
-        <circle cx="50" cy="54" r="40" fill="none" stroke="currentColor" strokeDasharray="3 3" />
-      </svg>
-      <OrgMark icon={LandmarkIcon} />
-      <Cube />
-      <div className="flex w-full justify-between px-2">
-        <OrgMark icon={Building2Icon} />
-        <OrgMark icon={FactoryIcon} />
+    <div className="relative flex h-full flex-col items-stretch justify-between gap-1.5 py-0.5">
+      <div className="grid grid-cols-3 gap-1.5">
+        {CONSORTIUM_BANKS.map((bank) => (
+          <BankChip key={bank.id} label={bank.label} />
+        ))}
       </div>
+      <svg
+        className="pointer-events-none h-3 w-full shrink-0 text-brand/45"
+        viewBox="0 0 120 12"
+        preserveAspectRatio="none"
+        aria-hidden
+      >
+        <path d="M20 0v4h80V0M60 4v8" fill="none" stroke="currentColor" strokeWidth="1.5" />
+      </svg>
+      <div className="flex flex-col gap-1 rounded-xl border border-brand/40 bg-surface p-2">
+        <div className="flex items-center gap-1.5">
+          <span className="flex size-5 items-center justify-center rounded-md bg-brand text-brand-foreground">
+            <BookOpenIcon className="size-3" aria-hidden />
+          </span>
+          <p className="caption font-semibold text-foreground">Shared settlements</p>
+        </div>
+        <div className="flex items-center justify-between gap-2 rounded-md border border-border bg-background px-2 py-1 caption">
+          <span className="truncate text-muted-foreground">Atlas → Meridian</span>
+          <span className="shrink-0 font-semibold text-foreground">$12k</span>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+const CONSORTIUM_BANKS = [
+  { id: "atlas", label: "Atlas" },
+  { id: "meridian", label: "Meridian" },
+  { id: "summit", label: "Summit" },
+] as const;
+
+function MemberWithNotebook({ name }: { name: string }) {
+  return (
+    <div className="flex min-w-0 items-center gap-1 rounded-lg border border-border bg-background px-1.5 py-1">
+      <Face name={name} size="size-7" />
+      <span className="flex size-5 shrink-0 items-center justify-center rounded-md bg-brand/10 text-brand-text">
+        <BookOpenIcon className="size-3" aria-hidden />
+      </span>
+      <span className="min-w-0 truncate caption font-medium text-foreground">{name}</span>
+    </div>
+  );
+}
+
+function BankChip({ label }: { label: string }) {
+  return (
+    <div className="flex min-w-0 flex-col items-center gap-0.5 rounded-lg border border-border bg-background px-1 py-1">
+      <span className="flex size-7 items-center justify-center rounded-full bg-brand/10 text-brand-text">
+        <LandmarkIcon className="size-3.5" aria-hidden />
+      </span>
+      <span className="max-w-full truncate caption font-medium text-foreground">{label}</span>
     </div>
   );
 }
@@ -254,14 +309,6 @@ function Cube({ className }: { className?: string }) {
       )}
     >
       <BoxIcon className="size-5" />
-    </span>
-  );
-}
-
-function OrgMark({ icon: Icon }: { icon: LucideIcon }) {
-  return (
-    <span className="relative flex size-11 items-center justify-center rounded-full bg-brand/10 text-brand-text">
-      <Icon className="size-5" />
     </span>
   );
 }

@@ -1,6 +1,6 @@
 "use client";
 
-import { CoinsIcon, HourglassIcon } from "lucide-react";
+import { CoinsIcon } from "lucide-react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { faceIfKnown } from "@/components/ledger/characters";
 import { cn } from "@/lib/utils";
@@ -15,6 +15,7 @@ import { MiniChain } from "./mini-chain";
 import { popMotion } from "./motion";
 import type { CompareAccent, ConsensusResult } from "./types";
 import { useRevealCycle } from "./reveal-cycle";
+import { WaitingHourglass } from "./waiting-hourglass";
 import { WinnerIcon } from "./winner-icon";
 
 function withWinnerName(template: string, name?: string) {
@@ -103,7 +104,7 @@ const MARK_CLASS = "flex aspect-square h-full items-center justify-center";
 function RewardLine({ result }: { result: ConsensusResult }) {
   return (
     <>
-      <div className="w-full border-t border-muted-foreground/50" aria-hidden />
+      <div className="w-full border-t border-border" aria-hidden />
       <p className="flex items-center gap-2 text-foreground">
         <CoinsIcon className="size-5 shrink-0" strokeWidth={1.5} aria-hidden />
         {result.rewardLabel ? `${result.rewardLabel} ` : null}
@@ -135,7 +136,14 @@ export function CompareResultCard({
 
   return (
     <div className={cn(COMPARE_CARD_SHELL, "items-center")}>
-      <p className={cn("min-h-6 text-center", accentText(accent))}>{view.headline}</p>
+      <p
+        className={cn(
+          "min-h-6 text-center caption font-medium",
+          view.pending ? "text-muted-foreground" : accentText(accent),
+        )}
+      >
+        {view.headline}
+      </p>
       <div
         className={cn(
           "grid w-full flex-1 justify-items-center gap-y-1",
@@ -151,11 +159,7 @@ export function CompareResultCard({
                 className={MARK_CLASS}
                 {...popMotion(shouldReduceMotion, "scale(0.85)", "scale(1)")}
               >
-                <HourglassIcon
-                  className="size-full text-muted-foreground"
-                  strokeWidth={1.25}
-                  aria-hidden
-                />
+                <WaitingHourglass className="size-full text-muted-foreground" />
               </motion.span>
             ) : (
               <motion.span

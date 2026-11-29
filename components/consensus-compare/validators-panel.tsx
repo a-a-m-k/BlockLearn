@@ -155,11 +155,18 @@ function ValidatorsPanel({
   const winnerIndex = selectedIndex(validators);
 
   return (
-    <div className={cn(COMPARE_CARD_SHELL, "gap-3 border-stake/50")}>
+    <div
+      className={cn(
+        COMPARE_CARD_SHELL,
+        "gap-2 @max-[20rem]/stage:gap-1.5 @[28rem]/stage:gap-3",
+      )}
+    >
       {title ? (
-        <p className="min-h-6 text-center text-foreground">{title}</p>
+        <p className="min-h-6 text-center caption font-medium text-muted-foreground @max-[20rem]/stage:min-h-0 @max-[20rem]/stage:text-sm @max-[20rem]/stage:leading-tight">
+          {title}
+        </p>
       ) : null}
-      <div className="grid flex-1 grid-cols-[repeat(3,minmax(5rem,1fr))] items-start gap-3">
+      <div className="grid flex-1 grid-cols-3 items-start gap-x-2 gap-y-1.5 @max-[20rem]/stage:gap-1 @[28rem]/stage:gap-3">
         {validators.map((validator, index) => (
           <ValidatorCard
             key={validator.name}
@@ -195,7 +202,7 @@ function ValidatorCoins({
   return (
     <div
       className={cn(
-        "flex flex-wrap justify-center gap-0.5",
+        "flex flex-wrap justify-center gap-0.5 @max-[20rem]/stage:hidden",
         idle && "invisible",
       )}
       aria-hidden
@@ -236,7 +243,7 @@ function ValidatorCard({
 
   return (
     <motion.div
-      className="flex flex-col items-center gap-1.5 rounded-lg px-1 py-1"
+      className="flex flex-col items-center gap-1 rounded-lg px-0.5 py-1 @max-[20rem]/stage:gap-0.5 sm:gap-1.5 sm:px-1"
       initial={false}
       animate={{
         transform: emphasized ? "scale(1.06)" : "scale(1)",
@@ -244,12 +251,19 @@ function ValidatorCard({
       }}
       transition={springHighlight}
     >
-      <p className={cn("text-body font-medium", nameClass)}>{validator.name}</p>
-      <div className="flex flex-col items-center gap-1">
+      <p
+        className={cn(
+          "text-sm font-medium leading-tight sm:text-body sm:leading-[inherit]",
+          nameClass,
+        )}
+      >
+        {validator.name}
+      </p>
+      <div className="flex flex-col items-center gap-0.5 sm:gap-1">
         <div
           className={cn(
             FACE_CHROME_CLASS,
-            "size-12",
+            "size-9 @max-[20rem]/stage:size-8 sm:size-12",
             emphasized && "border-stake",
           )}
         >
@@ -260,17 +274,25 @@ function ValidatorCard({
           />
         </div>
         <CoinsIcon
-          className={cn("size-6", stakeTone(emphasized))}
+          className={cn(
+            "size-4 @max-[20rem]/stage:size-3.5 sm:size-6",
+            stakeTone(emphasized),
+          )}
           strokeWidth={1.25}
           aria-hidden
         />
       </div>
-      <p className={cn("caption", stakeTone(emphasized, idle))}>
+      <p
+        className={cn(
+          "caption @max-[20rem]/stage:text-[0.6875rem] @max-[20rem]/stage:leading-tight",
+          stakeTone(emphasized, idle),
+        )}
+      >
         {stakeLabel(idle)}
       </p>
       <p
         className={cn(
-          "text-body font-semibold tabular-nums leading-none",
+          "text-sm font-semibold tabular-nums leading-none sm:text-body",
           idle && "invisible",
           stakeClass,
         )}

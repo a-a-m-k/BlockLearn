@@ -1,29 +1,50 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { CheckIcon } from "lucide-react";
+import { useEffect, useId, useState } from "react";
+import {
+  CheckIcon,
+  DatabaseIcon,
+  GitBranchIcon,
+  MinusIcon,
+  XIcon,
+  ZapIcon,
+  type LucideIcon,
+} from "lucide-react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
 import {
+  AMOUNTS,
   LINE_STEP_MS,
   SWAP_LINES,
   advanceSwapLine,
+  amountById,
   beginSwapLines,
-  ethInAmount,
+  evaluation,
   reducedSwap,
   requestSwap,
   swapLineAppearance,
+  type AmountId,
   type IfThenPhase,
 } from "./if-then-model";
 import { SC_MONO, ScPanel } from "./shell";
 
+const ROWS = [
+  { id: "condition", label: "Condition", icon: GitBranchIcon },
+  { id: "action", label: "Action", icon: ZapIcon },
+  { id: "state", label: "State", icon: DatabaseIcon },
+] as const;
+
 export function SmartContractIfThen() {
-  const reduced = useReducedMotion();
+  const reduced = useReducedMotion() === true;
+  const [amount, setAmount] = useState<AmountId>("full");
   const [phase, setPhase] = useState<IfThenPhase>("idle");
   const [line, setLine] = useState(-1);
+  const result = evaluation(amount);
+  const incoming = amountById(amount);
+  const barId = useId();
 
   useEffect(() => {
     if (phase !== "running") return;
@@ -46,52 +67,73 @@ export function SmartContractIfThen() {
         setPhase("done");
         return;
       }
-      setLine(next.line);
+      if (next.line !== undefined) setLine(next.line);
     }, LINE_STEP_MS);
 
     return () => window.clearInterval(id);
   }, [phase, reduced]);
 
   function handleSend() {
-    const next = requestSwap(phase);
+    const next = requestSwap(phase === "done" ? "idle" : phase);
     if (!next) return;
     setLine(next.line);
     setPhase(next.phase);
   }
 
+  function choose(id: AmountId) {
+    setAmount(id);
+    setPhase("idle");
+    setLine(-1);
+  }
+
   return (
     <figure aria-label="If-this-then-that swap contract demo">
       <ScPanel>
-        <p className="caption text-muted-foreground">
-          Same check her wallet is asking her to sign: if enough ETH came in, send USDC to Alice.
-        </p>
+        <div className="grid gap-2.5 sm:gap-4 md:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] md:items-start">
+          <div>
+            <p className="caption font-medium tracking-wide text-muted-foreground uppercase">
+              Rule
+            </p>
+            <div className={cn(SC_MONO, "mt-1.5 sm:mt-2")}>
+              {SWAP_LINES.map((row, index) => {
+                const { active, current } = swapLineAppearance(phase, index, line);
+                return (
+                  <p
+                    key={row.code}
+                    className={cn(
+                      "relative whitespace-pre transition-colors duration-200",
+                      active ? "text-foreground" : "text-muted-foreground",
+                      current && "text-brand-text",
+                    )}
+                  >
+                    {current && !reduced ? (
+                      <motion.span
+                        layoutId={`${barId}-bar`}
+                        aria-hidden
+                        className="absolute -inset-x-2 inset-y-0 rounded-md border-l-2 border-brand bg-brand/10"
+                        transition={{ type: "spring", bounce: 0.2, visualDuration: 0.3 }}
+                      />
+                    ) : null}
+                    <span className="relative">{row.code}</span>
+                  </p>
+                );
+              })}
+            </div>
+            <AmountPicker value={amount} disabled={phase === "running"} onChange={choose} />
+          </div>
 
-        <div className={SC_MONO} aria-hidden={false}>
-          {SWAP_LINES.map((row, index) => {
-            const { active, current } = swapLineAppearance(phase, index, line);
-            return (
-              <motion.p
-                key={row.code}
-                className={cn(
-                  "whitespace-pre transition-colors",
-                  active ? "text-foreground" : "text-muted-foreground",
-                  current && "text-brand-text",
-                )}
-                animate={
-                  current && !reduced
-                    ? { opacity: [0.55, 1, 0.55] }
-                    : { opacity: 1 }
-                }
-                transition={
-                  current && !reduced
-                    ? { duration: 0.9, repeat: Infinity, ease: "easeInOut" }
-                    : { duration: 0.2 }
-                }
-              >
-                {row.code}
-              </motion.p>
-            );
-          })}
+          <ol aria-label="Execution result" className="flex flex-col gap-2">
+            {ROWS.map((row, index) => (
+              <EvalRow
+                key={row.id}
+                label={row.label}
+                labelIcon={row.icon}
+                value={rowValue(row.id, result, phase, line)}
+                tone={rowTone(index, result.passes, phase, line)}
+                reduced={reduced}
+              />
+            ))}
+          </ol>
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
@@ -104,31 +146,195 @@ export function SmartContractIfThen() {
           >
             {phase === "done" ? "Replay" : "Confirm swap"}
           </Button>
-          <p className="caption text-muted-foreground">
-            ethIn = {ethInAmount(phase)} ETH
-          </p>
+          <p className="caption text-muted-foreground">ethIn = {incoming.eth} ETH</p>
         </div>
 
         <AnimatePresence>
           {phase === "done" ? (
             <motion.div
-              className="flex flex-col gap-2 border-t border-muted-foreground/40 pt-4"
-              initial={reduced ? { opacity: 0 } : { opacity: 0, y: 8 }}
+              key={amount}
+              className="flex items-start gap-3 border-t border-muted-foreground/40 pt-4"
+              initial={reduced ? false : { opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0 }}
+              transition={{ duration: reduced ? 0 : 0.3, ease: [0.22, 1, 0.36, 1] }}
             >
-              <p className="inline-flex items-center gap-2 text-body text-brand-text">
-                <CheckIcon className="size-icon" aria-hidden />
-                Condition met
-              </p>
-              <p className="inline-flex items-center gap-2 text-body text-foreground">
-                <CheckIcon className="size-icon text-brand-text" aria-hidden />
-                ~220 USDC sent to Alice
-              </p>
+              <motion.span
+                className={cn(
+                  "flex size-8 shrink-0 items-center justify-center rounded-full",
+                  result.passes
+                    ? "bg-brand text-brand-foreground"
+                    : "bg-destructive text-destructive-foreground",
+                )}
+                initial={reduced ? false : { scale: 0, rotate: -45 }}
+                animate={{ scale: 1, rotate: 0 }}
+                transition={{ type: "spring", bounce: 0.5, visualDuration: 0.4, delay: 0.1 }}
+              >
+                {result.passes ? (
+                  <CheckIcon className="size-icon" strokeWidth={2.5} aria-hidden />
+                ) : (
+                  <XIcon className="size-icon" strokeWidth={2.5} aria-hidden />
+                )}
+              </motion.span>
+              <div className="flex flex-col gap-1">
+                <p className="text-body font-medium text-foreground">{result.headline}</p>
+                {result.passes ? null : (
+                  <p className="caption text-muted-foreground">{result.fee}</p>
+                )}
+              </div>
             </motion.div>
           ) : null}
         </AnimatePresence>
       </ScPanel>
     </figure>
+  );
+}
+
+function rowValue(
+  id: (typeof ROWS)[number]["id"],
+  result: ReturnType<typeof evaluation>,
+  phase: IfThenPhase,
+  line: number,
+) {
+  const index = id === "condition" ? 0 : id === "action" ? 1 : 2;
+  if (phase === "idle" || line < index) return "Waiting";
+  if (id === "condition") return result.condition;
+  if (id === "action") return result.action;
+  return result.state;
+}
+
+function rowTone(
+  index: number,
+  passes: boolean,
+  phase: IfThenPhase,
+  line: number,
+): "idle" | "current" | "pass" | "fail" | "skip" {
+  if (phase === "idle" || line < index) return "idle";
+  if (phase === "running" && line === index) return "current";
+  if (index === 0) return passes ? "pass" : "fail";
+  return passes ? "pass" : "skip";
+}
+
+function EvalRow({
+  label,
+  labelIcon: LabelIcon,
+  value,
+  tone,
+  reduced,
+}: {
+  label: string;
+  labelIcon: LucideIcon;
+  value: string;
+  tone: "idle" | "current" | "pass" | "fail" | "skip";
+  reduced: boolean;
+}) {
+  const Icon =
+    tone === "fail" ? XIcon : tone === "pass" ? CheckIcon : MinusIcon;
+  const animated = !reduced && tone !== "idle";
+  return (
+    <motion.li
+      animate={
+        !reduced && tone === "fail"
+          ? { x: [0, -6, 6, -4, 4, 0] }
+          : !reduced && tone === "current"
+            ? { scale: 1.02 }
+            : { x: 0, scale: 1 }
+      }
+      transition={
+        tone === "fail" ? { duration: 0.45, ease: "easeInOut" } : { duration: 0.2 }
+      }
+      className={cn(
+        "flex items-center gap-3 rounded-lg border px-3 py-2.5 transition-colors duration-200",
+        tone === "idle" && "border-muted-foreground/40",
+        tone === "current" && "border-brand",
+        tone === "pass" && "border-brand/60",
+        (tone === "fail" || tone === "skip") && "border-muted-foreground/50",
+      )}
+    >
+      <span
+        className={cn(
+          "flex size-7 shrink-0 items-center justify-center rounded-md border",
+          tone === "pass" && "border-brand text-brand-text",
+          tone === "fail" && "border-destructive text-destructive",
+          tone === "current" && "border-brand text-brand-text",
+          (tone === "idle" || tone === "skip") &&
+            "border-muted-foreground/50 text-muted-foreground",
+        )}
+      >
+        <motion.span
+          key={tone}
+          className="flex"
+          initial={animated ? { scale: 0.3, opacity: 0 } : false}
+          animate={{ scale: 1, opacity: 1 }}
+          transition={{ type: "spring", bounce: 0.55, visualDuration: 0.35 }}
+        >
+          <Icon className="size-icon" strokeWidth={2.25} aria-hidden />
+        </motion.span>
+      </span>
+      <span className="min-w-0">
+        <span className="flex items-center gap-1 caption text-muted-foreground">
+          <LabelIcon className="size-3.5" aria-hidden />
+          {label}
+        </span>
+        <AnimatePresence mode="popLayout" initial={false}>
+          <motion.span
+            key={value}
+            className="block text-body text-foreground"
+            initial={reduced ? false : { opacity: 0, y: 6 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={reduced ? undefined : { opacity: 0, y: -6 }}
+            transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+          >
+            {value}
+          </motion.span>
+        </AnimatePresence>
+      </span>
+    </motion.li>
+  );
+}
+
+function AmountPicker({
+  value,
+  disabled,
+  onChange,
+}: {
+  value: AmountId;
+  disabled: boolean;
+  onChange: (id: AmountId) => void;
+}) {
+  const labelId = useId();
+  return (
+    <div className="mt-2 sm:mt-3">
+      <p id={labelId} className="caption font-medium text-foreground">
+        Incoming amount
+      </p>
+      <div
+        role="radiogroup"
+        aria-labelledby={labelId}
+        className="mt-1.5 flex flex-wrap gap-1.5 sm:mt-2 sm:gap-2"
+      >
+        {AMOUNTS.map((item) => {
+          const selected = value === item.id;
+          return (
+            <button
+              key={item.id}
+              type="button"
+              role="radio"
+              aria-checked={selected}
+              disabled={disabled}
+              onClick={() => onChange(item.id)}
+              className={cn(
+                "min-h-10 rounded-full border px-3 caption font-medium outline-none focus-visible:ring-3 focus-visible:ring-ring/50 disabled:opacity-45 sm:px-3.5",
+                selected
+                  ? "border-transparent bg-accent text-brand-text"
+                  : "border-border bg-card text-foreground hover:border-brand/40",
+              )}
+            >
+              {item.eth} ETH
+            </button>
+          );
+        })}
+      </div>
+    </div>
   );
 }

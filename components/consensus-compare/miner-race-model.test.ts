@@ -2,9 +2,13 @@ import { describe, expect, it } from "vitest";
 
 import {
   hashWindow,
+  MINER_HASH_WAITING,
+  MINER_NONCE_PLACEHOLDER,
+  MINER_READY_LABEL,
   minerAttemptLabel,
   minerMood,
   minerWon,
+  participantNonce,
   raceSnapshot,
   scrambleHash,
   settleRaceHashes,
@@ -20,9 +24,11 @@ describe("miner race", () => {
   it("scrambles a new attempt for each nonce", () => {
     expect(scrambleHash("Bob", 1)).toBe(scrambleHash("Bob", 1));
     expect(scrambleHash("Bob", 1)).not.toBe(scrambleHash("Bob", 2));
+    expect(participantNonce(3, 0)).toBe(10);
+    expect(participantNonce(3, 1)).toBe(11);
     expect(tickRaceHashes(miners, 3)).toEqual([
-      scrambleHash("Bob", 3),
-      scrambleHash("Emma", 3),
+      scrambleHash("Bob", participantNonce(3, 0)),
+      scrambleHash("Emma", participantNonce(3, 1)),
     ]);
   });
 
@@ -81,8 +87,10 @@ describe("miner race", () => {
     expect(minerMood(true, false)).toBe("disappointed");
     expect(minerWon(true, true)).toBe(true);
     expect(minerWon(true, false)).toBe(false);
-    expect(minerAttemptLabel(true, "Trying guesses")).toBe("Ready");
+    expect(minerAttemptLabel(true, "Trying guesses")).toBe(MINER_READY_LABEL);
     expect(minerAttemptLabel(false, "Trying guesses")).toBe("Trying guesses");
+    expect(MINER_NONCE_PLACEHOLDER).toBe("— — —");
+    expect(MINER_HASH_WAITING).toBe("Waiting for first attempt...");
     expect(hashWindow("abcd...wxyz", 4, 2)).toEqual({
       head: "abcd",
       tail: "yz",

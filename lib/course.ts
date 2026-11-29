@@ -4,6 +4,7 @@ import {
   BlocksIcon,
   BookOpenIcon,
   FileCodeIcon,
+  ScaleIcon,
   UsersIcon,
 } from "lucide-react";
 
@@ -40,7 +41,7 @@ const chapterDefinitions = [
     slug: "blocks-and-hashes",
     description:
       "Four payments become one block. A hash turns that block into a fingerprint, and linking fingerprints makes an edit show up.",
-    readMinutes: 10,
+    readMinutes: 11,
     icon: BlocksIcon,
     image: {
       src: "/images/chapter-hashes.svg",
@@ -50,11 +51,11 @@ const chapterDefinitions = [
   {
     id: "3",
     number: 3,
-    title: "Consensus Mechanisms",
+    title: "Trust, Agreement & Governance",
     slug: "consensus",
     description:
-      "Someone proposes the next block. What has to be true before everyone else adds it?",
-    readMinutes: 7,
+      "Four copies can still disagree about the next block. This chapter is the rule they follow to keep one history, and who gets to change that rule.",
+    readMinutes: 16,
     icon: UsersIcon,
     image: {
       src: "/images/chapter-consensus.svg",
@@ -67,8 +68,8 @@ const chapterDefinitions = [
     title: "Transactions",
     slug: "transactions",
     description:
-      "Alice taps Confirm to send Bob another $22. What leaves her phone, and when does Bob actually have it?",
-    readMinutes: 8,
+      "Alice pays Bob $22 has to be asked for. This chapter is how she signs that request, and how the copies check it before a block can hold it.",
+    readMinutes: 13,
     icon: ArrowLeftRightIcon,
     image: {
       src: "/images/chapter-transactions.svg",
@@ -83,11 +84,25 @@ const chapterDefinitions = [
     slug: "smart-contracts",
     description:
       "Alice won’t trust a stranger to pay her back. What if a program on the chain does the swap?",
-    readMinutes: 8,
+    readMinutes: 12,
     icon: FileCodeIcon,
     image: {
       src: "/images/chapter-smart-contracts.svg",
       alt: "Stacked blocks running contract code.",
+    },
+  },
+  {
+    id: "6",
+    number: 6,
+    title: "Beyond Blockchain: Applications & Trade-offs",
+    slug: "beyond-blockchain",
+    description:
+      "Three shipping companies need one history of a crate. One warehouse does not. This chapter is how to tell when a shared ledger is worth its cost.",
+    readMinutes: 8,
+    icon: ScaleIcon,
+    image: {
+      src: "/images/chapter-beyond.svg",
+      alt: "Three organizations linked to one shared record.",
     },
   },
 ] as const satisfies readonly ChapterDefinition[];

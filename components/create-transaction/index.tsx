@@ -1,161 +1,142 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { ArrowRightIcon, RefreshCwIcon } from "lucide-react";
 import { useReducedMotion } from "motion/react";
 
 import { Button } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
 
-import { StepPanel } from "./step-panel";
+import { LifecycleScene } from "./scene";
 import type { CreateTransactionContent } from "./types";
 
-type CreateTransactionBlockProps = {
-  block: CreateTransactionContent;
-};
-
-type StepPlayback = {
-  activeStep: number;
-  lastStep: number;
-  runId: number;
-  onSend: () => void;
-  onNext: () => void;
-  onReplay: () => void;
-};
-
-function statusText(
-  reducedMotion: boolean,
-  activeStep: number,
-  lastStep: number,
-  title: string,
-) {
-  if (reducedMotion) {
-    return "Animation is off, so this shows the finished result.";
-  }
-  if (activeStep === 0) return "Ready to sign and send.";
-  return `Step ${activeStep + 1} of ${lastStep + 1}: ${title}`;
-}
-
-function AllStepsList({
+export function CreateTransactionBlock({
   block,
-  runId,
-  onSend,
 }: {
   block: CreateTransactionContent;
-  runId: number;
-  onSend: () => void;
 }) {
-  return (
-    <div role="list" className="flex flex-col gap-3 sm:gap-4">
-      {block.steps.map((item, index) => (
-        <StepPanel
-          key={item.title}
-          step={item}
-          index={index}
-          stepCount={block.steps.length}
-          block={block}
-          reducedMotion
-          runId={runId}
-          active
-          onSend={onSend}
-        />
-      ))}
-    </div>
-  );
-}
+  const reducedMotion = useReducedMotion() === true;
+  const last = block.steps.length - 1;
+  const [step, setStep] = useState(0);
+  const current = block.steps[step] ?? block.steps[0];
+  const finished = step >= last;
 
-function ActiveStepList({
-  block,
-  step,
-  playback,
-}: {
-  block: CreateTransactionContent;
-  step: CreateTransactionContent["steps"][number];
-  playback: StepPlayback;
-}) {
-  const { activeStep, lastStep, runId, onSend, onNext, onReplay } = playback;
-  const isLast = activeStep >= lastStep;
-
-  return (
-    <div role="list">
-      <StepPanel
-        key={`${runId}-${activeStep}`}
-        step={step}
-        index={activeStep}
-        stepCount={block.steps.length}
-        block={block}
-        reducedMotion={false}
-        runId={runId}
-        active={activeStep > 0}
-        onSend={onSend}
-        footer={
-          activeStep === 0 ? null : (
-            <Button
-              type="button"
-              variant="cta"
-              size="sm"
-              className="h-10 w-full"
-              icon={isLast ? RefreshCwIcon : undefined}
-              onClick={isLast ? onReplay : onNext}
-            >
-              {isLast ? "Replay" : "Next step"}
-              {isLast ? null : <ArrowRightIcon data-icon="inline-end" />}
-            </Button>
-          )
-        }
-      />
-    </div>
-  );
-}
-
-export function CreateTransactionBlock({ block }: CreateTransactionBlockProps) {
-  const prefersReducedMotion = useReducedMotion();
-  const reducedMotion = prefersReducedMotion === true;
-  const lastStep = block.steps.length - 1;
-  const [activeStep, setActiveStep] = useState(0);
-  const [runId, setRunId] = useState(0);
-
-  useEffect(() => {
-    if (reducedMotion) setActiveStep(lastStep);
-  }, [reducedMotion, lastStep]);
-
-  const step = block.steps[activeStep] ?? block.steps[0];
-
-  function handleSend() {
-    if (reducedMotion || activeStep > 0) return;
-    setActiveStep(1);
+  function next() {
+    if (finished) {
+      setStep(0);
+      return;
+    }
+    setStep((index) => Math.min(index + 1, last));
   }
-
-  function handleNext() {
-    setActiveStep((index) => Math.min(index + 1, lastStep));
-  }
-
-  function handleReplay() {
-    if (reducedMotion) return;
-    setRunId((id) => id + 1);
-    setActiveStep(0);
-  }
-
-  const playback: StepPlayback = {
-    activeStep,
-    lastStep,
-    runId,
-    onSend: handleSend,
-    onNext: handleNext,
-    onReplay: handleReplay,
-  };
 
   return (
     <figure
-      className="w-full min-w-0 overflow-x-hidden text-foreground"
-      aria-label={`Create a transaction from ${block.from} to ${block.to}, then watch it get signed, broadcast, wait in the mempool, and land in a block.`}
+      className="w-full min-w-0 text-foreground"
+      aria-label="Shipment custody transfer from creation through an accepted block"
     >
       <p role="status" aria-live="polite" className="sr-only">
-        {statusText(reducedMotion, activeStep, lastStep, step.title)}
+        {reducedMotion
+          ? "Animation is off, so this shows the finished result."
+          : `Stage ${step + 1} of ${block.steps.length}: ${current?.title ?? ""}`}
       </p>
+
       {reducedMotion ? (
-        <AllStepsList block={block} runId={runId} onSend={handleSend} />
+        <div className="flex flex-col gap-3">
+          {block.steps.map((item, index) => (
+            <section key={item.title} className="diagram-stack gap-3">
+              <div>
+                <p className="caption font-medium tracking-wide text-brand-text uppercase">
+                  Stage {index + 1} of {block.steps.length}
+                </p>
+                <h3 className="mt-1 text-body font-semibold text-foreground">
+                  {item.title}
+                </h3>
+                <p className="mt-1 text-body text-muted-foreground">{item.text}</p>
+              </div>
+              <LifecycleScene block={block} step={index} reducedMotion />
+            </section>
+          ))}
+        </div>
       ) : (
-        <ActiveStepList block={block} step={step} playback={playback} />
+        <div className="@container/create diagram-stack gap-2.5 sm:gap-4">
+          <div
+            role="progressbar"
+            aria-valuemin={1}
+            aria-valuemax={block.steps.length}
+            aria-valuenow={step + 1}
+            aria-valuetext={current?.title}
+          >
+            <ol className="flex flex-wrap items-center gap-1 sm:gap-1.5">
+              {block.steps.map((item, index) => {
+                const selected = index === step;
+                const reached = index <= step;
+                return (
+                  <li key={item.short} className="min-w-0">
+                    <button
+                      type="button"
+                      className={cn(
+                        "flex size-10 items-center justify-center rounded-full border caption font-medium outline-none focus-visible:ring-3 focus-visible:ring-ring/50",
+                        "sm:h-auto sm:min-h-10 sm:w-auto sm:gap-2 sm:px-3 sm:py-1",
+                        selected
+                          ? "border-brand text-foreground"
+                          : "border-muted-foreground/40 text-muted-foreground hover:text-foreground",
+                        reached && !selected && "border-brand/50",
+                      )}
+                      aria-label={`Stage ${index + 1}: ${item.short}`}
+                      aria-current={selected ? "step" : undefined}
+                      title={item.short}
+                      onClick={() => setStep(index)}
+                    >
+                      <span
+                        className={cn(
+                          "hidden size-1.5 shrink-0 rounded-full sm:block",
+                          reached ? "bg-brand" : "bg-muted-foreground/40",
+                        )}
+                        aria-hidden
+                      />
+                      <span className="tabular-nums sm:hidden" aria-hidden>
+                        {index + 1}
+                      </span>
+                      <span className="hidden sm:inline">{item.short}</span>
+                    </button>
+                  </li>
+                );
+              })}
+            </ol>
+          </div>
+
+          <div>
+            <p className="caption font-medium tracking-wide text-brand-text uppercase">
+              Stage {step + 1} of {block.steps.length}
+            </p>
+            <h3 className="mt-0.5 text-body font-semibold text-foreground sm:mt-1">
+              {current?.title}
+            </h3>
+            <p className="mt-0.5 text-sm leading-snug text-muted-foreground sm:mt-1 sm:text-body sm:leading-[inherit]">
+              {current?.text}
+            </p>
+          </div>
+
+          {current ? (
+            <LifecycleScene
+              block={block}
+              step={step}
+              reducedMotion={false}
+            />
+          ) : null}
+
+          <Button
+            type="button"
+            variant="cta"
+            size="sm"
+            className="h-10 w-full"
+            icon={finished ? RefreshCwIcon : undefined}
+            onClick={next}
+          >
+            {finished ? "Start over" : "Next step"}
+            {finished ? null : <ArrowRightIcon data-icon="inline-end" />}
+          </Button>
+        </div>
       )}
     </figure>
   );

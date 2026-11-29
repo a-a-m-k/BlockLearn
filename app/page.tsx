@@ -45,7 +45,7 @@ export default function Home() {
               Understanding <span>Distributed Systems</span>
             </h1>
             <p className={styles.courseLead}>
-              Five focused chapters on how a blockchain keeps one shared
+              Six focused chapters on how a blockchain keeps one shared
               record—clear, visual, and hands-on.
             </p>
 

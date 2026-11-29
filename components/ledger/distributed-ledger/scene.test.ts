@@ -20,8 +20,8 @@ describe("distributed ledger stage slots", () => {
       PersonPosition,
       { col: number; row: number },
     ][]) {
-      expect(POSITION_CLASS[position]).toContain(`md:col-start-${slot.col}`);
-      expect(POSITION_CLASS[position]).toContain(`md:row-start-${slot.row}`);
+      expect(POSITION_CLASS[position]).toContain(`sm:col-start-${slot.col}`);
+      expect(POSITION_CLASS[position]).toContain(`sm:row-start-${slot.row}`);
       expect(NODE[position]).toEqual({
         x: ((slot.col - 0.5) / 2) * 100,
         y: ((slot.row - 0.5) / 2) * 100,

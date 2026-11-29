@@ -91,6 +91,38 @@ const TamperDetect = dynamic(
   { loading: DiagramLoading, ssr: true },
 );
 
+const TransactionPath = dynamic(
+  () =>
+    import("@/components/transactions/path").then(
+      (module) => module.TransactionPath,
+    ),
+  { loading: DiagramLoading, ssr: true },
+);
+
+const TransactionKinds = dynamic(
+  () =>
+    import("@/components/transactions/kinds").then(
+      (module) => module.TransactionKinds,
+    ),
+  { loading: DiagramLoading, ssr: true },
+);
+
+const ConflictTransactions = dynamic(
+  () =>
+    import("@/components/transactions/conflict").then(
+      (module) => module.ConflictTransactions,
+    ),
+  { loading: DiagramLoading, ssr: true },
+);
+
+const StateRequests = dynamic(
+  () =>
+    import("@/components/transactions/state-requests").then(
+      (module) => module.StateRequests,
+    ),
+  { loading: DiagramLoading, ssr: true },
+);
+
 const CreateTransactionBlock = dynamic(
   () =>
     import("@/components/create-transaction").then(
@@ -99,18 +131,42 @@ const CreateTransactionBlock = dynamic(
   { loading: DiagramLoading, ssr: true },
 );
 
-const ExploreTransactionBlock = dynamic(
-  () =>
-    import("@/components/explore-transaction").then(
-      (module) => module.ExploreTransactionBlock,
-    ),
-  { loading: DiagramLoading, ssr: true },
-);
-
 const ConsensusComparePanel = dynamic(
   () =>
     import("@/components/consensus-compare").then(
       (module) => module.ConsensusComparePanel,
+    ),
+  { loading: DiagramLoading, ssr: true },
+);
+
+const SharedHistory = dynamic(
+  () =>
+    import("@/components/agreement/shared-history").then(
+      (module) => module.SharedHistory,
+    ),
+  { loading: DiagramLoading, ssr: true },
+);
+
+const QuorumAgree = dynamic(
+  () =>
+    import("@/components/agreement/quorum-agree").then(
+      (module) => module.QuorumAgree,
+    ),
+  { loading: DiagramLoading, ssr: true },
+);
+
+const CompetingHistories = dynamic(
+  () =>
+    import("@/components/agreement/competing-histories").then(
+      (module) => module.CompetingHistories,
+    ),
+  { loading: DiagramLoading, ssr: true },
+);
+
+const GovernanceSplit = dynamic(
+  () =>
+    import("@/components/agreement/governance-split").then(
+      (module) => module.GovernanceSplit,
     ),
   { loading: DiagramLoading, ssr: true },
 );
@@ -131,6 +187,14 @@ const SmartContractIfThen = dynamic(
   { loading: DiagramLoading, ssr: true },
 );
 
+const SmartContractState = dynamic(
+  () =>
+    import("@/components/smart-contracts/state").then(
+      (module) => module.SmartContractState,
+    ),
+  { loading: DiagramLoading, ssr: true },
+);
+
 const SmartContractVault = dynamic(
   () =>
     import("@/components/smart-contracts/vault").then(
@@ -139,10 +203,18 @@ const SmartContractVault = dynamic(
   { loading: DiagramLoading, ssr: true },
 );
 
-const SmartContractUses = dynamic(
+const SmartContractOracle = dynamic(
   () =>
-    import("@/components/smart-contracts/uses").then(
-      (module) => module.SmartContractUses,
+    import("@/components/smart-contracts/oracle").then(
+      (module) => module.SmartContractOracle,
+    ),
+  { loading: DiagramLoading, ssr: true },
+);
+
+const SmartContractRisks = dynamic(
+  () =>
+    import("@/components/smart-contracts/risks").then(
+      (module) => module.SmartContractRisks,
     ),
   { loading: DiagramLoading, ssr: true },
 );
@@ -151,6 +223,46 @@ const SmartContractRuleBuilder = dynamic(
   () =>
     import("@/components/smart-contracts/rule-builder").then(
       (module) => module.SmartContractRuleBuilder,
+    ),
+  { loading: DiagramLoading, ssr: true },
+);
+
+const ApplicationLandscape = dynamic(
+  () =>
+    import("@/components/applications/landscape").then(
+      (module) => module.ApplicationLandscape,
+    ),
+  { loading: DiagramLoading, ssr: true },
+);
+
+const SharedRecord = dynamic(
+  () =>
+    import("@/components/applications/shared-record").then(
+      (module) => module.SharedRecord,
+    ),
+  { loading: DiagramLoading, ssr: true },
+);
+
+const ApproachCompare = dynamic(
+  () =>
+    import("@/components/applications/approach-compare").then(
+      (module) => module.ApproachCompare,
+    ),
+  { loading: DiagramLoading, ssr: true },
+);
+
+const ArchitectureChoice = dynamic(
+  () =>
+    import("@/components/applications/architecture-choice").then(
+      (module) => module.ArchitectureChoice,
+    ),
+  { loading: DiagramLoading, ssr: true },
+);
+
+const CourseSynthesis = dynamic(
+  () =>
+    import("@/components/applications/synthesis").then(
+      (module) => module.CourseSynthesis,
     ),
   { loading: DiagramLoading, ssr: true },
 );
@@ -171,14 +283,28 @@ const DIAGRAM_RENDERERS: {
   "chain-link": () => <ChainLink />,
   "merkle-tree": () => <MerkleTree />,
   "tamper-detect": () => <TamperDetect />,
+  "transaction-path": () => <TransactionPath />,
+  "transaction-kinds": (block) => <TransactionKinds block={block} />,
   "create-transaction": (block) => <CreateTransactionBlock block={block} />,
-  "explore-transaction": (block) => <ExploreTransactionBlock block={block} />,
+  "conflict-transactions": (block) => <ConflictTransactions block={block} />,
+  "state-requests": (block) => <StateRequests block={block} />,
   "consensus-compare": (block) => <ConsensusComparePanel block={block} />,
+  "shared-history": () => <SharedHistory />,
+  "quorum-agree": () => <QuorumAgree />,
+  "competing-histories": () => <CompetingHistories />,
+  "governance-split": () => <GovernanceSplit />,
   "smart-contract-flow": () => <SmartContractFlow />,
   "smart-contract-if-then": () => <SmartContractIfThen />,
+  "smart-contract-state": () => <SmartContractState />,
   "smart-contract-vault": () => <SmartContractVault />,
-  "smart-contract-uses": () => <SmartContractUses />,
+  "smart-contract-oracle": () => <SmartContractOracle />,
+  "smart-contract-risks": () => <SmartContractRisks />,
   "smart-contract-builder": () => <SmartContractRuleBuilder />,
+  "application-landscape": () => <ApplicationLandscape />,
+  "shared-record": () => <SharedRecord />,
+  "approach-compare": () => <ApproachCompare />,
+  "architecture-choice": () => <ArchitectureChoice />,
+  "course-synthesis": () => <CourseSynthesis />,
 };
 
 export function ChapterDiagram({ block }: { block: DiagramBlock }) {

@@ -33,9 +33,60 @@ export type ConsensusCompareMethod = {
   };
 };
 
+export type ContentIconName =
+  | "file-code"
+  | "vault"
+  | "satellite"
+  | "shield-alert"
+  | "bot"
+  | "graduation-cap"
+  | "smartphone"
+  | "coins"
+  | "hourglass"
+  | "cloud-rain"
+  | "hand-coins"
+  | "bug"
+  | "users"
+  | "key"
+  | "pen-line";
+
+/** Non-diagram content shapes. Diagram types are every other `ContentBlock["type"]`. */
+export type StructuralBlockType =
+  | "paragraph"
+  | "list"
+  | "icon-scene"
+  | "figure"
+  | "callout"
+  | "steps"
+  | "disclosure"
+  | "section";
+
+export const STRUCTURAL_BLOCK_TYPES = [
+  "paragraph",
+  "list",
+  "icon-scene",
+  "figure",
+  "callout",
+  "steps",
+  "disclosure",
+  "section",
+] as const satisfies readonly StructuralBlockType[];
+
 export type ContentBlock =
   | { type: "paragraph"; text: string }
   | { type: "list"; items: { label: string; text: string }[] }
+  | {
+      type: "icon-scene";
+      label: string;
+      items: { icon: ContentIconName; label: string; detail?: string }[];
+    }
+  | {
+      type: "figure";
+      src: string;
+      alt: string;
+      width: number;
+      height: number;
+    }
   | { type: "callout"; title: string; text: string; tone?: "brand" | "notice" }
   | {
       type: "steps";
@@ -64,40 +115,76 @@ export type ContentBlock =
   | { type: "merkle-tree" }
   | { type: "tamper-detect" }
   | {
-      type: "create-transaction";
-      from: string;
-      balance: string;
-      to: string;
-      amount: string;
-      fee: string;
-      signature: string;
-      otherMempoolCount: number;
-      steps: { title: string; text?: string }[];
+      type: "disclosure";
+      summary: string;
+      text: string;
     }
+  | { type: "transaction-path" }
   | {
-      type: "explore-transaction";
-      fields: {
+      type: "transaction-kinds";
+      kinds: {
         id: string;
         label: string;
-        value: string;
-        description: string;
-        whyItMatters: string;
-        icon: "user" | "dollar" | "tag" | "clock" | "key";
+        before: { label: string; value: string; delta?: string }[];
+        after: { label: string; value: string; delta?: string }[];
+        lines: { label: string; value: string }[];
       }[];
-      whyItMatters: {
-        title: string;
-      };
+    }
+  | {
+      type: "create-transaction";
+      asset: string;
+      action: string;
+      from: string;
+      to: string;
+      signature: string;
+      steps: { title: string; short: string; text: string }[];
+    }
+  | {
+      type: "conflict-transactions";
+      balanceLabel: string;
+      balance: string;
+      balanceValue: number;
+      attempts: {
+        id: string;
+        from: string;
+        to: string;
+        amount: string;
+        amountValue: number;
+      }[];
+      note: string;
+    }
+  | {
+      type: "state-requests";
+      items: {
+        id: string;
+        label: string;
+        effect: string;
+        signer: string;
+        field: string;
+        before: string;
+        after: string;
+        check: string;
+      }[];
     }
   | { type: "smart-contract-flow" }
   | { type: "smart-contract-if-then" }
+  | { type: "smart-contract-state" }
   | { type: "smart-contract-vault" }
-  | { type: "smart-contract-uses" }
+  | { type: "smart-contract-oracle" }
+  | { type: "smart-contract-risks" }
   | { type: "smart-contract-builder" }
+  | { type: "application-landscape" }
+  | { type: "shared-record" }
+  | { type: "approach-compare" }
+  | { type: "architecture-choice" }
+  | { type: "course-synthesis" }
   | {
       type: "section";
       title?: string;
       /** Small label above the title, such as "01 — The problem". */
       eyebrow?: string;
+      /** Concise replacement for leading paragraphs on small screens. */
+      mobileDescription?: string;
       /** Card shown beside the section title and body. */
       aside?: { title: string; text: string };
       blocks: ContentBlock[];
@@ -108,4 +195,8 @@ export type ContentBlock =
       text: string;
       proofOfWork: ConsensusCompareMethod;
       proofOfStake: ConsensusCompareMethod;
-    };
+    }
+  | { type: "shared-history" }
+  | { type: "quorum-agree" }
+  | { type: "competing-histories" }
+  | { type: "governance-split" };

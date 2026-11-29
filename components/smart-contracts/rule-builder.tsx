@@ -49,7 +49,7 @@ export function SmartContractRuleBuilder() {
 
   return (
     <figure aria-label="Build a smart contract rule">
-      <ScPanel className="gap-5">
+      <ScPanel>
         <div>
           <p className="text-body font-semibold text-foreground">
             Final challenge — build the rule
@@ -61,7 +61,7 @@ export function SmartContractRuleBuilder() {
           </p>
         </div>
 
-        <div className="grid gap-4 sm:grid-cols-2">
+        <div className="grid gap-2.5 sm:grid-cols-2 sm:gap-4">
           <ChoiceGroup
             title="Condition"
             options={RULE_CONDITIONS}
@@ -141,6 +141,26 @@ function SuccessResult({
     >
       <ResultPath path={path} reduced={reduced} tone="success" />
 
+      <motion.dl
+        className="grid gap-2 sm:grid-cols-2"
+        initial={reduced ? { opacity: 0 } : { opacity: 0, y: 8 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: reduced ? 0 : 0.45 }}
+      >
+        <div className="rounded-lg border border-brand/40 px-3 py-2.5">
+          <dt className="caption text-muted-foreground">Alice ETH</dt>
+          <dd className="text-body font-medium text-foreground tabular-nums">
+            1.2 → 1.1
+          </dd>
+        </div>
+        <div className="rounded-lg border border-brand/40 px-3 py-2.5">
+          <dt className="caption text-muted-foreground">Alice USDC</dt>
+          <dd className="text-body font-medium text-foreground tabular-nums">
+            0 → 220
+          </dd>
+        </div>
+      </motion.dl>
+
       <motion.div
         initial={reduced ? { opacity: 0 } : { opacity: 0, y: 8 }}
         animate={{ opacity: 1, y: 0 }}
@@ -208,6 +228,7 @@ function FailResult({
           Rule didn’t run.
         </p>
         <p className="text-body text-muted-foreground">{reason}</p>
+        <p className="text-body text-muted-foreground">State unchanged.</p>
         <p className="caption text-muted-foreground">
           Try ethIn &gt;= 0.1 → sendUSDC(), then run again.
         </p>

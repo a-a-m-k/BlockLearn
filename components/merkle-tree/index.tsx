@@ -1,9 +1,16 @@
 "use client";
 
-import { useEffect, useId, useState } from "react";
-import { FingerprintIcon, FlaskConicalIcon, GitForkIcon, RotateCcwIcon, ZapIcon } from "lucide-react";
+import { useEffect, useId, useRef, useState, type ReactNode, type RefObject } from "react";
+import {
+  ChevronDownIcon,
+  FingerprintIcon,
+  FlaskConicalIcon,
+  GitForkIcon,
+  ZapIcon,
+  type LucideIcon,
+} from "lucide-react";
 
-import { Button } from "@/components/ui/button";
+import { AmountBroadcast } from "@/components/amount-broadcast";
 import { LedgerPersonFace, FACE_CHROME_CLASS, FACE_INSET_CLASS } from "@/components/ledger/person-face";
 import type { FaceVariant } from "@/components/ledger/face-types";
 import { cn } from "@/lib/utils";
@@ -17,8 +24,11 @@ type Tx = {
   variant: FaceVariant;
 };
 
+const ORIGINAL_AMOUNT = 22;
+const PRESET_AMOUNT = 23;
+
 const INITIAL: Tx[] = [
-  { from: "Alice", to: "Bob", amount: 22, variant: "short" },
+  { from: "Alice", to: "Bob", amount: ORIGINAL_AMOUNT, variant: "short" },
   { from: "Emma", to: "Alex", amount: 5, variant: "mustache" },
   { from: "Bob", to: "Emma", amount: 8, variant: "beard" },
   { from: "Alex", to: "Alice", amount: 10, variant: "spiky" },
@@ -35,9 +45,8 @@ function short(hash: string) {
 export function MerkleTree() {
   const amountId = useId();
   const [txs, setTxs] = useState(INITIAL);
-  const [draft, setDraft] = useState(String(INITIAL[0].amount));
   const [tree, setTree] = useState<Awaited<ReturnType<typeof merkleLevels>> | null>(null);
-  const dirty = txs[0]?.amount !== INITIAL[0].amount;
+  const dirty = txs[0]?.amount !== ORIGINAL_AMOUNT;
 
   useEffect(() => {
     let cancelled = false;
@@ -49,15 +58,8 @@ export function MerkleTree() {
     };
   }, [txs]);
 
-  function apply() {
-    const amount = Number(draft);
-    if (!Number.isFinite(amount) || amount < 0) return;
+  function setAmount(amount: number) {
     setTxs((current) => current.map((tx, index) => (index === 0 ? { ...tx, amount } : tx)));
-  }
-
-  function reset() {
-    setTxs(INITIAL);
-    setDraft(String(INITIAL[0].amount));
   }
 
   const leaves = tree?.level0 ?? ["", "", "", ""];
@@ -65,107 +67,120 @@ export function MerkleTree() {
   const root = tree?.root ?? "";
 
   return (
-    <figure className="flex flex-col gap-4" aria-label="Merkle tree of four transactions.">
-      <div className="rounded-2xl border border-border bg-card p-4 sm:p-6">
-        <div className="mb-6 flex items-start gap-3">
-          <GitForkIcon className="mt-0.5 size-5 shrink-0 text-brand" aria-hidden />
-          <div>
-            <h3 className="text-body font-semibold">Merkle tree explorer</h3>
-            <p className="caption text-muted-foreground">See how four transactions are combined into a single root hash.</p>
+    <figure
+      className="merkle-explorer @container/explorer flex flex-col gap-3"
+      aria-label="Merkle tree of four transactions."
+    >
+      <div className="flex flex-col gap-3 rounded-2xl border border-border bg-card p-3 text-foreground sm:gap-4 sm:p-5">
+        <div className="flex items-center gap-2 sm:items-start sm:gap-3">
+          <GitForkIcon className="size-icon shrink-0 text-brand sm:mt-0.5" aria-hidden />
+          <div className="min-w-0">
+            <h3 className="text-body font-semibold text-balance">Merkle tree explorer</h3>
+            <p className="caption text-pretty text-muted-foreground">
+              See how four transactions are combined into a single root hash.
+            </p>
           </div>
         </div>
-        <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_15rem]">
-          <div className="min-w-0">
-            <Tree
-              root={short(root)}
-              parents={[short(parents[0] ?? ""), short(parents[1] ?? "")]}
-              leaves={leaves.map(short)}
-              txs={txs}
-              highlightLeft={dirty}
-            />
-          </div>
-          <aside className="rounded-xl bg-muted/60 p-4">
-            <p className="mb-3 flex items-center gap-2 text-body font-semibold">
-              <ZapIcon className="size-4 text-brand" aria-hidden />
-              How it works
-            </p>
-            <ol className="flex flex-col gap-3 caption text-muted-foreground">
-              <li className="flex gap-2">
-                <Step n={1} /> Hash each transaction.
-              </li>
-              <li className="flex gap-2">
-                <Step n={2} /> Combine pairs of hashes and hash them again.
-              </li>
-              <li className="flex gap-2">
-                <Step n={3} /> Repeat until you get one hash — the Merkle root.
-              </li>
-            </ol>
-          </aside>
+        <div className="grid items-start gap-3 @min-[48rem]/explorer:grid-cols-[minmax(0,1fr)_15rem] @min-[48rem]/explorer:gap-5">
+          <Diagram
+            root={short(root)}
+            parents={[short(parents[0] ?? ""), short(parents[1] ?? "")]}
+            leaves={leaves.map(short)}
+            txs={txs}
+            highlightLeft={dirty}
+          />
+          <Explainer icon={ZapIcon} title="How it works" render={() => <HowItWorks />} />
         </div>
       </div>
 
-      <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_18rem]">
-        <form
-          className="rounded-2xl border border-border bg-card p-4 sm:p-5"
+      <div className="grid items-start gap-3 @min-[48rem]/explorer:grid-cols-[minmax(0,1fr)_18rem]">
+        <div
+          className="flex flex-col gap-3 rounded-2xl border border-border bg-card p-3 text-foreground sm:p-4"
           aria-labelledby={`${amountId}-title`}
-          onSubmit={(event) => {
-            event.preventDefault();
-            apply();
-          }}
         >
-          <div className="mb-4 flex items-start gap-3">
-            <FlaskConicalIcon className="mt-0.5 size-5 shrink-0 text-brand" aria-hidden />
-            <div>
-              <h3 id={`${amountId}-title`} className="text-body font-semibold">
+          <div className="flex items-center gap-2 sm:items-start sm:gap-3">
+            <FlaskConicalIcon className="size-icon shrink-0 text-brand sm:mt-0.5" aria-hidden />
+            <div className="min-w-0">
+              <h3 id={`${amountId}-title`} className="text-body font-semibold text-balance">
                 Try it: change a transaction
               </h3>
-              <p className="caption text-muted-foreground">Edit a transaction and see how the hashes change.</p>
+              <p className="caption text-pretty text-muted-foreground">
+                Change one amount and see how the hashes change.
+              </p>
             </div>
           </div>
-          <div className="flex flex-wrap items-center gap-3">
-            <span className="inline-flex items-center gap-2 rounded-xl border border-border px-3 py-2 caption">
-              <Face name="Alice" variant="short" />
-              Alice → Bob
-            </span>
-            <label htmlFor={amountId} className="sr-only">
-              Amount Alice pays Bob, in dollars
-            </label>
-            <span className="relative">
-              <span className="pointer-events-none absolute inset-y-0 left-3 flex items-center caption text-muted-foreground" aria-hidden>
-                $
-              </span>
-              <input
-                id={amountId}
-                inputMode="decimal"
-                value={draft}
-                onChange={(event) => setDraft(event.target.value)}
-                className="w-28 rounded-xl border border-border bg-background py-2 pr-3 pl-7 text-body"
-              />
-            </span>
-            <Button type="submit">
-              <span aria-hidden className="mr-1">
-                ▷
-              </span>
-              Apply change
-            </Button>
-            <Button type="button" variant="outline" icon={RotateCcwIcon} onClick={reset}>
-              Reset
-            </Button>
-          </div>
-        </form>
-        <aside className="rounded-2xl bg-muted/60 p-4 sm:p-5">
-          <p className="mb-2 flex items-center gap-2 text-body font-semibold">
-            <FingerprintIcon className="size-4 text-brand" aria-hidden />
-            What happens?
-          </p>
-          <p className="caption text-muted-foreground">
-            {dirty
-              ? "The transaction hash changes, which updates its parent hash and the Merkle root. The other branch stays the same."
-              : "Apply a new amount. The leaf, its parent, and the Merkle root will change. The other branch stays the same."}
-          </p>
-        </aside>
+          <AmountBroadcast
+            layout="panel"
+            subject="Alice pays Bob"
+            leading={<Face name="Alice" variant="short" />}
+            value={txs[0]?.amount ?? ORIGINAL_AMOUNT}
+            original={ORIGINAL_AMOUNT}
+            preset={PRESET_AMOUNT}
+            onChange={setAmount}
+          />
+        </div>
+        <Explainer icon={FingerprintIcon} title="What happens?" render={() => <WhatHappens dirty={dirty} />} />
       </div>
     </figure>
+  );
+}
+
+function Explainer({
+  icon: Icon,
+  title,
+  render,
+}: {
+  icon: LucideIcon;
+  title: string;
+  render: () => ReactNode;
+}) {
+  return (
+    <div className="min-w-0">
+      <details className="group/explain rounded-xl bg-muted/60 @min-[48rem]/explorer:hidden">
+        <summary className="flex min-h-11 cursor-pointer list-none items-center gap-2 rounded-xl px-3 py-2 text-foreground outline-none focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:ring-inset [&::-webkit-details-marker]:hidden [&::marker]:content-none">
+          <Icon className="size-icon-sm shrink-0 text-brand" aria-hidden />
+          <span className="text-chrome font-semibold">{title}</span>
+          <ChevronDownIcon
+            aria-hidden
+            className="ms-auto size-icon-sm shrink-0 text-muted-foreground transition-transform duration-200 -rotate-90 group-open/explain:rotate-0 motion-reduce:transition-none"
+          />
+        </summary>
+        <div className="px-3 pb-3">{render()}</div>
+      </details>
+      <aside className="hidden rounded-xl bg-muted/60 p-3 @min-[48rem]/explorer:block sm:p-4">
+        <p className="mb-2 flex items-center gap-2 text-chrome font-semibold text-foreground">
+          <Icon className="size-icon-sm text-brand" aria-hidden />
+          {title}
+        </p>
+        {render()}
+      </aside>
+    </div>
+  );
+}
+
+function HowItWorks() {
+  return (
+    <ol className="flex flex-col gap-2 caption text-pretty text-muted-foreground">
+      <li className="flex gap-2">
+        <Step n={1} /> Hash each transaction.
+      </li>
+      <li className="flex gap-2">
+        <Step n={2} /> Combine pairs of hashes and hash them again.
+      </li>
+      <li className="flex gap-2">
+        <Step n={3} /> Repeat until you get one hash — the Merkle root.
+      </li>
+    </ol>
+  );
+}
+
+function WhatHappens({ dirty }: { dirty: boolean }) {
+  return (
+    <p role="status" className="caption text-pretty text-muted-foreground">
+      {dirty
+        ? "The transaction hash changes, which updates its parent hash and the Merkle root. The other branch stays the same."
+        : "Change the amount. The leaf, its parent, and the Merkle root will change. The other branch stays the same."}
+    </p>
   );
 }
 
@@ -177,26 +192,27 @@ function Step({ n }: { n: number }) {
   );
 }
 
-function Face({ name, variant }: { name: string; variant: FaceVariant }) {
+function Face({ name, variant, className }: { name: string; variant: FaceVariant; className?: string }) {
   return (
-    <span className={cn(FACE_CHROME_CLASS, "size-8")} aria-hidden>
+    <span className={cn(FACE_CHROME_CLASS, "size-8", className)} aria-hidden>
       <LedgerPersonFace variant={variant} mood="neutral" className={FACE_INSET_CLASS} />
       <span className="sr-only">{name}</span>
     </span>
   );
 }
 
-function HashNode({ label, title, alert }: { label: string; title: string; alert?: boolean }) {
+function HashNode({ label, title, alert }: { label: string; title?: string; alert?: boolean }) {
   return (
     <div
       className={cn(
-        "flex items-center gap-2 rounded-full border bg-background px-3 py-1.5 caption shadow-sm",
+        "flex w-max max-w-full items-center gap-1 rounded-full border bg-background px-1.5 py-0.5 text-[0.6875rem] leading-tight whitespace-nowrap shadow-sm",
+        "@[40rem]/tree:gap-2 @[40rem]/tree:px-3 @[40rem]/tree:py-1.5 @[40rem]/tree:text-[0.875em]",
         alert ? "border-destructive text-destructive" : "border-border text-foreground",
       )}
     >
-      <FingerprintIcon className={cn("size-4", alert ? "text-destructive" : "text-muted-foreground")} aria-hidden />
+      <FingerprintIcon className={cn("size-3 shrink-0 @[40rem]/tree:size-4", alert ? "text-destructive" : "text-muted-foreground")} aria-hidden />
       <span>
-        <span className="font-semibold">{title}</span>{" "}
+        {title ? <span className="font-semibold">{title} </span> : null}
         <span className="font-mono">{label}</span>
       </span>
     </div>
@@ -205,16 +221,16 @@ function HashNode({ label, title, alert }: { label: string; title: string; alert
 
 function Fork({ leftAlert, rightAlert }: { leftAlert?: boolean; rightAlert?: boolean }) {
   return (
-    <svg viewBox="0 0 100 32" preserveAspectRatio="none" className="h-8 w-full" aria-hidden>
+    <svg viewBox="0 0 100 28" preserveAspectRatio="none" className="h-4 w-full @[40rem]/tree:h-6" aria-hidden>
       <path
-        d="M50 0 C 50 16, 25 16, 25 32"
+        d="M50 0 C 50 14, 25 14, 25 28"
         fill="none"
         stroke={leftAlert ? "var(--destructive)" : "var(--border)"}
         strokeWidth="1.75"
         vectorEffect="non-scaling-stroke"
       />
       <path
-        d="M50 0 C 50 16, 75 16, 75 32"
+        d="M50 0 C 50 14, 75 14, 75 28"
         fill="none"
         stroke={rightAlert ? "var(--destructive)" : "var(--border)"}
         strokeWidth="1.75"
@@ -224,7 +240,49 @@ function Fork({ leftAlert, rightAlert }: { leftAlert?: boolean; rightAlert?: boo
   );
 }
 
-function Tree({
+function TxTile({ tx, alert }: { tx: Tx; alert: boolean }) {
+  return (
+    <div
+      className={cn(
+        "flex w-full min-w-0 flex-col items-center gap-0.5 rounded-xl border bg-background px-1 py-1 text-center caption",
+        "@[40rem]/tree:flex-row @[40rem]/tree:items-center @[40rem]/tree:gap-2 @[40rem]/tree:px-2 @[40rem]/tree:py-1.5 @[40rem]/tree:text-start",
+        alert ? "border-destructive" : "border-border",
+      )}
+    >
+      <Face name={tx.from} variant={tx.variant} className="size-6 @[40rem]/tree:size-7" />
+      <span className="min-w-0">
+        <span className="block font-medium leading-tight text-pretty text-foreground">
+          {tx.from} → {tx.to}
+        </span>
+        <span className={alert ? "font-semibold text-destructive" : "text-muted-foreground"}>${tx.amount}</span>
+      </span>
+    </div>
+  );
+}
+
+function useScrollableRegion(ref: RefObject<HTMLDivElement | null>) {
+  const [overflows, setOverflows] = useState(false);
+
+  useEffect(() => {
+    const element = ref.current;
+    if (!element) return;
+
+    const update = () => {
+      setOverflows(element.scrollWidth - element.clientWidth > 1);
+    };
+
+    update();
+    const observer = new ResizeObserver(update);
+    observer.observe(element);
+    const inner = element.firstElementChild;
+    if (inner) observer.observe(inner);
+    return () => observer.disconnect();
+  }, [ref]);
+
+  return overflows;
+}
+
+function Diagram({
   root,
   parents,
   leaves,
@@ -237,51 +295,43 @@ function Tree({
   txs: Tx[];
   highlightLeft: boolean;
 }) {
+  const scrollerRef = useRef<HTMLDivElement>(null);
+  const overflows = useScrollableRegion(scrollerRef);
+
   return (
-    <div className="flex flex-col">
-      <div className="flex justify-center">
-        <HashNode label={root} title="Merkle root" alert={highlightLeft} />
-      </div>
-      <Fork leftAlert={highlightLeft} />
-      <div className="grid grid-cols-2">
+    <div
+      ref={scrollerRef}
+      className="@container/tree min-w-0 overflow-x-auto overscroll-x-contain rounded-lg focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
+      tabIndex={overflows ? 0 : undefined}
+      role={overflows ? "region" : undefined}
+      aria-label={overflows ? "Merkle tree diagram. Scroll sideways to see all four transactions." : undefined}
+    >
+      <div className="flex w-full min-w-0 flex-col px-px @[40rem]/tree:min-w-[40rem]">
         <div className="flex justify-center">
-          <HashNode label={parents[0]} title="" alert={highlightLeft} />
+          <HashNode label={root} title="Merkle root" alert={highlightLeft} />
         </div>
-        <div className="flex justify-center">
-          <HashNode label={parents[1]} title="" />
-        </div>
-      </div>
-      <div className="grid grid-cols-2">
         <Fork leftAlert={highlightLeft} />
-        <Fork />
-      </div>
-      <div className="grid grid-cols-4 gap-2">
-        {leaves.map((label, index) => (
-          <div key={index} className="flex justify-center">
-            <HashNode label={label} title="" alert={highlightLeft && index === 0} />
-          </div>
-        ))}
-      </div>
-      <div className="mt-2 grid grid-cols-4 gap-2">
-        {txs.map((tx, index) => (
-          <div
-            key={`${tx.from}-${tx.to}`}
-            className={cn(
-              "flex items-center gap-2 rounded-xl border bg-background px-2 py-2 caption",
-              highlightLeft && index === 0 ? "border-destructive" : "border-border",
-            )}
-          >
-            <Face name={tx.from} variant={tx.variant} />
-            <span className="min-w-0">
-              <span className="block truncate font-medium">
-                {tx.from} → {tx.to}
-              </span>
-              <span className={highlightLeft && index === 0 ? "text-destructive" : "text-muted-foreground"}>
-                ${tx.amount}
-              </span>
-            </span>
-          </div>
-        ))}
+        <div className="grid grid-cols-2 gap-1.5 @[40rem]/tree:gap-3">
+          {([0, 1] as const).map((branch) => (
+            <div key={branch} className="flex min-w-0 flex-col items-center">
+              <HashNode label={parents[branch] ?? ""} alert={highlightLeft && branch === 0} />
+              <Fork leftAlert={highlightLeft && branch === 0} />
+              <div className="grid w-full grid-cols-2 gap-1.5 @[40rem]/tree:gap-2">
+                {[0, 1].map((offset) => {
+                  const index = branch * 2 + offset;
+                  const tx = txs[index];
+                  if (!tx) return null;
+                  return (
+                    <div key={`${tx.from}-${tx.to}`} className="flex min-w-0 flex-col items-center gap-1.5">
+                      <HashNode label={leaves[index] ?? ""} alert={highlightLeft && index === 0} />
+                      <TxTile tx={tx} alert={highlightLeft && index === 0} />
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+          ))}
+        </div>
       </div>
     </div>
   );

@@ -5,7 +5,7 @@ import { cn } from "@/lib/utils";
 
 const TONE = {
   brand: {
-    shell: "items-center rounded-lg border-brand/40 bg-surface",
+    shell: "rounded-lg border-brand/40 bg-surface",
     icon: "text-brand-text",
     title: "text-foreground",
   },
@@ -15,7 +15,7 @@ const TONE = {
     title: "text-foreground",
   },
   notice: {
-    shell: "items-start rounded-lg border-foreground/15 bg-accent",
+    shell: "rounded-lg border-foreground/15 bg-accent",
     icon: "text-brand-text",
     title: "text-foreground",
   },
@@ -57,13 +57,12 @@ export function Callout({
   return (
     <aside
       role="note"
-      className={cn("callout flex w-full", styles.shell, className)}
+      className={cn("callout flex w-full items-start", styles.shell, className)}
     >
       {Icon ? (
-        <Icon
-          className={cn("mt-0.5 size-icon shrink-0", styles.icon)}
-          aria-hidden
-        />
+        <span className="inline-flex h-[1lh] shrink-0 items-center">
+          <Icon className={cn("size-icon", styles.icon)} aria-hidden />
+        </span>
       ) : null}
       <p className="min-w-0 text-pretty text-foreground/90">
         {titleLabel ? (

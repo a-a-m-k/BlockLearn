@@ -258,9 +258,9 @@ function MethodDemo({
   }
 
   return (
-    <div className={cn(COMPARE_SPLIT, "xl:items-center")}>
-      <div className="hidden xl:block" aria-hidden />
-      <div className="hidden xl:block" aria-hidden />
+    <div className={cn(COMPARE_SPLIT, "@[40rem]/compare:items-center")}>
+      <div className="hidden @[40rem]/compare:block" aria-hidden />
+      <div className="hidden @[40rem]/compare:block" aria-hidden />
       <CompareResultCard result={method.result} accent={method.accent} />
     </div>
   );
@@ -298,14 +298,25 @@ export function ConsensusComparePanel({
         />
       </div>
       <MethodSteps method={method} />
-      <div className="flex flex-col gap-4">
+      <figure
+        className={cn(
+          "@container/compare diagram-shell flex flex-col overflow-hidden",
+          method.accent === "pow"
+            ? "border border-pow/35"
+            : "border border-stake/35",
+        )}
+        aria-label="Consensus method demo"
+      >
         <DemoPlaybackBar
           playing={playback.playing}
           hasPlayed={playback.hasPlayed}
           reducedMotion={playback.reducedMotion}
           onPlay={playback.play}
+          accent={method.accent}
         />
-        <MethodDemo method={method} playback={playback} />
+        <div className="flex flex-col gap-4 px-4 py-5 sm:py-5">
+          <MethodDemo method={method} playback={playback} />
+        </div>
         {method.footer ? (
           <MethodFooter
             footer={{
@@ -317,7 +328,7 @@ export function ConsensusComparePanel({
             done={playback.done}
           />
         ) : null}
-      </div>
+      </figure>
       {method.callout ? (
         <Callout
           tone={method.accent === "pow" ? "pow" : "stake"}

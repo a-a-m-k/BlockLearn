@@ -1,6 +1,6 @@
 "use client";
 
-import { useSyncExternalStore, type ReactNode } from "react";
+import { useId, useSyncExternalStore, type ReactNode } from "react";
 import { RadioIcon, TriangleAlertIcon } from "lucide-react";
 
 import { Callout } from "@/components/callout";
@@ -29,19 +29,19 @@ type DistributedLedgerBlockProps = {
   block: Extract<ContentBlock, { type: "distributed-ledger" }>;
 };
 
-const STACKED_QUERY = "(max-width: 767px)";
+const NARROW_QUERY = "(max-width: 639px)";
 
-function subscribeStacked(onChange: () => void) {
-  const media = window.matchMedia(STACKED_QUERY);
+function subscribeNarrow(onChange: () => void) {
+  const media = window.matchMedia(NARROW_QUERY);
   media.addEventListener("change", onChange);
   return () => media.removeEventListener("change", onChange);
 }
 
-/** True while notebooks are stacked. Desktop network starts at md. */
-function useStackedCopies() {
+/** Phone list. The compact grid and the large-screen network are CSS. */
+function useNarrowCopies() {
   return useSyncExternalStore(
-    subscribeStacked,
-    () => window.matchMedia(STACKED_QUERY).matches,
+    subscribeNarrow,
+    () => window.matchMedia(NARROW_QUERY).matches,
     () => false,
   );
 }
@@ -58,11 +58,12 @@ export function DistributedLedgerBlock({ block }: DistributedLedgerBlockProps) {
     setAliceAmount,
     broadcastNext,
   } = useDistributedLedger(block);
-  const stacked = useStackedCopies();
+  const narrow = useNarrowCopies();
+  const accordionName = useId();
 
   const broadcastCallout =
     status === "broadcasting" ? (
-      <BroadcastCallout stacked={stacked} />
+      <BroadcastCallout stacked={narrow} />
     ) : null;
 
   return (
@@ -70,7 +71,7 @@ export function DistributedLedgerBlock({ block }: DistributedLedgerBlockProps) {
       <NetworkStage
         status={status}
         hub={
-          status === "broadcasting" && !stacked ? (
+          status === "broadcasting" && !narrow ? (
             <SyncLifecycle key="sync-hub" className="size-full">
               <SyncHubVisual />
             </SyncLifecycle>
@@ -79,7 +80,7 @@ export function DistributedLedgerBlock({ block }: DistributedLedgerBlockProps) {
         overlay={
           <StageOverlay
             status={status}
-            stacked={stacked}
+            stacked={narrow}
             broadcastCallout={broadcastCallout}
           />
         }
@@ -94,11 +95,12 @@ export function DistributedLedgerBlock({ block }: DistributedLedgerBlockProps) {
             aliceEntries={aliceEntries}
             newRowIndex={newRowIndex}
             onAliceAmountChange={setAliceAmount}
+            accordionName={accordionName}
           />
         ))}
       </NetworkStage>
 
-      <div className="flex flex-col gap-3 border-t border-border bg-card p-4 sm:flex-row sm:items-center sm:p-5">
+      <div className="flex flex-col gap-2 border-t border-border bg-card p-3 sm:flex-row sm:items-center sm:gap-3 sm:p-5">
         <Button
           type="button"
           variant="default"
@@ -118,8 +120,8 @@ export function DistributedLedgerBlock({ block }: DistributedLedgerBlockProps) {
         </p>
       </div>
 
-      {!stacked && broadcastCallout ? (
-        <div className="border-t border-border p-4 sm:p-5">
+      {!narrow && broadcastCallout ? (
+        <div className="border-t border-border p-3 sm:p-5">
           {broadcastCallout}
         </div>
       ) : null}
@@ -189,6 +191,7 @@ function NetworkPeerCopy({
   aliceEntries,
   newRowIndex,
   onAliceAmountChange,
+  accordionName,
 }: {
   person: NetworkPerson;
   status: NetworkStatus;
@@ -197,6 +200,7 @@ function NetworkPeerCopy({
   aliceEntries: AmountEntry[];
   newRowIndex: number | null;
   onAliceAmountChange: (index: number, amount: number) => void;
+  accordionName: string;
 }) {
   const presentation = peerCopyPresentation(person, status, mismatching);
 
@@ -215,6 +219,7 @@ function NetworkPeerCopy({
       onAmountChange={
         presentation.isCheater ? onAliceAmountChange : undefined
       }
+      accordionName={accordionName}
       className={POSITION_CLASS[person.position]}
     />
   );

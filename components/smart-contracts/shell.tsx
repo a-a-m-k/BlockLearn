@@ -2,9 +2,6 @@ import type { ComponentProps } from "react";
 
 import { cn } from "@/lib/utils";
 
-const SC_PANEL =
-  "diagram-panel diagram-pad flex w-full min-w-0 flex-col gap-4 text-foreground";
-
 export const SC_STEP =
   "rounded-lg border border-muted-foreground/50 px-3 py-2.5 text-left transition-colors outline-none focus-visible:ring-3 focus-visible:ring-ring/50";
 
@@ -20,7 +17,10 @@ export function ScPanel({
   ...props
 }: ComponentProps<"div">) {
   return (
-    <div className={cn(SC_PANEL, className)} {...props}>
+    <div
+      className={cn("diagram-stack w-full gap-2.5 sm:gap-4 text-foreground", className)}
+      {...props}
+    >
       {children}
     </div>
   );

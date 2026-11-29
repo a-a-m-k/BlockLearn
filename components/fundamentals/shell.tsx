@@ -1,18 +1,25 @@
 import type { ReactNode } from "react";
 
+import { cn } from "@/lib/utils";
+
+/** Default vertical rhythm for diagram stacks. Keep as Tailwind so callers can override via twMerge. */
+export const DIAGRAM_STACK_GAP = "gap-2.5 sm:gap-4";
+
 export function DiagramFrame({
   label,
   children,
   controls,
+  className,
 }: {
   label: string;
   children: ReactNode;
   controls?: ReactNode;
+  className?: string;
 }) {
   return (
     <figure
       aria-label={label}
-      className="diagram-panel flex min-w-0 flex-col gap-4 p-4 sm:p-5"
+      className={cn("diagram-stack", DIAGRAM_STACK_GAP, className)}
     >
       {controls}
       {children}

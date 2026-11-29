@@ -1,13 +1,19 @@
 import type { ChapterSlug } from "@/lib/course";
 import type { ContentBlock } from "@/lib/content/blocks";
 
+import { beyondBlockchainBlocks } from "@/lib/content/beyond-blockchain";
 import { blocksAndHashesBlocks } from "@/lib/content/blocks-and-hashes";
 import { consensusBlocks } from "@/lib/content/consensus";
 import { smartContractsBlocks } from "@/lib/content/smart-contracts";
 import { transactionsBlocks } from "@/lib/content/transactions";
 import { whatIsBlockchainBlocks } from "@/lib/content/what-is-blockchain";
 
-export type { ContentBlock } from "@/lib/content/blocks";
+export type {
+  ContentBlock,
+  ContentIconName,
+  StructuralBlockType,
+} from "@/lib/content/blocks";
+export { STRUCTURAL_BLOCK_TYPES } from "@/lib/content/blocks";
 
 type ChapterContent = {
   slug: ChapterSlug;
@@ -34,6 +40,10 @@ const contentBySlug = {
   "smart-contracts": {
     slug: "smart-contracts",
     blocks: smartContractsBlocks,
+  },
+  "beyond-blockchain": {
+    slug: "beyond-blockchain",
+    blocks: beyondBlockchainBlocks,
   },
 } as const satisfies Record<ChapterSlug, ChapterContent>;
 

@@ -19,6 +19,8 @@ type LedgerEntryRowProps = {
   editable?: boolean;
   /** Tighter type/padding for narrow block diagrams. */
   compact?: boolean;
+  /** Compact through the medium grid, comfortable again at the large-screen network. */
+  compactBelowLg?: boolean;
   /** Shown beside the names when this line no longer matches the original. */
   edited?: boolean;
   /** Absolute amount (already preferred over delta bumps). */
@@ -46,6 +48,7 @@ export function LedgerEntryRow({
   amountTone = "default",
   editable = false,
   compact = false,
+  compactBelowLg = false,
   edited = false,
   onAmountChange,
   cueClassName,
@@ -70,9 +73,11 @@ export function LedgerEntryRow({
       <div
         className={cn(
           "flex h-full min-w-0 items-center justify-between leading-tight",
-          compact
-            ? "gap-1 px-3 py-1.5 caption sm:gap-1.5 sm:py-1.5 sm:text-body md:gap-2 md:px-2.5 md:py-2 lg:px-3"
-            : "gap-2 px-2 py-2 text-body sm:gap-2.5 sm:px-2.5 sm:py-2.5 md:gap-3 md:px-3 md:py-2.5",
+          compactBelowLg
+            ? "gap-1.5 px-2.5 py-1.5 text-chrome lg:gap-3 lg:px-3 lg:py-2.5 lg:text-body"
+            : compact
+              ? "gap-1 px-3 py-1.5 caption sm:gap-1.5 sm:py-1.5 sm:text-body md:gap-2 md:px-2.5 md:py-2 lg:px-3"
+              : "gap-2 px-2 py-2 text-body sm:gap-2.5 sm:px-2.5 sm:py-2.5 md:gap-3 md:px-3 md:py-2.5",
         )}
       >
         <span className="flex min-w-0 flex-1 items-baseline gap-1.5">
@@ -99,7 +104,13 @@ export function LedgerEntryRow({
             onEditSession={onEditSession}
           />
         ) : (
-          <span className={cn(amountSlotClass(compact), amountClass)}>
+          <span
+            className={cn(
+              amountSlotClass(compact || compactBelowLg),
+              compactBelowLg && "lg:min-w-16",
+              amountClass,
+            )}
+          >
             <span>$</span>
             <span className="text-right" style={amountDigitsStyle()}>
               {amount}

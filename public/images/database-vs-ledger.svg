@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="420" viewBox="0 0 1240 420" fill="none">
+  <g font-family="ui-sans-serif, system-ui, sans-serif">
+    <rect x="40" y="36" width="520" height="348" rx="28" fill="#ffffff" stroke="#e2e4e8" stroke-width="2"/>
+    <text x="300" y="88" text-anchor="middle" fill="#5c6570" font-size="20" font-weight="700" letter-spacing="0.12em">DATABASE</text>
+    <ellipse cx="300" cy="150" rx="110" ry="36" fill="#eef2f7" stroke="#9bb6d8" stroke-width="2.5"/>
+    <path d="M190 150v90c0 20 49 36 110 36s110-16 110-36v-90" fill="#ffffff" stroke="#9bb6d8" stroke-width="2.5"/>
+    <ellipse cx="300" cy="150" rx="110" ry="36" fill="none" stroke="#9bb6d8" stroke-width="2.5"/>
+    <path d="M190 195c0 20 49 36 110 36s110-16 110-36" fill="none" stroke="#9bb6d8" stroke-width="2.5"/>
+    <path d="M190 240c0 20 49 36 110 36s110-16 110-36" fill="none" stroke="#9bb6d8" stroke-width="2.5"/>
+    <circle cx="300" cy="320" r="20" fill="#1f6bf0" opacity="0.9"/>
+    <text x="300" y="326" text-anchor="middle" fill="#ffffff" font-size="15" font-weight="700">1</text>
+    <text x="300" y="358" text-anchor="middle" fill="#5c6570" font-size="17">One operator writes</text>
+
+    <rect x="680" y="36" width="520" height="348" rx="28" fill="#ffffff" stroke="#e2e4e8" stroke-width="2"/>
+    <text x="940" y="88" text-anchor="middle" fill="#5c6570" font-size="20" font-weight="700" letter-spacing="0.12em">SHARED LEDGER</text>
+    <rect x="780" y="130" width="100" height="120" rx="16" fill="#f3f5f8" stroke="#9bb6d8" stroke-width="2.5"/>
+    <rect x="890" y="130" width="100" height="120" rx="16" fill="#f3f5f8" stroke="#9bb6d8" stroke-width="2.5"/>
+    <rect x="1000" y="130" width="100" height="120" rx="16" fill="#f3f5f8" stroke="#9bb6d8" stroke-width="2.5"/>
+    <text x="830" y="200" text-anchor="middle" fill="#1a5fd6" font-size="20" font-weight="700">A</text>
+    <text x="940" y="200" text-anchor="middle" fill="#1a5fd6" font-size="20" font-weight="700">B</text>
+    <text x="1050" y="200" text-anchor="middle" fill="#1a5fd6" font-size="20" font-weight="700">C</text>
+    <path d="M880 190 H890" stroke="#1f6bf0" stroke-width="3" stroke-linecap="round" opacity="0.55"/>
+    <path d="M990 190 H1000" stroke="#1f6bf0" stroke-width="3" stroke-linecap="round" opacity="0.55"/>
+    <circle cx="870" cy="320" r="16" fill="#1f6bf0" opacity="0.85"/>
+    <circle cx="940" cy="320" r="16" fill="#1f6bf0" opacity="0.85"/>
+    <circle cx="1010" cy="320" r="16" fill="#1f6bf0" opacity="0.85"/>
+    <text x="940" y="358" text-anchor="middle" fill="#5c6570" font-size="17">Several writers, shared rule</text>
+
+    <path d="M580 210h40m-12-14 14 14-14 14" stroke="#9bb6d8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

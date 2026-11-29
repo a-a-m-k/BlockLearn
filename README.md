@@ -1,4 +1,4 @@
-# Blocklearn
+# Chainlab
 
 The diagrams are the product: you change them, the rules are tested functions, and each correct quiz answer moves progress in the browser.
 
@@ -10,7 +10,7 @@ The diagrams are the product: you change them, the rules are tested functions, a
 
 ![Miners race, and Alex adds the next block](public/images/readme-consensus.png)
 
-A short interactive course on how blockchains work. Five chapters: shared ledgers, hashes, consensus, transactions, and smart contracts.
+A short interactive course on how blockchains work. Six chapters: shared ledgers, hashes, agreement and governance, transactions, smart contracts, and when a blockchain is worth using.
 
 ## Deploy
 

@@ -32,11 +32,18 @@ export function scrambleHash(name: string, nonce: number) {
   return hashHex(`${name}:${nonce}`);
 }
 
+/** Each participant tries their own nonce, and the same tick always matches. */
+export function participantNonce(tick: number, index: number) {
+  return tick * 3 + index + 1;
+}
+
 export function tickRaceHashes(
   miners: readonly Pick<RaceMiner, "name">[],
-  nonce: number,
+  tick: number,
 ) {
-  return miners.map((miner) => scrambleHash(miner.name, nonce));
+  return miners.map((miner, index) =>
+    scrambleHash(miner.name, participantNonce(tick, index)),
+  );
 }
 
 /**
@@ -86,8 +93,13 @@ export function minerWon(raceSolved: boolean, minerSolved: boolean) {
   return raceSolved && minerSolved;
 }
 
+/** Preview copy shown before the race, in the same slots the live values use. */
+export const MINER_READY_LABEL = "Ready to search";
+export const MINER_NONCE_PLACEHOLDER = "— — —";
+export const MINER_HASH_WAITING = "Waiting for first attempt...";
+
 export function minerAttemptLabel(idle: boolean, trying: string) {
-  return idle ? "Ready" : trying;
+  return idle ? MINER_READY_LABEL : trying;
 }
 
 /** Drop placeholder dots, then take a short head and tail for the badge. */

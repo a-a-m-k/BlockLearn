@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 
 import { chapters } from "../lib/course";
-import { getTotalQuizQuestions } from "../lib/quiz-meta";
+import { getQuizQuestionCount, getTotalQuizQuestions } from "../lib/quiz-meta";
 import {
   PROGRESS_STORAGE_KEY,
   answerCorrectly,
@@ -116,20 +116,23 @@ test("reset asks first, then clears progress for good", async ({ page }) => {
 test("the course-complete dialog opens once, on the last answer", async ({
   page,
 }) => {
+  const last = chapters[chapters.length - 1];
+  if (!last) throw new Error("course catalog is empty");
+  const lastIndex = getQuizQuestionCount(last.slug) - 1;
+  const lastKey = `${last.slug}:${lastIndex}`;
   const allKeys = chapters.flatMap((chapter) => questionKeys(chapter.slug));
-  const lastKey = "smart-contracts:2";
   await seedProgress(
     page,
     allKeys.filter((key) => key !== lastKey),
   );
 
-  await openChapter(page, "smart-contracts");
+  await openChapter(page, last.slug);
   await expect(progressStatus(page, getTotalQuizQuestions() - 1)).toBeVisible();
 
   const dialog = page.getByRole("alertdialog", { name: "You're done" });
   await expect(dialog).toHaveCount(0);
 
-  await answerCorrectly(page, "smart-contracts", 2);
+  await answerCorrectly(page, last.slug, lastIndex);
   await expect(dialog).toBeVisible();
   await dialog.getByRole("button", { name: "Nice" }).click();
   await expect(dialog).toBeHidden();

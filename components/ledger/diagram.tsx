@@ -50,7 +50,7 @@ export function CentralizedLedgerDiagram({
       className="relative mx-auto w-full max-w-3xl text-muted-foreground"
       aria-label={`${keeper.name}'s notebook that others read from`}
     >
-      <div className="mb-8 flex items-start justify-center gap-8 sm:gap-14">
+      <div className="mb-4 flex items-start justify-center gap-5 sm:mb-8 sm:gap-14">
         {readers.map((person) => (
           <PersonAvatar
             key={person.name}
@@ -58,13 +58,13 @@ export function CentralizedLedgerDiagram({
             variant={person.variant}
             mood={person.mood}
             gaze={{ x: person.gaze?.x ?? 0, y: person.gaze?.y ?? 1 }}
-            className="w-11"
-            faceClassName="size-11"
+            className="w-9 sm:w-11"
+            faceClassName="size-9 sm:size-11"
           />
         ))}
       </div>
 
-      <div className="mx-auto flex w-full max-w-md flex-col items-stretch gap-4">
+      <div className="mx-auto flex w-full max-w-md flex-col items-stretch gap-3 sm:gap-4">
         <div className="relative w-full overflow-hidden rounded-xl border border-border bg-surface">
           <NotebookHeading
             face={

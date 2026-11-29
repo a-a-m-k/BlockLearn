@@ -40,13 +40,13 @@ export const whatIsBlockchainBlocks: ContentBlock[] = [
     blocks: [
       {
         type: "paragraph",
-        text: "They do not want Bob to be the only writer, so each of them keeps the same list. A new debt counts only when it lands in every notebook. Broadcast the next debt and watch it arrive on all four copies.",
+        text: "They do not want Bob to be the only writer, so each of them keeps the same list. A new debt has to reach every notebook before anyone can check it. Broadcast the next debt and watch it arrive on all four copies.",
       },
       {
         type: "distributed-ledger",
         entries: [
           { from: "Alice", to: "Bob", amount: "$10" },
-          { from: "Bob", to: "Emma", amount: "$25" },
+          { from: "Emma", to: "Bob", amount: "$25" },
         ],
       },
       {
@@ -55,7 +55,7 @@ export const whatIsBlockchainBlocks: ContentBlock[] = [
       },
       {
         type: "paragraph",
-        text: "The broadcast above can reach all four because the group is small. On a larger network Alice still does not call everyone. She tells the people next to her, and they tell theirs. Send Alice’s update and watch that same kind of new line travel from neighbor to neighbor.",
+        text: "The broadcast above can reach all four because the group is small. On a larger network Alex still does not call everyone. He tells the people next to him, and they tell theirs. Send Alex’s update and watch that same kind of new line travel from neighbor to neighbor.",
       },
       { type: "network-propagation" },
     ],
@@ -73,6 +73,10 @@ export const whatIsBlockchainBlocks: ContentBlock[] = [
         type: "paragraph",
         text: "The diagram is those two answers, plus the copies you just used. **Centralized** is Bob: everyone asks one keeper. **Distributed** is the bank’s computers: the list is copied, and one organization still decides. **Decentralized** is Alice, Bob, Emma, and Alex: a new line counts only when the copies accept it together.",
       },
+      {
+        type: "paragraph",
+        text: "Accept it together does not have to mean every copy says yes. The friends could agree that three of four is enough. The rule is fixed in advance, and no single keeper decides alone. Chapter 3 compares the rules real networks use.",
+      },
       { type: "architecture-compare" },
     ],
   },
@@ -87,6 +91,10 @@ export const whatIsBlockchainBlocks: ContentBlock[] = [
       },
       {
         type: "paragraph",
+        text: "The name comes from how the lines are stored. New lines are grouped into **blocks**, and each block points to the one before it, so the blocks form a **chain**. Chapter 2 builds that chain.",
+      },
+      {
+        type: "paragraph",
         text: "One question is still open: who else is allowed to keep a copy.",
       },
     ],
@@ -98,7 +106,7 @@ export const whatIsBlockchainBlocks: ContentBlock[] = [
     blocks: [
       {
         type: "paragraph",
-        text: "The four friends already hold copies of the same debts, and nobody else was invited. That ledger is **private**. Only Alice, Bob, Emma, and Alex may keep a copy. A stranger cannot open a fifth notebook and join.",
+        text: "The four friends already hold copies of the same debts, and nobody else was invited. That ledger is **private**. Only Alice, Bob, Emma, and Alex may keep a copy. A stranger cannot open a fifth notebook and join. Private answers who may join. It does not say who decides: the four friends still accept lines together, and none of them is the boss.",
       },
       {
         type: "paragraph",

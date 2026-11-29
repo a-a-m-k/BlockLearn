@@ -4,7 +4,7 @@ import {
   SWAP_LINES,
   advanceSwapLine,
   beginSwapLines,
-  ethInAmount,
+  evaluation,
   reducedSwap,
   requestSwap,
   swapLineAppearance,
@@ -29,7 +29,7 @@ describe("if-then swap", () => {
     expect(reducedSwap(SWAP_LINES.length)).toEqual({ phase: "done", line: 2 });
   });
 
-  it("highlights the current line and shows the incoming ETH once the swap starts", () => {
+  it("highlights the current line while the rule is running", () => {
     expect(swapLineAppearance("idle", 0, -1)).toEqual({
       active: false,
       current: false,
@@ -42,8 +42,19 @@ describe("if-then swap", () => {
       active: false,
       current: false,
     });
-    expect(ethInAmount("idle")).toBe("0");
-    expect(ethInAmount("running")).toBe("0.1");
-    expect(ethInAmount("done")).toBe("0.1");
+  });
+
+  it("sends USDC at 0.1 ETH and skips the action at 0.05 ETH", () => {
+    expect(evaluation("full")).toMatchObject({
+      passes: true,
+      headline: "Condition met",
+      state: "~220 USDC sent to Alice",
+    });
+    expect(evaluation("short")).toMatchObject({
+      passes: false,
+      headline: "Condition failed",
+      action: "sendUSDC() skipped",
+      fee: "The fee can still be paid.",
+    });
   });
 });

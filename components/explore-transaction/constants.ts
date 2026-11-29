@@ -1,33 +1,5 @@
-import type { LucideIcon } from "lucide-react";
-import {
-  CircleDollarSignIcon,
-  ClockIcon,
-  KeyRoundIcon,
-  TagIcon,
-  UserIcon,
-} from "lucide-react";
-
-import type { ContentBlock } from "@/lib/chapter-content";
-
-export type ExploreTransactionContent = Extract<
-  ContentBlock,
-  { type: "explore-transaction" }
->;
-
-export type TransactionField = ExploreTransactionContent["fields"][number];
-
-export type FieldIcon = TransactionField["icon"];
-
-export const FIELD_ICONS: Record<FieldIcon, LucideIcon> = {
-  user: UserIcon,
-  dollar: CircleDollarSignIcon,
-  tag: TagIcon,
-  clock: ClockIcon,
-  key: KeyRoundIcon,
-};
-
 export const PANEL =
-  "rounded-md border border-muted-foreground/50 diagram-pad-loose";
+  "rounded-md border border-muted-foreground/50 p-3 sm:px-5 sm:py-6";
 
 export const CARD_HEADING = "text-body font-semibold tracking-wide text-brand-text";
 

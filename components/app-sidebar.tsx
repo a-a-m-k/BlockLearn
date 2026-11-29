@@ -55,7 +55,7 @@ function SidebarBrand({ onNavigate }: { onNavigate: () => void }) {
         </span>
         <span className="flex min-w-0 flex-col">
           <span className="text-chrome font-bold leading-[18px] text-foreground">
-            Blocklearn
+            Chainlab
           </span>
           <span className="pt-[3px] caption leading-[13.5px] text-muted-foreground">
             {totalChapters} chapters
@@ -127,19 +127,19 @@ function SidebarProgress() {
   } = useProgress();
 
   return (
-    <div className="border-b border-grid px-[18px] pt-[19px] pb-[17px]">
+    <div className="border-b border-grid px-[18px] py-5">
       <Progress
         label="Your progress"
         value={hydrated ? progressPercent : 0}
         aria-busy={!hydrated || undefined}
-        className="gap-0 text-chrome font-bold leading-[16.5px] text-card-foreground [&_[data-slot=progress-indicator]]:bg-brand [&_[data-slot=progress-indicator]]:shadow-brand [&_[data-slot=progress-label]]:py-0 [&_[data-slot=progress-track]]:mt-3 [&_[data-slot=progress-track]]:h-[3px] [&_[data-slot=progress-track]]:rounded-[4px] [&_[data-slot=progress-track]]:bg-grid [&_[data-slot=progress-value]]:font-mono [&_[data-slot=progress-value]]:font-bold [&_[data-slot=progress-value]]:text-[10px] [&_[data-slot=progress-value]]:text-brand-text"
+        className="gap-0 text-chrome font-bold leading-[16.5px] text-card-foreground [&_[data-slot=progress-indicator]]:bg-brand [&_[data-slot=progress-indicator]]:shadow-brand [&_[data-slot=progress-label]]:py-0 [&_[data-slot=progress-track]]:mt-3.5 [&_[data-slot=progress-track]]:h-[3px] [&_[data-slot=progress-track]]:rounded-[4px] [&_[data-slot=progress-track]]:bg-grid [&_[data-slot=progress-value]]:font-mono [&_[data-slot=progress-value]]:font-bold [&_[data-slot=progress-value]]:text-[10px] [&_[data-slot=progress-value]]:text-brand-text"
       >
         <ProgressValue />
       </Progress>
       <p
         role="status"
         aria-live="polite"
-        className="mt-2 caption leading-3 text-muted-foreground"
+        className="mt-3 caption leading-snug text-muted-foreground"
       >
         {hydrated
           ? formatCompletedQuestions(completedQuestionCount, totalQuestions)

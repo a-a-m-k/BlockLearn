@@ -18,6 +18,10 @@ type PersonAvatarProps = {
   className?: string;
   /** Face circle size (defaults to fill the container). */
   faceClassName?: string;
+  /** Optional id so nearby controls can name themselves from this label. */
+  nameId?: string;
+  /** Set false when the diagram draws the name itself, outside the avatar. */
+  showName?: boolean;
   /**
    * `overlay` — name sits under the face without affecting layout (diagram).
    * `stack` — name flows below the face (distributed copies).
@@ -32,14 +36,16 @@ export function PersonAvatar({
   gaze,
   className,
   faceClassName = "size-full",
+  nameId,
   namePlacement = "stack",
+  showName = true,
 }: PersonAvatarProps) {
   return (
     <div
       className={cn(
         "relative flex flex-col items-center",
         namePlacement === "overlay" && "aspect-square",
-        namePlacement === "stack" && "gap-1 md:gap-1.5",
+        namePlacement === "stack" && showName && "gap-1 md:gap-1.5",
         className,
       )}
     >
@@ -51,16 +57,19 @@ export function PersonAvatar({
           className={FACE_INSET_CLASS}
         />
       </div>
-      <span
-        className={cn(
-          "font-medium tracking-wide text-muted-foreground",
-          namePlacement === "stack" && "caption sm:text-body",
-          namePlacement === "overlay" &&
-            "caption pointer-events-none absolute top-full mt-1",
-        )}
-      >
-        {name}
-      </span>
+      {showName ? (
+        <span
+          id={nameId}
+          className={cn(
+            "font-medium tracking-wide text-muted-foreground",
+            namePlacement === "stack" && "caption sm:text-body",
+            namePlacement === "overlay" &&
+              "caption pointer-events-none absolute top-full mt-1",
+          )}
+        >
+          {name}
+        </span>
+      ) : null}
     </div>
   );
 }

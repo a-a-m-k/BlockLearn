@@ -17,11 +17,11 @@ test("editing the hash lab changes its SHA-256 result", async ({ page }) => {
   const figure = page.getByRole("figure", {
     name: /compare SHA-256 hashes/,
   });
-  await expect(figure.getByRole("status")).toContainText("Same input, same SHA-256");
+  await expect(figure.getByRole("status", { name: /Same input, same SHA-256/ })).toBeVisible();
 
   await figure.getByLabel("Hash input").fill("Alice pays Bob 23");
 
-  await expect(figure.getByRole("status")).toContainText("The hash changed");
+  await expect(figure.getByRole("status", { name: /The hash changed/ })).toBeVisible();
 });
 
 test("Bob's notebook amounts can move up or down", async ({ page }) => {
@@ -54,6 +54,8 @@ test("distributed notebooks do not overflow on a phone width", {
     name: /Distributed notebooks/,
   });
   await expect(stage).toBeVisible();
+  await expect(stage.getByRole("button", { name: /Alice/ })).toBeVisible();
+  await stage.getByRole("button", { name: /Alice/ }).click();
 
   const amountFullyVisible = await stage
     .getByRole("listitem")
@@ -88,12 +90,15 @@ test("a broadcast still lands after the layout switches mid-sync", async ({
   const stage = page.getByRole("figure", {
     name: /Distributed notebooks/,
   });
+  const landed = stage
+    .locator("[data-notebook-copy]")
+    .filter({ hasText: "Alex → Alice" });
+  await expect(landed).toHaveCount(0);
+
   await page.getByRole("button", { name: "Broadcast Alex → Alice $8" }).click();
   await page.setViewportSize({ width: 390, height: 800 });
 
-  await expect(
-    stage.getByRole("listitem").filter({ hasText: "Alex → Alice" }),
-  ).toHaveCount(4, { timeout: 10_000 });
+  await expect(landed).toHaveCount(4, { timeout: 10_000 });
 });
 
 test("a broadcast lands on every shared copy", async ({ page }) => {
@@ -116,6 +121,24 @@ test("a broadcast lands on every shared copy", async ({ page }) => {
   ).toBeEnabled();
 });
 
+test("the agreement demo accepts a proposal at the quorum", async ({
+  page,
+}) => {
+  await openChapter(page, "consensus");
+
+  const figure = page.getByRole("figure", { name: "Can the group agree?" });
+  await expect(figure.getByRole("status")).toContainText("Pending");
+
+  for (const name of ["Alice", "Bob", "Emma"]) {
+    await figure.getByRole("button", { name: new RegExp(`${name}.*Approve`) }).click();
+  }
+
+  await expect(figure.getByRole("status")).toContainText("Accepted");
+
+  await figure.getByRole("button", { name: "Reset checks" }).click();
+  await expect(figure.getByRole("status")).toContainText("Pending");
+});
+
 test("consensus can switch methods and play the demo", async ({ page }) => {
   await openChapter(page, "consensus");
 
@@ -129,28 +152,26 @@ test("consensus can switch methods and play the demo", async ({ page }) => {
   await expect(page.getByRole("button", { name: "Replay" })).toBeEnabled();
 });
 
-test("signing a transaction starts the send", async ({ page }) => {
+test("the custody transfer advances with next step", async ({ page }) => {
   await openChapter(page, "transactions");
 
   const figure = page.getByRole("figure", {
-    name: /Create a transaction from Alice to Bob/,
+    name: /Shipment custody transfer from creation through an accepted block/,
   });
-  await expect(figure.getByRole("status")).toHaveText("Ready to sign and send.");
+  await expect(figure.getByRole("status")).toContainText("Created");
 
-  await figure.getByRole("button", { name: "Sign & send" }).click();
-
+  await figure.getByRole("button", { name: "Next step" }).click();
   await expect(figure.getByRole("status")).toContainText("Signed");
+
+  await figure.getByRole("button", { name: "Included" }).click();
+  await expect(figure.getByRole("status")).toContainText(
+    "Included in an accepted block",
+  );
+  await expect(figure.getByRole("button", { name: "Start over" })).toBeVisible();
+
+  await figure.getByRole("button", { name: "Start over" }).click();
+  await expect(figure.getByRole("status")).toContainText("Created");
   await expect(figure.getByRole("button", { name: "Next step" })).toBeVisible();
-
-  await figure.getByRole("button", { name: "Next step" }).click();
-  await expect(figure.getByRole("status")).toContainText("Broadcast");
-
-  await figure.getByRole("button", { name: "Next step" }).click();
-  await expect(figure.getByRole("status")).toContainText("In mempool");
-
-  await figure.getByRole("button", { name: "Next step" }).click();
-  await expect(figure.getByRole("status")).toContainText("Added to block");
-  await expect(figure.getByRole("button", { name: "Replay" })).toBeEnabled();
 });
 
 test("confirming the swap runs the if-then rule", async ({ page }) => {

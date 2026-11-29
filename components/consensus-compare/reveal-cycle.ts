@@ -4,12 +4,11 @@ import { useEffect, useState } from "react";
 import { useReducedMotion } from "motion/react";
 
 export const REVEAL_WAIT_MS = 2200;
-const REVEAL_HOLD_MS = 3200;
 /** How often each miner tries a new hash during the PoW race. */
 export const HASH_TICK_MS = 55;
 
-/** Loops waiting → revealed so MiniChain can append a cube. */
-export function useRevealCycle(enabled = true) {
+/** Waits, then stays revealed. A later play starts only when `run` changes. */
+export function useRevealCycle(enabled = true, run = 0) {
   const shouldReduceMotion = useReducedMotion();
   const [revealed, setRevealed] = useState(!enabled);
 
@@ -19,27 +18,11 @@ export function useRevealCycle(enabled = true) {
       return;
     }
 
-    let waitId = 0;
-    let holdId = 0;
-    let cancelled = false;
+    setRevealed(false);
+    const waitId = window.setTimeout(() => setRevealed(true), REVEAL_WAIT_MS);
 
-    const start = () => {
-      if (cancelled) return;
-      setRevealed(false);
-      waitId = window.setTimeout(() => {
-        setRevealed(true);
-        holdId = window.setTimeout(start, REVEAL_HOLD_MS);
-      }, REVEAL_WAIT_MS);
-    };
-
-    start();
-
-    return () => {
-      cancelled = true;
-      window.clearTimeout(waitId);
-      window.clearTimeout(holdId);
-    };
-  }, [enabled, shouldReduceMotion]);
+    return () => window.clearTimeout(waitId);
+  }, [enabled, run, shouldReduceMotion]);
 
   return {
     revealed,

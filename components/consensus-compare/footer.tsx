@@ -1,7 +1,12 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { CircleCheckIcon, ShieldIcon, UsersIcon } from "lucide-react";
+import {
+  CircleCheckIcon,
+  PickaxeIcon,
+  ShieldIcon,
+  UsersIcon,
+} from "lucide-react";
 import { motion, useReducedMotion } from "motion/react";
 import { cn } from "@/lib/utils";
 
@@ -11,7 +16,7 @@ import { HASH_TICK_MS, REVEAL_WAIT_MS } from "./reveal-cycle";
 
 const pulseTransition = {
   duration: 1.1,
-  repeat: Infinity,
+  repeat: 1,
   ease: "easeInOut" as const,
 };
 
@@ -37,17 +42,27 @@ export function MethodFooter({
   const pulse = highlightVerifying && !shouldReduceMotion;
   const isPow = accent === "pow";
 
+  const cellClass = "flex min-w-0 items-center gap-2 px-4 py-3";
+  const splitClass =
+    "border-border @max-[40rem]/compare:border-t @[40rem]/compare:border-l";
+
   return (
-    <div className="caption grid overflow-hidden rounded-lg border border-muted-foreground/50 md:grid-cols-3">
-      <p className="flex min-w-0 items-center gap-2 px-3 py-2.5 text-muted-foreground sm:px-4">
-        {accent === "stake" ? (
+    <div className="caption grid border-t border-border bg-muted/25 @[40rem]/compare:grid-cols-[repeat(3,minmax(0,1fr))]">
+      <p className={cn(cellClass, "text-muted-foreground")}>
+        {isPow ? (
+          <PickaxeIcon
+            className="size-5 shrink-0"
+            strokeWidth={1.5}
+            aria-hidden
+          />
+        ) : (
           <UsersIcon
             className="size-5 shrink-0"
             strokeWidth={1.5}
             aria-hidden
           />
-        ) : null}
-        <span>
+        )}
+        <span className="min-w-0 text-pretty">
           {footer.attemptsLabel}:{" "}
           <AttemptCount
             target={footer.attempts}
@@ -59,7 +74,8 @@ export function MethodFooter({
       </p>
       <motion.p
         className={cn(
-          "flex min-w-0 items-center gap-2 border-muted-foreground/50 px-3 py-2.5 max-md:border-t md:border-l sm:px-4",
+          cellClass,
+          splitClass,
           highlightVerifying
             ? cn(accentClass, accentBg)
             : "text-muted-foreground",
@@ -73,18 +89,23 @@ export function MethodFooter({
           strokeWidth={1.5}
           aria-hidden
         />
-        {footer.verifying}
+        <span className="min-w-0 text-pretty">{footer.verifying}</span>
       </motion.p>
       <p
         className={cn(
-          "flex min-w-0 items-center gap-2 border-muted-foreground/50 px-3 py-2.5 max-md:border-t md:border-l sm:px-4",
+          cellClass,
+          splitClass,
           highlightStatus
             ? cn(accentClass, accentBg)
             : "text-muted-foreground",
         )}
       >
-        <CircleCheckIcon className="size-5 shrink-0" aria-hidden />
-        {footer.status}
+        <CircleCheckIcon
+          className="size-5 shrink-0"
+          strokeWidth={1.5}
+          aria-hidden
+        />
+        <span className="min-w-0 text-pretty">{footer.status}</span>
       </p>
     </div>
   );

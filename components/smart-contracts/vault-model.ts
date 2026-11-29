@@ -13,7 +13,7 @@ const MESSAGES: Record<VaultState, { tone: VaultTone; text: string }> = {
   },
   ready: {
     tone: "brand",
-    text: "10 days have passed. Try to withdraw again.",
+    text: "10 days have passed. Nothing moved — the contract is waiting for a withdraw transaction.",
   },
   unlocked: {
     tone: "plain",

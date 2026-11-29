@@ -30,7 +30,6 @@ export function SyncHubVisual({ className }: { className?: string }) {
             transition={{
               duration: 1.2,
               ease: "easeOut",
-              repeat: Infinity,
             }}
           />
           <motion.span
@@ -40,7 +39,6 @@ export function SyncHubVisual({ className }: { className?: string }) {
             transition={{
               duration: 1.2,
               ease: "easeOut",
-              repeat: Infinity,
               delay: 0.4,
             }}
           />
@@ -53,7 +51,7 @@ export function SyncHubVisual({ className }: { className?: string }) {
         <motion.span
           className="inline-flex"
           animate={{ rotate: 360 }}
-          transition={{ duration: 1.1, ease: "linear", repeat: Infinity }}
+          transition={{ duration: 1.1, ease: "linear" }}
         >
           <RefreshCwIcon className="size-8 lg:size-10" strokeWidth={1.4} />
         </motion.span>

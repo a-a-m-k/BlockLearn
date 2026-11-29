@@ -1,242 +1,165 @@
 "use client";
 
+import {
+  BlocksIcon,
+  BoxIcon,
+  CpuIcon,
+  FileCodeIcon,
+  GitBranchIcon,
+  PenLineIcon,
+  SendIcon,
+  type LucideIcon,
+} from "lucide-react";
 import { useState } from "react";
-import { ArrowRightIcon, RefreshCwIcon } from "lucide-react";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { useReducedMotion } from "motion/react";
 
-import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
-import { FlowStepVisual, type FlowStepId } from "./flow-visuals";
+import {
+  FLOW_BANDS,
+  FLOW_STEPS,
+  flowFill,
+  flowNodeState,
+  flowStatus,
+  type FlowBand,
+  type FlowNodeState,
+  type FlowStepId,
+} from "./flow-model";
+import { ScPanel } from "./shell";
 
-const FLOW_CARD =
-  "rounded-xl border border-muted-foreground/50 bg-card diagram-pad-loose text-foreground";
+const ICONS: Record<FlowStepId, LucideIcon> = {
+  create: PenLineIcon,
+  submit: SendIcon,
+  invoke: FileCodeIcon,
+  evaluate: GitBranchIcon,
+  record: BoxIcon,
+};
 
-const STEPS = [
-  {
-    id: "tx" as const,
-    label: "Transaction",
-    summary: "Alice confirms in her wallet—To is the swap contract.",
-    detail:
-      "The signed call names the swap contract as To, plus the ETH she is offering.",
-  },
-  {
-    id: "contract" as const,
-    label: "Smart Contract",
-    summary: "The call hits a program that already lives on the ledger.",
-    detail:
-      "Deployment already gave this program an address. This transaction only calls it.",
-  },
-  {
-    id: "condition" as const,
-    label: "Condition",
-    summary: "The contract checks whether the swap can fill.",
-    detail:
-      "The contract checks the quoted price against the pool. Enough ETH, and the swap can fill.",
-  },
-  {
-    id: "execute" as const,
-    label: "Code executes",
-    summary: "If the check passes, the contract runs the swap.",
-    detail: "The functions move ETH into the pool and USDC out to Alice.",
-  },
-  {
-    id: "state" as const,
-    label: "State updated",
-    summary: "New balances are written into the next block.",
-    detail:
-      "Those new balances are part of the block. Later blocks link back to them.",
-  },
-] satisfies {
-  id: FlowStepId;
-  label: string;
-  summary: string;
-  detail: string;
-}[];
+const BAND_ICONS: Record<FlowBand, LucideIcon> = {
+  submission: SendIcon,
+  execution: CpuIcon,
+  inclusion: BlocksIcon,
+};
 
-type FlowStep = (typeof STEPS)[number];
+const NODE: Record<FlowNodeState, string> = {
+  upcoming: "border-muted-foreground/40 text-muted-foreground",
+  reached: "border-brand/50 text-foreground",
+  current:
+    "border-brand text-foreground ring-2 ring-brand/60 ring-offset-2 ring-offset-panel",
+};
 
-function FlowStepNumber({
-  index,
-  tone,
-}: {
-  index: number;
-  tone: "selected" | "idle" | "desktop";
-}) {
+function FlowTrack({ fill }: { fill: number }) {
   return (
     <span
-      className={cn(
-        "flex size-8 shrink-0 items-center justify-center rounded-full text-body font-semibold tabular-nums",
-        tone === "selected" &&
-          "bg-brand text-brand-foreground shadow-[0_0_24px_color-mix(in_oklab,var(--brand)_40%,transparent)] transition-colors",
-        tone === "idle" &&
-          "border border-muted-foreground/50 bg-card text-muted-foreground transition-colors",
-        tone === "desktop" &&
-          "border border-brand bg-card text-brand-text shadow-[0_0_24px_color-mix(in_oklab,var(--brand)_28%,transparent)]",
-      )}
+      aria-hidden
+      className="pointer-events-none absolute top-5 right-[10%] left-[10%] hidden h-px @[42rem]/flow:block"
     >
-      {index + 1}
+      <span className="absolute inset-0 bg-border" />
+      <span
+        className="absolute inset-0 origin-left bg-brand"
+        style={{ transform: `scaleX(${fill})` }}
+      />
     </span>
   );
 }
 
-function MobileFlowSteps({
-  active,
-  onSelect,
-}: {
-  active: number;
-  onSelect: (index: number) => void;
-}) {
+export function SmartContractFlow() {
+  const reduced = useReducedMotion() === true;
+  const last = FLOW_STEPS.length - 1;
+  const [step, setStep] = useState(0);
+  const fill = flowFill(step, reduced);
+  const active = FLOW_STEPS[reduced ? last : step] ?? FLOW_STEPS[0];
+  const detail = reduced
+    ? "Submission, execution, and inclusion stay separate."
+    : active.detail;
+
   return (
-    <ol className="flex flex-col">
-      {STEPS.map((item, index) => {
-        const selected = index === active;
-        const lastItem = index === STEPS.length - 1;
-        return (
-          <li key={item.id} className="relative flex">
-            {lastItem ? null : (
-              <span
+    <figure
+      aria-label="How a swap goes from a signed transaction to a recorded outcome"
+      className="@container/flow"
+    >
+      <ScPanel>
+        <div className="hidden grid-cols-5 gap-2 @[42rem]/flow:grid">
+          {FLOW_BANDS.map((band) => {
+            const activeBand = !reduced && active.band === band.id;
+            const BandIcon = BAND_ICONS[band.id];
+            return (
+              <p
+                key={band.id}
                 className={cn(
-                  "absolute top-8 bottom-0 left-4 w-px -translate-x-1/2",
-                  index < active ? "bg-brand" : "bg-muted-foreground/30",
-                )}
-                aria-hidden
-              />
-            )}
-            <button
-              type="button"
-              onClick={() => onSelect(index)}
-              aria-current={selected ? "step" : undefined}
-              className="flex min-w-0 flex-1 items-start gap-3 rounded-lg py-1 text-left outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50"
-            >
-              <FlowStepNumber
-                index={index}
-                tone={selected ? "selected" : "idle"}
-              />
-              <span
-                className={cn(
-                  "min-w-0 pt-1 text-body font-medium",
-                  selected ? "text-foreground" : "text-muted-foreground",
-                  lastItem ? "pb-0" : "pb-5",
+                  "flex items-center justify-center gap-1.5 caption font-medium tracking-wide uppercase",
+                  band.span === 2 ? "col-span-2" : "col-span-1",
+                  activeBand || reduced ? "text-brand-text" : "text-muted-foreground",
                 )}
               >
-                {item.label}
-              </span>
-            </button>
-          </li>
-        );
-      })}
-    </ol>
-  );
-}
+                <BandIcon className="size-icon-sm" aria-hidden />
+                {band.label}
+              </p>
+            );
+          })}
+        </div>
 
-function MobileFlowDetail({
-  step,
-  active,
-  last,
-  reduced,
-  onNext,
-}: {
-  step: FlowStep;
-  active: number;
-  last: boolean;
-  reduced: boolean | null;
-  onNext: () => void;
-}) {
-  return (
-    <div className={cn(FLOW_CARD, "flex flex-col gap-4")}>
-      <AnimatePresence mode="wait" initial={false}>
-        <motion.div
-          key={step.id}
-          role="status"
-          className="flex min-h-40 flex-col gap-4"
-          initial={reduced ? { opacity: 0 } : { opacity: 0, y: 8 }}
-          animate={{ opacity: 1, y: 0 }}
-          exit={reduced ? { opacity: 0 } : { opacity: 0, y: -6 }}
-          transition={{ duration: reduced ? 0.15 : 0.28 }}
-        >
-          <p className="caption font-medium tracking-wide text-brand-text uppercase">
-            Step {active + 1} of {STEPS.length}
+        <div className="relative">
+          <FlowTrack fill={fill} />
+          <ol className="relative flex flex-col gap-0.5 @[42rem]/flow:grid @[42rem]/flow:grid-cols-5 @[42rem]/flow:gap-3">
+            <span
+              aria-hidden
+              className="absolute top-4 bottom-4 left-[1.125rem] w-px bg-border @[42rem]/flow:hidden"
+            />
+            <span
+              aria-hidden
+              className="absolute top-4 bottom-4 left-[1.125rem] w-px origin-top bg-brand @[42rem]/flow:hidden"
+              style={{ transform: `scaleY(${fill})` }}
+            />
+            {FLOW_STEPS.map((item, index) => {
+              const tone = flowNodeState(index, step, reduced);
+              const Icon = ICONS[item.id];
+              const current = tone === "current";
+              return (
+                <li key={item.id} className="relative">
+                  <button
+                    type="button"
+                    aria-current={current && !reduced ? "step" : undefined}
+                    onClick={() => setStep(index)}
+                    className="flex min-h-11 w-full items-center gap-3 rounded-lg py-1 text-left outline-none focus-visible:ring-3 focus-visible:ring-ring/50 @[42rem]/flow:min-h-0 @[42rem]/flow:flex-col @[42rem]/flow:items-center @[42rem]/flow:pt-0 @[42rem]/flow:text-center"
+                  >
+                    <span
+                      className={cn(
+                        "relative z-10 flex size-9 shrink-0 items-center justify-center rounded-full border bg-panel",
+                        NODE[tone],
+                      )}
+                    >
+                      <Icon className="size-icon" strokeWidth={1.75} aria-hidden />
+                    </span>
+                    <span className="min-w-0 @[42rem]/flow:pt-2">
+                      <span className="block text-body font-medium text-foreground">
+                        {item.label}
+                      </span>
+                      {reduced ? (
+                        <span className="mt-0.5 block caption text-pretty text-muted-foreground">
+                          {item.detail}
+                        </span>
+                      ) : null}
+                    </span>
+                  </button>
+                </li>
+              );
+            })}
+          </ol>
+        </div>
+
+        {reduced ? null : (
+          <p className="text-sm leading-snug text-pretty text-muted-foreground sm:text-body sm:leading-[inherit]">
+            <span className="caption font-medium tracking-wide text-brand-text uppercase @[42rem]/flow:hidden">
+              {FLOW_BANDS.find((entry) => entry.id === active.band)?.label}.{" "}
+            </span>
+            {detail}
           </p>
-          <div>
-            <h3 className="text-title font-semibold tracking-tight text-foreground">
-              {step.label}
-            </h3>
-            <p className="mt-2 text-body text-muted-foreground">{step.detail}</p>
-          </div>
-          <div className="flex min-h-32 flex-1 items-center justify-center py-2">
-            <FlowStepVisual id={step.id} layout="detail" />
-          </div>
-        </motion.div>
-      </AnimatePresence>
-      <Button
-        type="button"
-        variant="cta"
-        size="cta"
-        className="w-full"
-        icon={last ? RefreshCwIcon : undefined}
-        onClick={onNext}
-      >
-        {last ? "Start over" : "Next step"}
-        {last ? null : <ArrowRightIcon data-icon="inline-end" />}
-      </Button>
-    </div>
-  );
-}
-
-function DesktopFlowCards() {
-  return (
-    <ol className="hidden min-w-0 grid-cols-2 gap-4 md:grid xl:grid-cols-6 xl:gap-5">
-      {STEPS.map((item, index) => (
-        <li
-          key={item.id}
-          className={cn(
-            FLOW_CARD,
-            "flex min-w-0 flex-col gap-5",
-            index < 3 ? "xl:col-span-2" : "xl:col-span-3",
-            index === STEPS.length - 1 && "md:col-span-2 xl:col-span-3",
-          )}
-        >
-          <div className="flex gap-3">
-            <FlowStepNumber index={index} tone="desktop" />
-            <div className="min-w-0">
-              <h3 className="text-body font-semibold text-foreground">
-                {item.label}
-              </h3>
-              <p className="mt-1 caption text-muted-foreground">{item.summary}</p>
-            </div>
-          </div>
-          <div className="flex min-h-36 flex-1 items-center justify-center">
-            <FlowStepVisual id={item.id} layout="card" />
-          </div>
-        </li>
-      ))}
-    </ol>
-  );
-}
-
-export function SmartContractFlow() {
-  const [active, setActive] = useState(0);
-  const reduced = useReducedMotion();
-  const step = STEPS[active] ?? STEPS[0];
-  const last = active === STEPS.length - 1;
-
-  return (
-    <figure aria-label="How a smart contract runs, step by step">
-      <div className="flex flex-col gap-6 md:hidden">
-        <p className="caption text-muted-foreground">
-          Select each step to follow the path.
-        </p>
-        <MobileFlowSteps active={active} onSelect={setActive} />
-        <MobileFlowDetail
-          step={step}
-          active={active}
-          last={last}
-          reduced={reduced}
-          onNext={() => setActive((index) => (index + 1) % STEPS.length)}
-        />
-      </div>
-      <DesktopFlowCards />
+        )}
+      </ScPanel>
+      <p role="status" aria-live="polite" className="sr-only">
+        {flowStatus(step, reduced)}
+      </p>
     </figure>
   );
 }

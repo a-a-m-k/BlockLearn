@@ -1,69 +1,110 @@
 "use client";
 
-import { useState } from "react";
-import { LaptopIcon, ServerIcon } from "lucide-react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import {
+  CheckIcon,
+  PauseIcon,
+  PlayIcon,
+  RefreshCwIcon,
+} from "lucide-react";
+import { useReducedMotion } from "motion/react";
 
-import { faceFor } from "@/components/ledger/characters";
-import { PersonAvatar } from "@/components/ledger/person-avatar";
+import { StaticFlow } from "@/components/diagrams/static-flow";
 import { Button } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
 
-import { ChoiceRow, DiagramFrame } from "./shell";
-
-type ArchitectureId = "centralized" | "distributed" | "decentralized";
-
-type Point = { x: number; y: number };
-
-const ARCHITECTURES: {
-  id: ArchitectureId;
-  label: string;
-  summary: string;
-}[] = [
-  {
-    id: "centralized",
-    label: "Centralized",
-    summary:
-      "Clients talk to one authority. That operator stores the official record and decides which updates are accepted. The design is simple, and the authority is a single point of failure and control.",
-  },
-  {
-    id: "distributed",
-    label: "Distributed",
-    summary:
-      "The record is copied across several machines, so one server can fail without erasing it. Those machines can still belong to one operator, who remains the only party allowed to accept updates.",
-  },
-  {
-    id: "decentralized",
-    label: "Decentralized",
-    summary:
-      "Peers keep their own copies and exchange updates directly. No single node is the authority. A change is accepted only when it follows the rules the peers already share.",
-  },
-];
-
-const PEOPLE: { name: string; at: Point }[] = [
-  { name: "Alice", at: { x: 18, y: 50 } },
-  { name: "Bob", at: { x: 50, y: 20 } },
-  { name: "Emma", at: { x: 82, y: 50 } },
-  { name: "Alex", at: { x: 50, y: 80 } },
-];
-
-const CENTER: Point = { x: 50, y: 50 };
-
-// Equilateral triangle centered on the diagram, point down.
-// Radius 10 keeps the servers clear of each other and of the people.
-const SERVERS: { label: string; at: Point }[] = [
-  { label: "Server 1", at: { x: 50 - 8.66, y: 45 } },
-  { label: "Server 2", at: { x: 50 + 8.66, y: 45 } },
-  { label: "Server 3", at: { x: 50, y: 60 } },
-];
+import { DiagramFrame } from "./shell";
+import {
+  ARCHITECTURES,
+  BEATS,
+  ICON_STROKE,
+  SHORT_SUMMARY,
+  STEPS,
+  graphFor,
+  type ArchitectureId,
+} from "./architecture-compare-model";
+import { edgeTypes, nodeTypes } from "./architecture-compare-nodes";
 
 export function ArchitectureCompare() {
+  const reduced = useReducedMotion() === true;
+  const frameRef = useRef<HTMLDivElement>(null);
+  const [narrow, setNarrow] = useState(false);
   const [active, setActive] = useState<ArchitectureId>("centralized");
+  const [cursor, setCursor] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const [finished, setFinished] = useState(false);
+  const beats = BEATS[active];
+  const beat = beats[Math.min(cursor, beats.length - 1)]!;
   const current = ARCHITECTURES.find((item) => item.id === active)!;
+  const steps = STEPS[active];
+  const graph = useMemo(() => graphFor(active, beat, paused, narrow), [active, beat, narrow, paused]);
+
+  useLayoutEffect(() => {
+    const el = frameRef.current;
+    if (!el) return;
+    const update = () => setNarrow(el.clientWidth < 640);
+    update();
+    const observer = new ResizeObserver(update);
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+  const remaining = useRef<number | null>(null);
+  const pausedRef = useRef(paused);
+  pausedRef.current = paused;
+
+  useEffect(() => {
+    if (!reduced) return;
+    setCursor(BEATS[active].length - 1);
+  }, [active, reduced]);
+
+  useEffect(() => {
+    if (reduced || paused || finished) return;
+    const ms = remaining.current ?? beat.ms;
+    const started = performance.now();
+    const atEnd = cursor >= beats.length - 1;
+    const timer = window.setTimeout(() => {
+      remaining.current = null;
+      if (atEnd) {
+        setFinished(true);
+        return;
+      }
+      setCursor((currentIndex) => currentIndex + 1);
+    }, ms);
+    return () => {
+      window.clearTimeout(timer);
+      if (pausedRef.current) {
+        remaining.current = Math.max(0, ms - (performance.now() - started));
+      } else {
+        remaining.current = null;
+      }
+    };
+  }, [active, beat, beats.length, cursor, finished, paused, reduced]);
+
+  function choose(id: ArchitectureId) {
+    remaining.current = null;
+    setActive(id);
+    setFinished(false);
+    setPaused(false);
+    setCursor(reduced ? BEATS[id].length - 1 : 0);
+  }
+
+  function replay() {
+    remaining.current = null;
+    setFinished(false);
+    setPaused(false);
+    setCursor(0);
+  }
 
   return (
     <DiagramFrame
       label="Compare centralized, distributed, and decentralized architectures"
+      className="@container/arch"
       controls={
-        <ChoiceRow label="Architecture">
+        <div
+          role="group"
+          aria-label="Architecture"
+          className="flex min-w-0 flex-wrap items-center gap-1.5"
+        >
           {ARCHITECTURES.map((item) => (
             <Button
               key={item.id}
@@ -71,146 +112,115 @@ export function ArchitectureCompare() {
               size="sm"
               variant={item.id === active ? "default" : "outline"}
               aria-pressed={item.id === active}
-              onClick={() => setActive(item.id)}
+              className="shrink-0"
+              onClick={() => choose(item.id)}
             >
               {item.label}
             </Button>
           ))}
-        </ChoiceRow>
+          {reduced ? null : finished ? (
+            <Button
+              type="button"
+              size="icon-sm"
+              variant="outline"
+              aria-label="Replay"
+              onClick={replay}
+            >
+              <RefreshCwIcon aria-hidden strokeWidth={ICON_STROKE} />
+            </Button>
+          ) : (
+            <Button
+              type="button"
+              size="icon-sm"
+              variant="outline"
+              aria-label={paused ? "Play animation" : "Pause animation"}
+              onClick={() => setPaused((value) => !value)}
+            >
+              {paused ? (
+                <PlayIcon aria-hidden strokeWidth={ICON_STROKE} />
+              ) : (
+                <PauseIcon aria-hidden strokeWidth={ICON_STROKE} />
+              )}
+            </Button>
+          )}
+        </div>
       }
     >
-      <div className="relative mx-auto h-80 w-80 sm:h-96 sm:w-96">
-        <Links active={active} />
-        {PEOPLE.map((person) => (
-          <Person key={person.name} name={person.name} at={person.at} />
-        ))}
-        {active === "centralized" ? (
-          <Machine at={CENTER} label="Ledger" icon="laptop" />
-        ) : null}
-        {active === "distributed"
-          ? SERVERS.map((server) => (
-              <Machine
-                key={server.label}
-                at={server.at}
-                label={server.label}
-                icon="server"
-              />
-            ))
-          : null}
-      </div>
-      <figcaption className="text-chrome text-muted-foreground">
-        <span className="font-medium text-foreground">{current.label}. </span>
-        {current.summary}
-      </figcaption>
-    </DiagramFrame>
-  );
-}
-
-function linksFor(active: ArchitectureId): [Point, Point][] {
-  if (active === "centralized") {
-    return PEOPLE.map((person) => [person.at, CENTER]);
-  }
-  if (active === "distributed") {
-    const between: [Point, Point][] = [
-      [SERVERS[0]!.at, SERVERS[1]!.at],
-      [SERVERS[0]!.at, SERVERS[2]!.at],
-      [SERVERS[1]!.at, SERVERS[2]!.at],
-    ];
-    const [left, right, bottom] = SERVERS;
-    const [alice, bob, emma, alex] = PEOPLE;
-    const spokes: [Point, Point][] = [
-      [alice!.at, left!.at],
-      [emma!.at, right!.at],
-      [bob!.at, left!.at],
-      [bob!.at, right!.at],
-      [alex!.at, bottom!.at],
-    ];
-    return [...between, ...spokes];
-  }
-  return [
-    [PEOPLE[0]!.at, PEOPLE[1]!.at],
-    [PEOPLE[1]!.at, PEOPLE[2]!.at],
-    [PEOPLE[2]!.at, PEOPLE[3]!.at],
-    [PEOPLE[3]!.at, PEOPLE[0]!.at],
-    [PEOPLE[0]!.at, PEOPLE[2]!.at],
-    [PEOPLE[1]!.at, PEOPLE[3]!.at],
-  ];
-}
-
-function Links({ active }: { active: ArchitectureId }) {
-  return (
-    <svg
-      className="absolute inset-0 h-full w-full text-brand/70"
-      viewBox="0 0 100 100"
-      preserveAspectRatio="none"
-      aria-hidden
-    >
-      {linksFor(active).map(([from, to], index) => (
-        <line
-          key={index}
-          x1={from.x}
-          y1={from.y}
-          x2={to.x}
-          y2={to.y}
-          stroke="currentColor"
-          strokeWidth="0.45"
-          strokeDasharray="1.4 1.1"
-          vectorEffect="non-scaling-stroke"
+      <div ref={frameRef} className="flex min-w-0 flex-col gap-3">
+        <StaticFlow
+          fitKey={`${active}-${narrow ? "m" : "d"}`}
+          nodes={graph.nodes}
+          edges={graph.edges}
+          nodeTypes={nodeTypes}
+          edgeTypes={edgeTypes}
+          label={`${current.label} architecture`}
+          fitPadding={narrow ? 12 : 16}
+          refit
+          hideAttribution
+          minZoom={narrow ? 0.45 : 0.2}
+          maxZoom={narrow ? 1.35 : undefined}
+          className={cn(
+            "w-full min-w-0 overflow-hidden bg-transparent @min-[40rem]/arch:bg-background",
+            narrow ? "aspect-[1.24/1] h-auto" : "aspect-[1.64/1] h-auto",
+          )}
         />
-      ))}
-    </svg>
-  );
-}
-
-function Person({ name, at }: { name: string; at: Point }) {
-  return (
-    <div
-      className="absolute z-10"
-      style={{
-        left: `${at.x}%`,
-        top: `${at.y}%`,
-        transform: "translate(-50%, -50%)",
-      }}
-    >
-      <PersonAvatar
-        name={name}
-        variant={faceFor(name)}
-        mood="neutral"
-        faceClassName="size-12 ring-2 ring-brand/30 sm:size-14"
-      />
-    </div>
-  );
-}
-
-function Machine({
-  at,
-  label,
-  icon,
-}: {
-  at: Point;
-  label: string;
-  icon: "laptop" | "server";
-}) {
-  const Icon = icon === "laptop" ? LaptopIcon : ServerIcon;
-  return (
-    <div
-      className="absolute z-10 flex flex-col items-center gap-1"
-      style={{
-        left: `${at.x}%`,
-        top: `${at.y}%`,
-        transform: "translate(-50%, -50%)",
-      }}
-    >
-      <span
-        className="flex size-11 items-center justify-center rounded-xl bg-brand text-brand-foreground shadow-brand sm:size-12"
-        role="img"
-        aria-label={label}
-      >
-        <Icon className="size-5" aria-hidden />
-      </span>
-      {icon === "laptop" ? (
-        <span className="caption font-medium text-muted-foreground">{label}</span>
-      ) : null}
-    </div>
+        <ol aria-label="How this update moves" className="flex min-w-0 items-start">
+          {steps.map((label, index) => {
+            const outcome = index === steps.length - 1 && index === beat.step;
+            const state = index < beat.step || outcome ? "done" : index === beat.step ? "current" : "waiting";
+            return (
+              <li
+                key={label}
+                aria-current={index === beat.step ? "step" : undefined}
+                className="relative flex min-w-0 flex-1 flex-col items-center gap-1 text-center"
+              >
+                {index > 0 ? (
+                  <span
+                    aria-hidden
+                    className={cn(
+                      "absolute top-3 right-[calc(50%+0.75rem)] left-[calc(-50%+0.75rem)] h-px -translate-y-1/2",
+                      index <= beat.step ? "bg-brand/40" : "bg-border",
+                    )}
+                  />
+                ) : null}
+                <span
+                  className={cn(
+                    "relative z-10 flex size-6 items-center justify-center rounded-full caption font-medium",
+                    state === "waiting" && "border border-border bg-card text-muted-foreground",
+                    state === "current" && "bg-brand text-brand-foreground",
+                    state === "done" && "bg-brand text-brand-foreground",
+                  )}
+                >
+                  {state === "done" ? (
+                    <CheckIcon aria-hidden className="size-3.5" strokeWidth={ICON_STROKE} />
+                  ) : (
+                    index + 1
+                  )}
+                </span>
+                <span
+                  className={cn(
+                    "caption text-balance text-[0.6875rem] leading-tight @min-[40rem]/arch:text-xs",
+                    state === "waiting" ? "text-muted-foreground" : "text-foreground",
+                  )}
+                >
+                  {label}
+                </span>
+              </li>
+            );
+          })}
+        </ol>
+      </div>
+      <footer className="flex flex-col gap-1 border-t border-border pt-3">
+        <p className="caption text-muted-foreground" role={reduced ? "status" : undefined}>
+          {reduced ? "Animation is off, so this shows the finished result. " : null}
+          {beat.status}
+        </p>
+        <figcaption className="text-chrome text-muted-foreground">
+          <span className="font-medium text-foreground">{current.label}. </span>
+          <span className="@min-[40rem]/arch:hidden">{SHORT_SUMMARY[active]}</span>
+          <span className="hidden @min-[40rem]/arch:inline">{current.summary}</span>
+        </figcaption>
+      </footer>
+    </DiagramFrame>
   );
 }

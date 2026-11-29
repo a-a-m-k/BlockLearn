@@ -6,6 +6,12 @@ export const SWAP_LINES = [
 
 export const LINE_STEP_MS = 550;
 
+export const AMOUNTS = [
+  { id: "full", eth: "0.1", passes: true },
+  { id: "short", eth: "0.05", passes: false },
+] as const;
+
+export type AmountId = (typeof AMOUNTS)[number]["id"];
 export type IfThenPhase = "idle" | "running" | "done";
 
 export function requestSwap(phase: IfThenPhase) {
@@ -40,6 +46,27 @@ export function swapLineAppearance(
   };
 }
 
-export function ethInAmount(phase: IfThenPhase) {
-  return phase === "idle" ? "0" : "0.1";
+export function amountById(id: AmountId) {
+  return AMOUNTS.find((item) => item.id === id) ?? AMOUNTS[0];
+}
+
+export function evaluation(id: AmountId) {
+  const amount = amountById(id);
+  if (amount.passes) {
+    return {
+      passes: true,
+      condition: "0.1 meets ethIn >= 0.1",
+      action: "sendUSDC() ran",
+      state: "~220 USDC sent to Alice",
+      headline: "Condition met",
+    };
+  }
+  return {
+    passes: false,
+    condition: "0.05 is below 0.1",
+    action: "sendUSDC() skipped",
+    state: "Alice keeps her ETH",
+    headline: "Condition failed",
+    fee: "The fee can still be paid.",
+  };
 }

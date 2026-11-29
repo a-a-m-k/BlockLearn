@@ -33,14 +33,20 @@ test("the transaction shows every step through the block", async ({ page }) => {
   await openChapter(page, "transactions");
 
   const figure = page.getByRole("figure", {
-    name: /Create a transaction from Alice to Bob/,
+    name: /Shipment custody transfer from creation through an accepted block/,
   });
 
   await expect(figure.getByRole("status")).toHaveText(finishedNotice);
-  for (const step of ["Signed", "Broadcast to network", "In mempool", "Added to block"]) {
+  for (const step of [
+    "Created",
+    "Signed",
+    "Broadcast",
+    "Validated",
+    "Included in an accepted block",
+  ]) {
     await expect(figure.getByRole("heading", { name: step, level: 3 })).toBeVisible();
   }
-  await expect(figure.getByRole("button", { name: "Sign & send" })).toHaveCount(0);
+  await expect(figure.getByRole("button", { name: "Next step" })).toHaveCount(0);
 });
 
 test("the staking lock still returns the ETH", async ({ page }) => {

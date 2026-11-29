@@ -12,12 +12,12 @@ type ChapterNavProps = {
 
 const previousLinkClass = cn(
   buttonVariants({ variant: "outline", size: "lg" }),
-  "w-full max-w-none justify-start sm:w-auto",
+  "h-auto min-h-(--size-control-lg) w-full max-w-none justify-start whitespace-normal py-2 text-left sm:w-auto",
 );
 
 const nextLinkClass = cn(
   buttonVariants({ variant: "cta", size: "lg" }),
-  "w-full max-w-none justify-end sm:ml-auto sm:w-auto",
+  "h-auto min-h-(--size-control-lg) w-full max-w-none justify-end whitespace-normal py-2 text-right sm:ml-auto sm:w-auto",
 );
 
 export function ChapterNav({ slug }: ChapterNavProps) {
@@ -34,7 +34,7 @@ export function ChapterNav({ slug }: ChapterNavProps) {
           className={previousLinkClass}
         >
           <ArrowLeftIcon className="size-icon shrink-0" aria-hidden />
-          Previous: {prev.title}
+          <span className="min-w-0 text-pretty">Previous: {prev.title}</span>
         </Link>
       ) : (
         <Link href="/" className={previousLinkClass}>
@@ -47,7 +47,7 @@ export function ChapterNav({ slug }: ChapterNavProps) {
           href={chapterPath(next.slug)}
           className={nextLinkClass}
         >
-          Continue: {next.title}
+          <span className="min-w-0 text-pretty">Continue: {next.title}</span>
           <ArrowRightIcon className="size-icon shrink-0" aria-hidden />
         </Link>
       ) : null}

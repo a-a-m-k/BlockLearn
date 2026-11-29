@@ -8,7 +8,7 @@ export const blocksAndHashesBlocks: ContentBlock[] = [
     blocks: [
       {
         type: "paragraph",
-        text: "A **record** is one update to a shared ledger. In this chapter each record is a payment among Alice, Bob, Emma, and Alex: who paid whom, and how much. Four payments written on separate scraps are easy to lose, reorder, or quietly rewrite. A blockchain gathers them into a **block**, one batch of history that can be named, ordered, and checked as a whole.",
+        text: "A **record** is one update to a shared ledger. Chapter 1 wrote debts: who owes whom. From here each record is a payment among Alice, Bob, Emma, and Alex: who paid whom, and how much. Add up a person’s payments in and out and you get a **balance**, what they can still spend. Four payments written on separate scraps are easy to lose, reorder, or quietly rewrite. A blockchain gathers them into a **block**, one batch of history that can be named, ordered, and checked as a whole.",
       },
       {
         type: "paragraph",
@@ -28,7 +28,7 @@ export const blocksAndHashesBlocks: ContentBlock[] = [
       },
       {
         type: "paragraph",
-        text: "Networks add their own extra fields to that label. The idea stays the same: a list of records plus a short description that lets someone check the batch. The diagram walks through those parts: the header, the link to the previous block, the time, and the records. The link is a fingerprint of the earlier page. The next sections show how that fingerprint is made, and why changing a payment makes the following page disagree.",
+        text: "Networks add their own extra fields to that label, such as the guess number miners change in chapter 3. The idea stays the same: a list of records plus a short description that lets someone check the batch. The diagram walks through those parts: the header, the link to the previous block, the time, and the records. The link is a fingerprint of the earlier page. The next sections show how that fingerprint is made, and why changing a payment makes the following page disagree.",
       },
       { type: "block-anatomy" },
     ],
@@ -65,7 +65,7 @@ export const blocksAndHashesBlocks: ContentBlock[] = [
       },
       {
         type: "paragraph",
-        text: "There is no backwards step. Hash **Alice pays Bob $22** and you get the fingerprint. Start from that fingerprint and the sentence is not sitting inside it, scrambled and waiting. Nothing turns those 64 characters back into Alice pays Bob $22. The next block can store the fingerprint in the open. The payments stay on their own page. They cannot be read back out of the fingerprint.",
+        text: "There is no backwards step. Hash **Alice pays Bob $22** and you get the fingerprint. Start from that fingerprint and the sentence is not sitting inside it, scrambled and waiting. No recipe turns those 64 characters back into Alice pays Bob $22. The only way back is to guess: hash candidate sentences until one matches. For a long block that is hopeless. For a short, predictable line like this one, guessing can work, so a hash is no way to keep a sentence secret.",
       },
       {
         type: "callout",
@@ -89,6 +89,8 @@ export const blocksAndHashesBlocks: ContentBlock[] = [
     type: "section",
     eyebrow: "04 — Links",
     title: "Linking blocks",
+    mobileDescription:
+      "Each new block stores the previous block’s hash. Change an earlier payment and the link no longer matches, making the edit visible.",
     blocks: [
       {
         type: "paragraph",
@@ -108,7 +110,7 @@ export const blocksAndHashesBlocks: ContentBlock[] = [
     blocks: [
       {
         type: "paragraph",
-        text: "The header stays short on purpose. It does not copy every payment onto the label. A **Merkle tree** folds the list into one fingerprint, the **Merkle root**, and that root is the summary the header stores. With the root, someone can check that Alice’s $22 is in the block without holding the other payments.",
+        text: "The header stays short on purpose. It does not copy every payment onto the label. A **Merkle tree** folds the list into one fingerprint, the **Merkle root**, and that root is the summary the header stores. With the root and a few fingerprints, someone can check that Alice’s $22 is in the block without holding the other payments.",
       },
       {
         type: "paragraph",
@@ -116,7 +118,7 @@ export const blocksAndHashesBlocks: ContentBlock[] = [
       },
       {
         type: "paragraph",
-        text: "Change one payment, such as Alice’s $22. Its leaf changes, the parent above that leaf changes, and the Merkle root changes. The other pair was left alone, so that branch stays the same. To show that one payment belongs in the block, follow the short path from its leaf up to the root. You do not need the other payments in hand. The diagram draws that tree and lets you edit one amount.",
+        text: "Change one payment, such as Alice’s $22. Its leaf changes, the parent above that leaf changes, and the Merkle root changes. The other pair was left alone, so that branch stays the same. To show that one payment belongs in the block, follow the short path from its leaf up to the root. At each step you need the fingerprint beside it: one leaf, then one parent. You do not need the other payments in hand. The diagram draws that tree and lets you edit one amount.",
       },
       { type: "merkle-tree" },
     ],
@@ -132,7 +134,7 @@ export const blocksAndHashesBlocks: ContentBlock[] = [
       },
       {
         type: "paragraph",
-        text: "Repairing this one copy means rebuilding every later reference so the links match the edited payments. That repair only fixes the copy in front of you. Another copy that still has the original payments will disagree with it. Hashes and links make a changed copy visible. When two copies disagree, deciding which history the network keeps is a separate job, called **consensus**.",
+        text: "Repairing this one copy means rebuilding every later reference so the links match the edited payments. Hashing is fast, so that rebuild takes seconds. Chapter 3 shows how some networks make it expensive. The repair also only fixes the copy in front of you. Another copy that still has the original payments will disagree with it. Hashes and links make a changed copy visible. When two copies disagree, deciding which history the network keeps is a separate job, called **consensus**.",
       },
     ],
   },

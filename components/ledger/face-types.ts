@@ -10,7 +10,15 @@ export type FaceMood = "neutral" | "happy" | "disappointed" | "angry";
  * Legacy variant names are kept because they are part of the diagram model.
  * Each now maps to a complete, recognizable character silhouette.
  */
-export type FaceVariant = "mustache" | "beard" | "spiky" | "short";
+export type FaceVariant =
+  | "mustache"
+  | "beard"
+  | "spiky"
+  | "short"
+  | "bun"
+  | "curly"
+  | "buzz"
+  | "long";
 
 export type FacePalette = {
   skin: string;
@@ -58,5 +66,41 @@ export const FACE_PALETTE: Record<FaceVariant, FacePalette> = {
     mouth: "#ef9d68",
     facialHair: "#28774d",
     clothing: "#23885b",
+  },
+  bun: {
+    skin: "#c9846a",
+    skinShade: "#a15e48",
+    hair: "#3a241c",
+    hairShade: "#1c100d",
+    mouth: "#d45b78",
+    facialHair: "#1c100d",
+    clothing: "#e25b4a",
+  },
+  curly: {
+    skin: "#5c3317",
+    skinShade: "#3d210f",
+    hair: "#1a120e",
+    hairShade: "#0c0908",
+    mouth: "#c46a62",
+    facialHair: "#0c0908",
+    clothing: "#0f8f8a",
+  },
+  buzz: {
+    skin: "#f3d2b8",
+    skinShade: "#d7a888",
+    hair: "#8d93a0",
+    hairShade: "#5c6370",
+    mouth: "#c45b5b",
+    facialHair: "#6b7280",
+    clothing: "#c23b4a",
+  },
+  long: {
+    skin: "#e8b896",
+    skinShade: "#c48b68",
+    hair: "#c45a2a",
+    hairShade: "#8a3414",
+    mouth: "#d2647a",
+    facialHair: "#8a3414",
+    clothing: "#3d4fd4",
   },
 };

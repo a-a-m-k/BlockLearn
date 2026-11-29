@@ -80,6 +80,40 @@ export function HairBack({
           fill={palette.hairShade}
         />
       );
+    case "bun":
+      return (
+        <>
+          <circle cx="32" cy="8" r="7" fill={palette.hairShade} />
+          <path
+            d="M14 28C14 16 21 10 32 10s18 6 18 18v24H14V28Z"
+            fill={palette.hairShade}
+          />
+        </>
+      );
+    case "curly":
+      return (
+        <>
+          <circle cx="14" cy="22" r="8" fill={palette.hairShade} />
+          <circle cx="50" cy="22" r="8" fill={palette.hairShade} />
+          <circle cx="20" cy="10" r="7" fill={palette.hairShade} />
+          <circle cx="32" cy="6" r="7.5" fill={palette.hairShade} />
+          <circle cx="44" cy="10" r="7" fill={palette.hairShade} />
+        </>
+      );
+    case "buzz":
+      return (
+        <path
+          d="M18 26C18 16 24 11 32 11s14 5 14 15v4H18v-4Z"
+          fill={palette.hairShade}
+        />
+      );
+    case "long":
+      return (
+        <path
+          d="M12 26C12 14 20 6 32 6s20 8 20 20v28c-4 2-8 3-12 3h-16c-4 0-8-1-12-3V26Z"
+          fill={palette.hairShade}
+        />
+      );
   }
 }
 
@@ -162,6 +196,66 @@ export function HairFront({
           />
         </>
       );
+    case "bun":
+      return (
+        <>
+          <circle cx="32" cy="6.5" r="5.5" fill={palette.hair} />
+          <path
+            d="M15 26C15 15 22 9 32 9s17 6 17 17c-6-1.2-11-4-17-8.5C26 21 21 24.5 15 26Z"
+            fill={palette.hair}
+          />
+          <path
+            d="M27 8.5c1.6 2 3.2 3 5 3s3.4-1 5-3"
+            fill="none"
+            stroke={palette.hairShade}
+            strokeLinecap="round"
+            strokeWidth="1.6"
+          />
+        </>
+      );
+    case "curly":
+      return (
+        <>
+          <circle cx="14" cy="20" r="6.2" fill={palette.hair} />
+          <circle cx="50" cy="20" r="6.2" fill={palette.hair} />
+          <circle cx="20" cy="9" r="5.4" fill={palette.hair} />
+          <circle cx="32" cy="5.5" r="5.8" fill={palette.hair} />
+          <circle cx="44" cy="9" r="5.4" fill={palette.hair} />
+          <circle cx="24" cy="16" r="4.2" fill={palette.hair} />
+          <circle cx="40" cy="16" r="4.2" fill={palette.hair} />
+        </>
+      );
+    case "buzz":
+      return (
+        <path
+          d="M19 24c1-8 6-13 13-13s12 5 13 13c-4.2-.6-8.2-1.6-13-3.2-4.8 1.6-8.8 2.6-13 3.2Z"
+          fill={palette.hair}
+        />
+      );
+    case "long":
+      return (
+        <>
+          <path
+            d="M13 24c1-11 7-16 13-16 2.2 0 4 .6 5.5 1.8C27 18 21 23 13 26v28l-4 1.2V24Z"
+            fill={palette.hair}
+          />
+          <path
+            d="M51 24c-1-11-7-16-13-16-2.2 0-4 .6-5.5 1.8C37 18 43 23 51 26v28l4 1.2V24Z"
+            fill={palette.hair}
+          />
+          <path
+            d="M20 20c4-7 8.2-9.5 12-9.5s8 2.5 12 9.5c-4-2.2-8-3.2-12-3.2s-8 1-12 3.2Z"
+            fill={palette.hair}
+          />
+          <path
+            d="M24 16.5c2.6-2.4 5.2-3.6 8-3.6"
+            fill="none"
+            stroke={palette.hairShade}
+            strokeLinecap="round"
+            strokeWidth="1.8"
+          />
+        </>
+      );
   }
 }
 
@@ -229,6 +323,19 @@ export function FacialHair({
         fill={color}
         opacity="0.92"
       />
+    );
+  }
+
+  if (variant === "buzz") {
+    return (
+      <g fill={color} opacity="0.7">
+        <circle cx="24" cy="40.5" r="0.7" />
+        <circle cx="27.2" cy="41.6" r="0.7" />
+        <circle cx="30.4" cy="42.2" r="0.7" />
+        <circle cx="33.6" cy="42.2" r="0.7" />
+        <circle cx="36.8" cy="41.6" r="0.7" />
+        <circle cx="40" cy="40.5" r="0.7" />
+      </g>
     );
   }
 

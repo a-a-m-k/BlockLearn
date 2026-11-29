@@ -17,8 +17,9 @@ import { validateNumericDraft } from "@/lib/validate-numeric-draft";
 export const amountFieldChromeClass =
   "inline-flex shrink-0 items-center justify-end gap-0 border py-0.5 pr-1.5 pl-2 md:py-1";
 
-/** Shared by the resting pill and the edit controls so a row does not grow. */
-const amountControlHeightClass = "h-[1.75em] max-h-[1.75em]";
+/** Fine-pointer row height. Coarse pointers grow to the 44px target. */
+const amountControlHeightClass =
+  "h-[1.75em] max-h-[1.75em] pointer-coarse:h-[var(--target-size)] pointer-coarse:max-h-none pointer-coarse:min-h-[var(--target-size)]";
 
 export type AmountEditSession = "start" | "commit" | "cancel";
 
@@ -171,6 +172,9 @@ function AmountEditor({
             }
             if (event.key === "Enter") {
               event.preventDefault();
+              // Confirming an IME candidate also reports Enter. keyCode 229 covers Safari, which can clear isComposing first.
+              const composing = (event.nativeEvent as KeyboardEvent).isComposing;
+              if (composing || event.keyCode === 229) return;
               onSave();
             }
             if (event.key === "Escape") {

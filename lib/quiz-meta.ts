@@ -10,8 +10,9 @@ const quizQuestionCounts = {
   "what-is-blockchain": 3,
   "blocks-and-hashes": 5,
   consensus: 3,
-  transactions: 3,
-  "smart-contracts": 3,
+  transactions: 6,
+  "smart-contracts": 5,
+  "beyond-blockchain": 5,
 } as const satisfies Record<ChapterSlug, number>;
 
 export function getQuizQuestionCount(slug: ChapterSlug) {

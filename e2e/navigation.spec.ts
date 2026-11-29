@@ -71,15 +71,15 @@ test("on a phone, the sidebar opens, navigates, and closes", {
     sidebar.getByRole("link", { name: /What is Blockchain\?/ }),
   ).toHaveAttribute("aria-current", "page");
 
-  await sidebar.getByRole("link", { name: /Consensus Mechanisms/ }).click();
+  await sidebar.getByRole("link", { name: /Trust, Agreement & Governance/ }).click();
   await expect(page).toHaveURL(/\/chapters\/consensus$/);
   await expect(sidebar).toBeHidden();
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(
-    "Consensus Mechanisms",
+    "Trust, Agreement & Governance",
   );
 
   await page.getByRole("button", { name: "Toggle Sidebar" }).click();
   await expect(
-    sidebar.getByRole("link", { name: /Consensus Mechanisms/ }),
+    sidebar.getByRole("link", { name: /Trust, Agreement & Governance/ }),
   ).toHaveAttribute("aria-current", "page");
 });

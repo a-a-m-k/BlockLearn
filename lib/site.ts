@@ -5,8 +5,8 @@ import type { ChapterSlug } from "@/lib/course";
 const fallbackUrl = "http://localhost:3000";
 
 export const siteConfig = {
-  name: "Blocklearn",
-  title: "Blocklearn",
+  name: "Chainlab",
+  title: "Chainlab",
   description:
     "Change the diagrams in a short course on shared ledgers, hashes, consensus, transactions, and smart contracts.",
   url: (process.env.NEXT_PUBLIC_SITE_URL ?? fallbackUrl).replace(/\/$/, ""),
@@ -23,8 +23,8 @@ export function chapterPath<T extends ChapterSlug>(slug: T) {
 }
 
 export const siteOgImage = {
-  url: "/images/og.jpg",
+  url: "/images/readme-hash-chain.png",
   width: 1280,
   height: 720,
-  alt: "Blocklearn",
+  alt: "Chainlab",
 } as const;

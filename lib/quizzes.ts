@@ -148,127 +148,191 @@ const quizzesByChapterSlug: Record<ChapterSlug, ChapterQuiz> = {
   consensus: {
     questions: [
       {
-        question: "What problem does consensus solve?",
+        question: "Why do distributed participants need consensus?",
         options: [
           {
             id: "a",
-            text: "How the network agrees on one shared, valid history",
+            text: "Each one holds a copy, so they need a shared rule for which proposed update becomes the one history.",
           },
-          { id: "b", text: "How to make transaction fees free for everyone" },
-          { id: "c", text: "How to hide all blockchain data from the public" },
+          {
+            id: "b",
+            text: "So that each person can keep a private history the others never see.",
+          },
+          {
+            id: "c",
+            text: "Because once the data is copied, every notebook is guaranteed to stay identical.",
+          },
         ],
         correctOptionId: "a",
         explanation:
-          "Consensus is how nodes agree who may add the next block—and whether that block is valid. A proposer only gets paid if the others accept it.",
+          "Copying the ledger lets people notice a difference. It does not decide which version they will keep. A private history is the drift consensus is there to prevent. The protocol is the shared rule that turns separate checks into one history.",
       },
       {
         question:
-          "In Proof of Work vs Proof of Stake, what is the shared idea?",
+          "What is the difference between validating a proposal and agreeing to accept it?",
         options: [
           {
             id: "a",
-            text: "Only one company server may write the next block.",
+            text: "They are the same action. If one validator approves, the group has agreed.",
           },
           {
             id: "b",
-            text: "Cheating should be expensive—whether through spent energy or locked stake.",
+            text: "Validation is one participant checking the rules. Acceptance is the protocol’s decision that the proposal joins shared history.",
           },
           {
             id: "c",
-            text: "Blocks no longer need to be verified by other nodes.",
+            text: "Acceptance means the sender created the record. Validation means the proposer was paid.",
           },
         ],
         correctOptionId: "b",
         explanation:
-          "Both replace a central authority with incentives: a valid block pays, and cheating wastes energy or risks stake—so honesty is usually the cheaper move.",
+          "A sender creates a record. A proposer packages it. A validator checks it. None of those jobs, alone, makes the proposal the shared history. One approval is a check, not the group’s decision, and payment is not what validation means.",
       },
       {
-        question:
-          "Alex proposes a block, and the other nodes reject it. What does he get for that block?",
+        question: "How does governance differ from consensus?",
         options: [
           {
             id: "a",
-            text: "The block reward, because proposing is enough.",
+            text: "Governance is another name for Proof of Work.",
           },
           {
             id: "b",
-            text: "Nothing for that block — a proposer is paid only when the others accept it.",
+            text: "Consensus decides who may change the protocol. Governance only checks the next block.",
           },
           {
             id: "c",
-            text: "The fees, even though the block is thrown out.",
+            text: "Consensus is how participants agree under the current rules. Governance is how those rules are kept or changed, including who may join or validate.",
           },
         ],
-        correctOptionId: "b",
+        correctOptionId: "c",
         explanation:
-          "The reward is for a block the network accepts. A rejected proposal does not pay, whether the cost was energy or stake.",
+          "Consensus runs inside the rules the network already has: who may propose, how a proposal is checked, and which history is kept. Governance is the process for membership and for changing those rules. Proof of Work is one consensus design, not a name for governance. Checking one block is a consensus step, not the whole of governance.",
       },
     ],
   },
   transactions: {
     questions: [
       {
-        question:
-          "Can this transaction be added to a block? Alice sends Bob $50, with a valid signature and correct format — but Alice only has $42.",
+        question: "What is a transaction on a blockchain?",
         options: [
           {
             id: "a",
-            text: "Yes — a valid signature is enough for the network to accept it.",
+            text: "Only a payment of cryptocurrency from one wallet to another.",
           },
           {
             id: "b",
-            text: "No — Alice does not have enough balance, so the network rejects it.",
+            text: "A request to change the shared ledger, which the copies check before an accepted block can record it.",
           },
           {
             id: "c",
-            text: "Yes — the fee will cover the missing $8.",
+            text: "A private note that stays on one device until the owner exports it.",
           },
         ],
         correctOptionId: "b",
         explanation:
-          "A valid signature isn’t enough. The network also checks Alice has enough balance for the amount (and fee).",
+          "Alice’s $22 is one kind of transaction. The same request can move a shipment, update a record, or ask a program to run. The copies check it, and an accepted block is what records the change.",
+      },
+      {
+        question: "What does a wallet in this chapter actually manage?",
+        options: [
+          {
+            id: "a",
+            text: "The coins themselves. Delete the app and the balance is gone.",
+          },
+          {
+            id: "b",
+            text: "Cryptographic keys used to authorize actions. The ledger keeps the records and the state.",
+          },
+          {
+            id: "c",
+            text: "A copy of every block, and nothing else.",
+          },
+        ],
+        correctOptionId: "b",
+        explanation:
+          "The wallet holds keys and can sign a request. Addresses and balances are readings of ledger state, not objects stored inside the app. This is the private-key model the chapter teaches; not every system authorizes actions the same way.",
+      },
+      {
+        question: "Why does a transaction include a digital signature?",
+        options: [
+          {
+            id: "a",
+            text: "So the network can check that the key holder authorized this exact request.",
+          },
+          {
+            id: "b",
+            text: "So the transaction becomes final on every node at the moment of signing.",
+          },
+          {
+            id: "c",
+            text: "So anyone with the public address can edit the request and keep the proof.",
+          },
+        ],
+        correctOptionId: "a",
+        explanation:
+          "The signature is checked with public information and fails if the signed fields change. It authorizes the request. It does not, by itself, accept the request into the ledger.",
       },
       {
         question:
-          "Alice signs a payment and broadcasts it. Is it permanent yet?",
+          "A manufacturer signs a custody transfer and broadcasts it. Is the shipment’s custody updated for the network?",
         options: [
           {
             id: "a",
-            text: "Yes — signing alone finalizes it on every node.",
+            text: "Yes. Signing and broadcasting are confirmation.",
           },
           {
             id: "b",
-            text: "Not yet — it waits (often in the mempool) until consensus includes it in an accepted block.",
+            text: "Not yet. Nodes still validate it, and it becomes shared history when an accepted block includes it.",
           },
           {
             id: "c",
-            text: "No — signed transactions are never sent to the network.",
+            text: "Yes, but only on the manufacturer’s own node.",
           },
         ],
         correctOptionId: "b",
         explanation:
-          "Signed ≠ confirmed. Inclusion in a block the network accepts is what makes the change part of shared history.",
+          "Signed is not validated, and broadcast is not accepted. Inclusion in a block the network accepts is the step that records the change. That inclusion is not always immediate absolute finality.",
+      },
+      {
+        question: "What are nodes doing when they validate a transaction?",
+        options: [
+          {
+            id: "a",
+            text: "Trusting the signature alone and writing the change into the ledger.",
+          },
+          {
+            id: "b",
+            text: "Checking authorization, format, and the rules for that action against current state.",
+          },
+          {
+            id: "c",
+            text: "Waiting until a single global mempool approves it for every node at once.",
+          },
+        ],
+        correctOptionId: "b",
+        explanation:
+          "Validation applies the network’s rules. A mempool, where one exists, is a node’s own list of pending transactions it knows about — not one waiting room shared identically by everyone. Passing validation still does not guarantee inclusion.",
       },
       {
         question:
-          "You open Alice’s signed payment and change the amount. What happens to the signature?",
+          "Alice has $42 and signs two $22 payments that would spend the same funds. A second pair of requests both try to take custody of shipment #SH-2048. What can the network accept?",
         options: [
           {
             id: "a",
-            text: "It still proves she authorized the new amount.",
+            text: "Both payments, and both custody transfers, because each signature verifies.",
           },
           {
             id: "b",
-            text: "It no longer matches, so this is not the payment she signed.",
+            text: "At most one of each conflicting pair. The rules cannot apply two incompatible updates to the same state.",
           },
           {
             id: "c",
-            text: "The fee updates on its own to cover the new amount.",
+            text: "Whichever request was typed into a wallet first, with no further check.",
           },
         ],
         correctOptionId: "b",
         explanation:
-          "The signature covers the whole payment. Change the amount and the proof fails — nobody can quietly rewrite what Alice authorized.",
+          "A valid signature does not make a conflicting update acceptable. Two spends can overlap the same balance, and two transfers can claim the same asset. The state rules keep one consistent result.",
       },
     ],
   },
@@ -334,7 +398,158 @@ const quizzesByChapterSlug: Record<ChapterSlug, ChapterQuiz> = {
         ],
         correctOptionId: "b",
         explanation:
-          "The contract runs the rule you built. 0.05 is below 0.1, so sendUSDC() does not run.",
+          "The rule needs 0.1 ETH or more. 0.05 is below that, so sendUSDC() does not run. The call can still be included, and Alice still pays the fee.",
+      },
+      {
+        question:
+          "A crop-insurance contract pays when the oracle reports under 10 mm of rain. Heavy rain falls, but the oracle reports 4 mm. What happens?",
+        options: [
+          {
+            id: "a",
+            text: "The contract measures the field itself and refuses to pay.",
+          },
+          {
+            id: "b",
+            text: "The nodes notice the mistake and vote to cancel the payout.",
+          },
+          {
+            id: "c",
+            text: "The contract pays, because it can only act on the value the oracle submitted.",
+          },
+        ],
+        correctOptionId: "c",
+        explanation:
+          "A contract cannot see the weather. It runs its rule on the reading it received, so a wrong reading leads to a wrong payout.",
+      },
+      {
+        question:
+          "A site asks Alice to confirm “Allow this contract to spend your USDC.” What does confirming do?",
+        options: [
+          {
+            id: "a",
+            text: "It gives the contract permission to pull her USDC later, without asking again.",
+          },
+          {
+            id: "b",
+            text: "Nothing yet. No USDC can move until she signs each payment.",
+          },
+          {
+            id: "c",
+            text: "It sends a fixed amount of USDC once, and the permission ends.",
+          },
+        ],
+        correctOptionId: "a",
+        explanation:
+          "An approval is not a payment yet. It lets the contract move her tokens later. If the contract belongs to a scammer, the code spends them.",
+      },
+    ],
+  },
+  "beyond-blockchain": {
+    questions: [
+      {
+        question:
+          "Three independent clinics need one history of which lab result was released. None of them will let another clinic keep the only official copy. What fits?",
+        options: [
+          {
+            id: "a",
+            text: "A database run by one clinic, because a single writer is always the simpler system.",
+          },
+          {
+            id: "b",
+            text: "A shared ledger each clinic can verify, because no one of them should own the only history.",
+          },
+          {
+            id: "c",
+            text: "A public coin network, because a medical record is a kind of digital money.",
+          },
+        ],
+        correctOptionId: "b",
+        explanation:
+          "The clinics need a history each of them can check. A shared ledger is a fit when no participant should control the only authoritative copy.",
+      },
+      {
+        question:
+          "Why might several organizations keep copies of the same shipment record?",
+        options: [
+          {
+            id: "a",
+            text: "So each can check a proposed update instead of trusting one company’s log.",
+          },
+          {
+            id: "b",
+            text: "So the record is encrypted and only the first company can read it.",
+          },
+          {
+            id: "c",
+            text: "So the shipment moves faster than it would in one database.",
+          },
+        ],
+        correctOptionId: "a",
+        explanation:
+          "Copies exist so the other organizations can verify a proposal. A shared ledger is often slower than one company’s database, and the record is still readable by the participants.",
+      },
+      {
+        question:
+          "The three clinics share a ledger. How should they handle each patient’s lab result?",
+        options: [
+          {
+            id: "a",
+            text: "Store the result in full on the ledger. The block hash encrypts it.",
+          },
+          {
+            id: "b",
+            text: "Keep the result off the ledger and store only its fingerprint, because every copy can read what the ledger holds.",
+          },
+          {
+            id: "c",
+            text: "Store it in full. A shared ledger hides records from the other participants by default.",
+          },
+        ],
+        correctOptionId: "b",
+        explanation:
+          "A hash is not encryption, and every participant can read the shared copies. Storing a fingerprint lets the clinics check a result without putting it in front of everyone.",
+      },
+      {
+        question:
+          "What does a blockchain add, compared with one organization’s database?",
+        options: [
+          {
+            id: "a",
+            text: "Shared copies, a rule for which update counts, and the cost of coordinating the participants.",
+          },
+          {
+            id: "b",
+            text: "Faster writes, and a guarantee that every update is cheaper to store.",
+          },
+          {
+            id: "c",
+            text: "A way for one operator to skip governance and remain the only authority.",
+          },
+        ],
+        correctOptionId: "a",
+        explanation:
+          "The shared copies and the acceptance rule are the point. They cost coordination, and they are slower than one operator writing a database.",
+      },
+      {
+        question:
+          "Northline tracks stock inside its own warehouse. Only Northline’s staff update the counts. Which choice fits?",
+        options: [
+          {
+            id: "a",
+            text: "A blockchain, because every inventory system should be shared with other companies.",
+          },
+          {
+            id: "b",
+            text: "A conventional database Northline controls, because one trusted operator already exists and the updates need to stay simple.",
+          },
+          {
+            id: "c",
+            text: "Copies run by Northline’s competitors, so the warehouse count cannot be changed.",
+          },
+        ],
+        correctOptionId: "b",
+        explanation:
+          "One organization already writes and trusts the record. A database keeps those updates fast. A shared ledger would add participants who do not need to verify this count.",
       },
     ],
   },

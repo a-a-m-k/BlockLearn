@@ -40,10 +40,10 @@ const SLOT: Record<
   PersonPosition,
   { col: 1 | 2; row: 1 | 2; className: string }
 > = {
-  "top-left": { col: 1, row: 1, className: "md:col-start-1 md:row-start-1" },
-  "top-right": { col: 2, row: 1, className: "md:col-start-2 md:row-start-1" },
-  "bottom-left": { col: 1, row: 2, className: "md:col-start-1 md:row-start-2" },
-  "bottom-right": { col: 2, row: 2, className: "md:col-start-2 md:row-start-2" },
+  "top-left": { col: 1, row: 1, className: "sm:col-start-1 sm:row-start-1" },
+  "top-right": { col: 2, row: 1, className: "sm:col-start-2 sm:row-start-1" },
+  "bottom-left": { col: 1, row: 2, className: "sm:col-start-1 sm:row-start-2" },
+  "bottom-right": { col: 2, row: 2, className: "sm:col-start-2 sm:row-start-2" },
 };
 
 /** Fill the cell so every copy shares the row height. */

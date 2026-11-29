@@ -1,6 +1,6 @@
 .courseHome {
   --nav-h: 76px;
-  min-height: 100vh;
+  min-height: 100dvh;
   color: #111318;
   background:
     radial-gradient(circle at 75% 7%, rgb(25 91 196 / 10%), transparent 24%),
@@ -52,9 +52,15 @@
 }
 
 .curriculumLink {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  /* Match the theme button, including the 44px coarse-pointer floor. */
+  min-block-size: max(var(--target-size), var(--size-control-sm));
   color: #5c6570;
   text-decoration: none;
   font-size: 11px;
+  line-height: 1;
 }
 
 .curriculumLink:hover {

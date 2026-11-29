@@ -1,17 +1,18 @@
 "use client";
 
-import { useEffect, useState, type ReactNode } from "react";
-import { CheckIcon, RefreshCwIcon, XIcon } from "lucide-react";
+import { Fragment, useEffect, useState, type ReactNode } from "react";
+import { CheckIcon, XIcon } from "lucide-react";
 import { motion, useReducedMotion } from "motion/react";
 
+import { AmountBroadcast } from "@/components/amount-broadcast";
 import { MiniFace } from "@/components/hash-chain/visuals";
 import { faceFor } from "@/components/ledger/characters";
-import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
 import { CHAIN_BLOCKS, hashesFor, shortHash, type RecordLine } from "./link-model";
 
 const ORIGINAL_AMOUNT = 22;
+const PRESET_AMOUNT = 23;
 
 const TONES = [
   {
@@ -40,7 +41,6 @@ const TONES = [
 export function ChainLink() {
   const reduced = useReducedMotion() === true;
   const [open, setOpen] = useState<number | null>(null);
-  const [draft, setDraft] = useState(String(ORIGINAL_AMOUNT));
   const [applied, setApplied] = useState(ORIGINAL_AMOUNT);
   const [original, setOriginal] = useState<readonly string[]>([]);
   const [current, setCurrent] = useState<readonly string[]>([]);
@@ -81,8 +81,6 @@ export function ChainLink() {
     return () => window.clearTimeout(timer);
   }, [broken, reduced, applied]);
 
-  const amount = Number(draft);
-  const canApply = Number.isFinite(amount) && amount >= 0 && amount !== applied;
   const records = CHAIN_BLOCKS.map((block, index) =>
     index === 0
       ? block.records.map((record, recordIndex) =>
@@ -90,7 +88,7 @@ export function ChainLink() {
         )
       : block.records,
   );
-  const shownHash = (index: number) => (index === 0 ? current[index] : original[index]) ?? "";
+  const shownHash = (index: number) => current[index] ?? "";
 
   const note =
     open === null
@@ -107,12 +105,34 @@ export function ChainLink() {
 
   return (
     <figure
-      className="flex flex-col gap-5"
+      className="@container/chain flex min-w-0 flex-col gap-2.5 sm:gap-4 @[60rem]/chain:gap-5"
       aria-label="Three linked blocks. Change an earlier record and compare hashes."
     >
-      <div className="mx-auto flex w-full max-w-80 flex-col items-center gap-2">
+      <div className="order-1 @[60rem]/chain:order-3">
+        <AmountBroadcast
+          layout="chain"
+          subject="Alice pays Bob"
+          leading={<MiniFace variant={faceFor("Alice")} className="size-7 @[60rem]/chain:size-8" />}
+          value={applied}
+          original={ORIGINAL_AMOUNT}
+          preset={PRESET_AMOUNT}
+          onChange={setApplied}
+          onReset={() => setOpen(null)}
+          align="center"
+        />
+      </div>
+
+      <p className="order-2 text-center text-chrome text-muted-foreground wrap-anywhere @[60rem]/chain:text-body">
+        {note}
+      </p>
+
+      <div
+        role="region"
+        aria-label="Blocks in reading order"
+        className="order-3 flex w-full min-w-0 flex-col items-stretch gap-0.5 @[60rem]/chain:order-1 @[60rem]/chain:flex-row @[60rem]/chain:justify-center-safe @[60rem]/chain:gap-2 @[60rem]/chain:overflow-x-auto @[60rem]/chain:overscroll-x-contain @[60rem]/chain:pb-1"
+      >
         {records.map((blockRecords, index) => (
-          <div key={index} className="flex w-full min-w-0 flex-col items-center">
+          <Fragment key={index}>
             {index > 0 ? (
               <HashLink
                 tone={TONES[index - 1]!}
@@ -120,56 +140,24 @@ export function ChainLink() {
                 reduced={reduced}
               />
             ) : null}
-            <BlockPlate
-              index={index}
-              tone={TONES[index]!}
-              records={blockRecords}
-              hash={shownHash(index)}
-              prevHash={index === 0 ? null : (original[index - 1] ?? "")}
-              prevLive={index === 0 ? null : index === 1 ? (current[0] ?? "") : (original[index - 1] ?? "")}
-              prevTone={index === 0 ? null : TONES[index - 1]!}
-              invalid={index > 0 && brokenLinks >= index}
-              open={open === index}
-              onToggle={() => setOpen((value) => (value === index ? null : index))}
-            />
-          </div>
+            <div className="flex w-full min-w-0 flex-col @[60rem]/chain:min-w-72 @[60rem]/chain:max-w-80 @[60rem]/chain:flex-1">
+              <BlockPlate
+                index={index}
+                tone={TONES[index]!}
+                records={blockRecords}
+                hash={shownHash(index)}
+                prevHash={index === 0 ? null : (original[index - 1] ?? "")}
+                prevLive={index === 0 ? null : (current[index - 1] ?? "")}
+                prevTone={index === 0 ? null : TONES[index - 1]!}
+                invalid={index > 0 && brokenLinks >= index}
+                open={open === index}
+                onToggle={() => setOpen((value) => (value === index ? null : index))}
+              />
+            </div>
+          </Fragment>
         ))}
       </div>
 
-      <p className="text-center text-body text-muted-foreground wrap-anywhere">{note}</p>
-
-      <div className="flex flex-wrap items-center justify-center gap-3">
-        <label className="flex items-center gap-2 rounded-full border border-border bg-background px-3 py-1.5 shadow-sm">
-          <MiniFace variant={faceFor("Alice")} className="size-8" />
-          <span className="text-body text-foreground">Alice pays Bob</span>
-          <span className="flex items-center gap-0.5 rounded-lg border-2 border-brand bg-brand/10 px-2 py-1 text-brand-text">
-            <span className="text-body font-semibold">$</span>
-            <input
-              aria-label="Earlier block amount"
-              inputMode="numeric"
-              className="w-12 bg-transparent text-center text-body font-semibold text-foreground outline-none"
-              value={draft}
-              onChange={(event) => setDraft(event.target.value.replace(/[^\d]/g, "").slice(0, 4))}
-            />
-          </span>
-        </label>
-        <Button type="button" size="sm" disabled={!canApply} onClick={() => setApplied(amount)}>
-          Apply change
-        </Button>
-        <Button
-          type="button"
-          size="sm"
-          variant="outline"
-          icon={RefreshCwIcon}
-          onClick={() => {
-            setDraft(String(ORIGINAL_AMOUNT));
-            setApplied(ORIGINAL_AMOUNT);
-            setOpen(null);
-          }}
-        >
-          Reset
-        </Button>
-      </div>
       <p role="status" className="sr-only">
         {broken
           ? "The chain no longer matches."
@@ -203,76 +191,104 @@ function BlockPlate({
   onToggle: () => void;
 }) {
   const prevMismatch = invalid && prevHash !== null && prevLive !== null && prevHash !== prevLive;
+  const amounts = records.map((record) => `$${record.amount}`).join(" · ");
 
   return (
     <button
       type="button"
       aria-expanded={open}
+      aria-label={`Block ${index + 1}, payments ${amounts}${invalid ? ", link broken" : ""}`}
       onClick={onToggle}
       className={cn(
-        "relative flex w-full min-w-0 flex-col gap-3 overflow-hidden rounded-[1.75rem] border bg-background px-4 pt-4 pb-3 text-left shadow-sm outline-none focus-visible:ring-3 focus-visible:ring-ring/50",
+        "relative flex h-full w-full min-w-0 flex-col gap-2 overflow-hidden rounded-2xl border bg-background p-2.5 text-left shadow-sm outline-none focus-visible:ring-3 focus-visible:ring-ring/50 @[60rem]/chain:gap-3 @[60rem]/chain:rounded-[1.75rem] @[60rem]/chain:px-4 @[60rem]/chain:pt-4 @[60rem]/chain:pb-3",
         tone.border,
         open && "ring-2 ring-foreground/20",
       )}
     >
-      <span aria-hidden className={cn("absolute top-0 left-8 h-3 w-20 rounded-b-xl", tone.tab)} />
-      <span className="flex items-center justify-between">
-        <span className="flex items-center gap-2">
+      <span
+        aria-hidden
+        className={cn("absolute top-0 left-6 h-2 w-14 rounded-b-lg @[60rem]/chain:left-8 @[60rem]/chain:h-3 @[60rem]/chain:w-20 @[60rem]/chain:rounded-b-xl", tone.tab)}
+      />
+      <span className="flex items-center justify-between gap-2">
+        <span className="flex min-w-0 items-center gap-1.5 @[60rem]/chain:gap-2">
           <span
             className={cn(
-              "flex size-9 items-center justify-center rounded-full text-body font-semibold",
+              "flex size-7 shrink-0 items-center justify-center rounded-full text-chrome font-semibold @[60rem]/chain:size-9 @[60rem]/chain:text-body",
               tone.badge,
             )}
           >
             {index + 1}
           </span>
-          <span className="text-body font-semibold text-foreground">Block</span>
+            <span className="flex min-w-0 flex-col">
+            <span className="text-chrome font-semibold text-foreground @[60rem]/chain:text-body">Block</span>
+            {/* Collapsed mobile summary — faces stay behind expand to cut noise. */}
+            <span
+              className={cn(
+                "caption tabular-nums text-muted-foreground @[60rem]/chain:hidden",
+                open && "hidden",
+              )}
+            >
+              {amounts}
+            </span>
+          </span>
         </span>
         <span
           className={cn(
-            "flex size-7 items-center justify-center rounded-full",
+            "flex size-6 shrink-0 items-center justify-center rounded-full @[60rem]/chain:size-7",
             invalid ? "bg-destructive text-destructive-foreground" : "bg-success/15 text-success",
           )}
         >
-          {invalid ? <XIcon className="size-4" /> : <CheckIcon className="size-4" />}
+          {invalid ? <XIcon className="size-3.5 @[60rem]/chain:size-4" /> : <CheckIcon className="size-3.5 @[60rem]/chain:size-4" />}
         </span>
       </span>
-      <span className="flex flex-col items-center gap-2 py-1">
-        {records.map((record) => (
-          <span key={`${record.from}-${record.to}`} className="flex items-center gap-2">
-            <MiniFace variant={faceFor(record.from)} className="size-9" />
-            <span className="flex w-14 flex-col items-center">
-              <span className="text-body font-semibold tabular-nums text-foreground">${record.amount}</span>
-              <svg viewBox="0 0 56 8" className={cn("block h-2 w-14", tone.ink)} aria-hidden>
-                <line x1="2" y1="4" x2="44" y2="4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-                <path d="M40 1 52 4 40 7" fill="currentColor" />
-              </svg>
+      <span className="flex min-w-0 w-full flex-col gap-2 @[60rem]/chain:gap-3">
+        <span
+          className={cn(
+            "min-w-0 w-full flex-col items-center gap-2 py-1",
+            open ? "flex" : "hidden",
+            "@[60rem]/chain:flex",
+          )}
+        >
+          {records.map((record) => (
+            <span key={`${record.from}-${record.to}`} className="flex min-w-0 items-center gap-2">
+              <MiniFace variant={faceFor(record.from)} className="size-8 shrink-0 @[60rem]/chain:size-9" />
+              <span className="flex w-12 min-w-0 flex-col items-center @[60rem]/chain:w-14">
+                <span className="caption font-semibold tabular-nums text-foreground @[60rem]/chain:text-body">
+                  ${record.amount}
+                </span>
+                <svg viewBox="0 0 56 8" className={cn("block h-2 w-full", tone.ink)} aria-hidden>
+                  <line x1="2" y1="4" x2="44" y2="4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+                  <path d="M40 1 52 4 40 7" fill="currentColor" />
+                </svg>
+              </span>
+              <MiniFace variant={faceFor(record.to)} className="size-8 shrink-0 @[60rem]/chain:size-9" />
             </span>
-            <MiniFace variant={faceFor(record.to)} className="size-9" />
-          </span>
-        ))}
+          ))}
+        </span>
+        <span className="grid min-w-0 w-full grid-cols-2 gap-1.5 @[60rem]/chain:flex @[60rem]/chain:flex-col @[60rem]/chain:gap-2">
+          <HashField
+            label="Previous hash"
+            tone={prevTone ?? tone}
+            invalid={invalid}
+            plain={prevHash === null}
+            title={prevMismatch ? `${prevHash} no longer matches ${prevLive}` : (prevHash ?? undefined)}
+          >
+            {prevHash === null ? (
+              "None — starts the chain"
+            ) : prevMismatch ? (
+              <>
+                <span className="line-through opacity-70">{shortHash(prevHash)}</span>{" "}
+                <span>{shortHash(prevLive ?? "")}</span>
+              </>
+            ) : (
+              shortHash(prevHash)
+            )}
+          </HashField>
+          <HashField label="This hash" tone={tone} title={hash || undefined}>
+            {shortHash(hash)}
+          </HashField>
+        </span>
       </span>
-      <HashField
-        label="Previous hash"
-        tone={prevTone ?? tone}
-        invalid={invalid}
-        plain={prevHash === null}
-        title={prevMismatch ? `${prevHash} no longer matches ${prevLive}` : (prevHash ?? undefined)}
-      >
-        {prevHash === null ? (
-          "None — this block starts the chain"
-        ) : prevMismatch ? (
-          <>
-            <span className="line-through opacity-70">{shortHash(prevHash)}</span>{" "}
-            <span>{shortHash(prevLive ?? "")}</span>
-          </>
-        ) : (
-          shortHash(prevHash)
-        )}
-      </HashField>
-      <HashField label="This hash" tone={tone} title={hash || undefined}>
-        {shortHash(hash)}
-      </HashField>
     </button>
   );
 }
@@ -293,8 +309,8 @@ function HashField({
   children: ReactNode;
 }) {
   return (
-    <span className="flex w-full min-w-0 flex-col gap-1">
-      <span className="text-center caption font-medium tracking-wide text-muted-foreground uppercase">
+    <span className="flex min-w-0 w-full flex-col gap-0.5 @[60rem]/chain:gap-1">
+      <span className="caption text-center font-medium tracking-wide text-muted-foreground uppercase">
         {label}
       </span>
       <motion.span
@@ -302,8 +318,8 @@ function HashField({
         animate={{ opacity: 1 }}
         title={title}
         className={cn(
-          "w-full min-w-0 rounded-xl px-2.5 py-1.5 text-center caption leading-snug",
-          plain ? "text-body text-muted-foreground" : "font-mono",
+          "w-full min-w-0 rounded-lg px-2 py-1 text-center caption leading-snug wrap-anywhere @[60rem]/chain:rounded-xl @[60rem]/chain:px-2.5 @[60rem]/chain:py-1.5",
+          plain ? "text-chrome text-muted-foreground @[60rem]/chain:text-body" : "font-mono",
           invalid ? "bg-destructive/10 text-destructive" : plain ? "border border-dashed border-muted-foreground/40" : tone.chip,
         )}
       >
@@ -323,10 +339,16 @@ function HashLink({
   reduced: boolean;
 }) {
   return (
-    <div className="flex w-full flex-col items-center py-1" aria-hidden>
+    <div
+      className="flex h-5 shrink-0 items-center self-center @[60rem]/chain:h-auto @[60rem]/chain:px-0.5"
+      aria-hidden
+    >
       <svg
         viewBox="0 0 24 24"
-        className={cn("block size-5 shrink-0 rotate-90", broken ? "text-destructive" : tone.ink)}
+        className={cn(
+          "block size-5 shrink-0 rotate-90 @[60rem]/chain:size-5 @[60rem]/chain:rotate-0",
+          broken ? "text-destructive" : tone.ink,
+        )}
       >
         <line x1="3" y1="12" x2="15" y2="12" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
         <path d="M13 7.5 20 12l-7 4.5" fill="currentColor" />
@@ -337,7 +359,7 @@ function HashLink({
             fill="currentColor"
             initial={{ cx: 4, opacity: 0 }}
             animate={{ cx: [4, 14], opacity: [0, 1, 0] }}
-            transition={{ duration: 1.4, repeat: Infinity, ease: "easeInOut" }}
+            transition={{ duration: 1.4, ease: "easeInOut" }}
           />
         )}
       </svg>

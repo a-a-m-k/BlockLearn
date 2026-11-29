@@ -77,11 +77,27 @@ export function LedgerPersonFace({
       <FacialHair variant={variant} color={palette.facialHair} />
       <Mouth mood={mood} color={palette.mouth} />
 
-      {variant === "short" || variant === "spiky" ? (
+      {variant === "short" ||
+      variant === "spiky" ||
+      variant === "bun" ||
+      variant === "long" ||
+      variant === "curly" ? (
         <>
           <circle cx="16.5" cy="37" r="1.5" fill={palette.mouth} />
           <circle cx="47.5" cy="37" r="1.5" fill={palette.mouth} />
         </>
+      ) : null}
+      {variant === "buzz" ? (
+        <g
+          fill="none"
+          stroke="#1e293b"
+          strokeWidth="1.6"
+          strokeLinecap="round"
+        >
+          <circle cx="24" cy="31" r="5.4" />
+          <circle cx="40" cy="31" r="5.4" />
+          <path d="M29.4 31h5.2" />
+        </g>
       ) : null}
     </svg>
   );
